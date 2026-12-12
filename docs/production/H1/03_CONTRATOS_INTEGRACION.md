@@ -1,0 +1,2 @@
+# Contratos H1
+Consultar implementación en apps/integrations/services.py, apps/ecomotor/reward_service.py, apps/ecomotor/progress_service.py, apps/duckies/services.py, apps/bank/services.py, apps/shop/services.py. Inicialización explícita; XP histórico y por rama separados; cambio de rama con versión y clave; avatar DTO único; compras y recompensas con claves persistentes y rollback local. No escribir tablas de otro dominio directamente desde juegos. Los contratos remotos son propuestas H2, no garantías actuales. No extrapolar atomicidad local a HTTP remoto.

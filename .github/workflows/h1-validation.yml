@@ -1,0 +1,65 @@
+name: H1 validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [sqlite, postgres]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: h1_ci
+          POSTGRES_USER: h1_ci
+          POSTGRES_PASSWORD: h1_ci_ephemeral_only
+        ports: ['5432:5432']
+        options: --health-cmd 'pg_isready -U h1_ci -d h1_ci' --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      POSTGRES_DB: h1_ci
+      POSTGRES_USER: h1_ci
+      POSTGRES_PASSWORD: h1_ci_ephemeral_only
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: '5432'
+      DUCKY_REQUIRE_ONBOARDING: '0'
+      DJANGO_SETTINGS_MODULE: ${{ matrix.motor == 'postgres' && 'config.settings_postgres' || 'config.settings' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-production.txt
+      - working-directory: training_frontend
+        env:
+          VITE_TEAM5_SESSION_MODE: 'true'
+        run: npm ci && npm run build
+      - name: Bootstrap and checks
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          { python manage.py migrate --noinput && python manage.py bootstrap_production_catalog --apply && python manage.py bootstrap_production_catalog --apply && python manage.py check_production_readiness && python manage.py audit_duckies_catalog && python manage.py check && python manage.py makemigrations --check --dry-run; } 2>&1 | tee evidence/bootstrap.log
+      - name: Regression
+        run: |
+          set -o pipefail
+          python manage.py test --noinput --verbosity 2 2>&1 | tee evidence/regression.log
+      - name: Deployment settings check (not deployment)
+        if: matrix.motor == 'postgres'
+        env:
+          DJANGO_ALLOWED_HOSTS: h1.example.invalid
+          REDIS_URL: redis://127.0.0.1:6379/0
+        run: |
+          set -o pipefail
+          export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"
+          python manage.py check --deploy --settings=config.settings_production 2>&1 | tee evidence/deploy.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h1-${{ matrix.motor }}
+          path: evidence/

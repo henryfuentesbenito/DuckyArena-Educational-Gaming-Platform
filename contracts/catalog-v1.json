@@ -1,0 +1,254 @@
+{
+  "version": "1.0",
+  "stages": [
+    {
+      "code": "PREHISTORIA",
+      "name": "Prehistórico",
+      "ordinal": 1,
+      "minimum_xp": 0,
+      "base_stats": {
+        "atk": 12,
+        "def_stat": 7,
+        "log_stat": 4,
+        "vel": 11,
+        "int_stat": 4,
+        "spe": 7
+      },
+      "outfit_code": "outfit_prehistoria"
+    },
+    {
+      "code": "GRECIA",
+      "name": "Griego",
+      "ordinal": 2,
+      "minimum_xp": 300,
+      "base_stats": {
+        "atk": 6,
+        "def_stat": 7,
+        "log_stat": 11,
+        "vel": 6,
+        "int_stat": 10,
+        "spe": 5
+      },
+      "outfit_code": "outfit_grecia"
+    },
+    {
+      "code": "ROMA",
+      "name": "Romano",
+      "ordinal": 3,
+      "minimum_xp": 600,
+      "base_stats": {
+        "atk": 10,
+        "def_stat": 13,
+        "log_stat": 6,
+        "vel": 5,
+        "int_stat": 6,
+        "spe": 5
+      },
+      "outfit_code": "outfit_roma"
+    },
+    {
+      "code": "MEDIEVAL",
+      "name": "Medieval",
+      "ordinal": 4,
+      "minimum_xp": 900,
+      "base_stats": {
+        "atk": 11,
+        "def_stat": 10,
+        "log_stat": 5,
+        "vel": 6,
+        "int_stat": 4,
+        "spe": 9
+      },
+      "outfit_code": "outfit_medieval"
+    },
+    {
+      "code": "RENACIMIENTO",
+      "name": "Renacentista",
+      "ordinal": 5,
+      "minimum_xp": 1200,
+      "base_stats": {
+        "atk": 6,
+        "def_stat": 6,
+        "log_stat": 10,
+        "vel": 7,
+        "int_stat": 12,
+        "spe": 4
+      },
+      "outfit_code": "outfit_renacimiento"
+    },
+    {
+      "code": "REVOLUCION_INDUSTRIAL",
+      "name": "Revolución Industrial",
+      "ordinal": 6,
+      "minimum_xp": 1500,
+      "base_stats": {
+        "atk": 7,
+        "def_stat": 8,
+        "log_stat": 9,
+        "vel": 8,
+        "int_stat": 7,
+        "spe": 6
+      },
+      "outfit_code": "outfit_revolucion_industrial"
+    },
+    {
+      "code": "SIGLO_XX",
+      "name": "Siglo XX",
+      "ordinal": 7,
+      "minimum_xp": 1800,
+      "base_stats": {
+        "atk": 9,
+        "def_stat": 7,
+        "log_stat": 8,
+        "vel": 10,
+        "int_stat": 7,
+        "spe": 4
+      },
+      "outfit_code": "outfit_siglo_xx"
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "minimum_xp": 0,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 2,
+      "minimum_xp": 100,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 3,
+      "minimum_xp": 200,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 4,
+      "minimum_xp": 300,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 5,
+      "minimum_xp": 400,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 6,
+      "minimum_xp": 500,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 7,
+      "minimum_xp": 600,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 8,
+      "minimum_xp": 700,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 9,
+      "minimum_xp": 800,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 10,
+      "minimum_xp": 900,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 11,
+      "minimum_xp": 1000,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 12,
+      "minimum_xp": 1100,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 13,
+      "minimum_xp": 1200,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 14,
+      "minimum_xp": 1300,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 15,
+      "minimum_xp": 1400,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 16,
+      "minimum_xp": 1500,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 17,
+      "minimum_xp": 1600,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 18,
+      "minimum_xp": 1700,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 19,
+      "minimum_xp": 1800,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 20,
+      "minimum_xp": 1900,
+      "stat_points_awarded": 0
+    },
+    {
+      "level": 21,
+      "minimum_xp": 2000,
+      "stat_points_awarded": 0
+    }
+  ],
+  "specialization_minimum_xp": 2000,
+  "specializations": [
+    {
+      "code": "GAMER",
+      "name": "Gamer",
+      "outfit_code": "outfit_gamer"
+    },
+    {
+      "code": "DEVELOPER",
+      "name": "Developer",
+      "outfit_code": "outfit_developer"
+    },
+    {
+      "code": "CIBER",
+      "name": "Ciberseguridad",
+      "outfit_code": "outfit_ciber"
+    },
+    {
+      "code": "SISTEMAS",
+      "name": "Sistemas",
+      "outfit_code": "outfit_sistemas"
+    },
+    {
+      "code": "DATA_IA",
+      "name": "Data IA",
+      "outfit_code": "outfit_data_ia"
+    }
+  ],
+  "rank_thresholds": {
+    "Junior": 100,
+    "Middle": 500,
+    "Senior": 1500,
+    "Maestro": 3000
+  },
+  "historical_free_points": 5,
+  "specialization_free_points": 50,
+  "specialization_stat_max": 12
+}

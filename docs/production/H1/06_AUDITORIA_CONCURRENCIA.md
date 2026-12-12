@@ -1,0 +1,2 @@
+# Concurrencia
+Pruebas PostgreSQL reales V443/V444: alta, compras repetidas, saldo insuficiente, consumo, XP replay, reward replay, XP/stats y switch concurrente. Evidencia por test en CSV de omisiones y logs originales. No extrapolar a todas las intercalaciones, ni a SQLite compartida en memoria, ni a Bank remoto. Revisar orden de locks y ABA explícito, repetir carreras en CI; registrar deadlocks, reintentos y efectos persistidos. T29 no cerrado exhaustivamente.

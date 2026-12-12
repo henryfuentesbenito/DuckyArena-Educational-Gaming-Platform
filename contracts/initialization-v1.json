@@ -1,0 +1,17 @@
+{
+  "atk": 12,
+  "def_stat": 7,
+  "log_stat": 4,
+  "vel": 11,
+  "int_stat": 4,
+  "spe": 7,
+  "ordered_stage_codes": [
+    "PREHISTORIA",
+    "GRECIA",
+    "ROMA",
+    "MEDIEVAL",
+    "RENACIMIENTO",
+    "REVOLUCION_INDUSTRIAL",
+    "SIGLO_XX"
+  ]
+}

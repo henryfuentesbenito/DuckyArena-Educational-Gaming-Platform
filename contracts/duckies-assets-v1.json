@@ -1,0 +1,206 @@
+[
+  {
+    "code": "outfit_prehistoria",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/prehistoria_male.png",
+        "sha256": "e343abadd2dc7dbcb0b1c3aeb9809324ece2cc564f91d03ecf5b606acf0af718"
+      },
+      {
+        "path": "team5_ui/img/outfits/prehistoria_female.png",
+        "sha256": "202807de81c8d55a5e49c468f7f7240412b798654c6a15c4f2bf40156182cf98"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/prehistoria.webp",
+        "sha256": "8c073f14b2171d1d53e99cea9dba0c3ec30ef1163c954982709c003f1d96cfe6"
+      }
+    ]
+  },
+  {
+    "code": "outfit_grecia",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/grecia_male.png",
+        "sha256": "d49a47ee7259059d93ed5baae3a0df096a5ec0d5a8ea641820b34dbce08df2ee"
+      },
+      {
+        "path": "team5_ui/img/outfits/grecia_female.png",
+        "sha256": "0fcbf19036ad3c555fb9d78afe137b0ca5cb424d2dcf754e83b9449dddfafcfd"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/grecia.webp",
+        "sha256": "9dc3fe9f23080b14bb0985bf479e333bc00678ea0124fcccca2d1144583a00d1"
+      }
+    ]
+  },
+  {
+    "code": "outfit_roma",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/roma_male.png",
+        "sha256": "1c0c2071d1a394fcf7c976533369ce4b12cc513521c294ee7669a0dbfb5c9943"
+      },
+      {
+        "path": "team5_ui/img/outfits/roma_female.png",
+        "sha256": "ed5d44435bf89c32d05d62fa6927d55377975208b0e5cccd580637e2a7cc37c9"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/roma.webp",
+        "sha256": "f5e9f4a6658f6a0cd3980afc57570f6ca8ec8446b98354593c66742d40bf9b61"
+      }
+    ]
+  },
+  {
+    "code": "outfit_medieval",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/medieval_male.png",
+        "sha256": "7aa1f7f92b1fd1eab20c1cc2e2cdd66b10c0d8877fb8575fe49df8491befd1a6"
+      },
+      {
+        "path": "team5_ui/img/outfits/medieval_female.png",
+        "sha256": "1754b77976657cc16b178d6a253226078218c475c52f023c4914a0f5c026662e"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/edad_media.webp",
+        "sha256": "59221e3c56dc02682c1e2f3f4123f5c69c1f004905578dd0c08e6be69dacd674"
+      }
+    ]
+  },
+  {
+    "code": "outfit_renacimiento",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/renacimiento_male.png",
+        "sha256": "486f2f0dd02def5737f39d064a6c46bac65c87891965e4bbf4189940802441dd"
+      },
+      {
+        "path": "team5_ui/img/outfits/renacimiento_female.png",
+        "sha256": "a1d94172bfdee66ee24c349f9ecf5b7e78867d7f6f097661b233ef5ac5e66742"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/renacimiento.webp",
+        "sha256": "327bdb2c7f51bc2b665614734fedcb61164184822c7397ab22e3dc02375d2967"
+      }
+    ]
+  },
+  {
+    "code": "outfit_revolucion_industrial",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/revolucion_industrial_male.png",
+        "sha256": "bde54b5fe91feec486f182e4422a0c50adc51932e6443c233b9589ffcecbd5aa"
+      },
+      {
+        "path": "team5_ui/img/outfits/revolucion_industrial_female.png",
+        "sha256": "1a462f7bba44c8db077c77550aac3045846bae0fae8250de41792f27c6bbf6d7"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/revolucion_industrial.webp",
+        "sha256": "86cd8ce39af0e7604c693c67b9c5c5439141e31f780ee3eb8913207bf538ad2f"
+      }
+    ]
+  },
+  {
+    "code": "outfit_siglo_xx",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/siglo_xx_male.png",
+        "sha256": "250f8497aa3cfb676c1f04f29cacaa63249907d5925f8d53ef4be6ba1581afe4"
+      },
+      {
+        "path": "team5_ui/img/outfits/siglo_xx_female.png",
+        "sha256": "2e5a14d8e90e20f5c92d9f228224d6e7ad77ddb01427e4a947c9c47fc618aa84"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/siglo_xx.webp",
+        "sha256": "23c6c9657423b6fbdb3f347fdd2e7ce815b7d139c840b64f08c73b7fe1eb182b"
+      }
+    ]
+  },
+  {
+    "code": "outfit_gamer",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/gamer_male.png",
+        "sha256": "231960598949493a8fcebb29d153ea9207ea4349738e0cae94ed4b726b2ea48e"
+      },
+      {
+        "path": "team5_ui/img/outfits/gamer_female.png",
+        "sha256": "bc29a903ed4fa8de8cfa06937d7619159bf377657b80e797b24439784ea5140b"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/gamer.webp",
+        "sha256": "1891d71dcfc71afb956ead03814a20dab75e7eaa5353b437bb69e974d1c7b883"
+      }
+    ]
+  },
+  {
+    "code": "outfit_developer",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/developer_male.png",
+        "sha256": "809f858d68b77b014a85f4bba8439f22f21b774b49b5f6024d0a834817206e78"
+      },
+      {
+        "path": "team5_ui/img/outfits/developer_female.png",
+        "sha256": "7a412097e3faf6b31d5128b6692a0d2f750f572a58266cae537a5bb170eb7fc0"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/developer.webp",
+        "sha256": "f24005c833ebce0c3ea4cfffa898a5e67418291fcee978b4968dcced583b188d"
+      }
+    ]
+  },
+  {
+    "code": "outfit_ciber",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/ciber_male.png",
+        "sha256": "bceb870bc59ac4acd1b92b9f6d5dd33d9ee1b1edc2ee15bc5f2fb7f85c37fc82"
+      },
+      {
+        "path": "team5_ui/img/outfits/ciber_female.png",
+        "sha256": "23ebcc78938ac251cf886a1f6b2d25f99dde19665a0afd098addd8720b140562"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/ciberseguridad.webp",
+        "sha256": "dfe8e3ffae0059e1e67904f262e19fdab098462054feae7a65a319d6be35a750"
+      }
+    ]
+  },
+  {
+    "code": "outfit_sistemas",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/sistemas_male.png",
+        "sha256": "07919aafcf231b2df22b2cd5f19dba9b8da60db34221535ff626ca54fdf54995"
+      },
+      {
+        "path": "team5_ui/img/outfits/sistemas_female.png",
+        "sha256": "71c3521b3fb1e68660047f4ef494784a0338f5896727339cff259d31786f1fca"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/sistemas.webp",
+        "sha256": "771d8c3fc61f36fa3e79ae2127c1073e4d667424a872fea442d2fda059ce071b"
+      }
+    ]
+  },
+  {
+    "code": "outfit_data_ia",
+    "assets": [
+      {
+        "path": "team5_ui/img/outfits/data_ia_male.png",
+        "sha256": "ea1b86afc46952ccdc70bfb70101bbe2ff477e667293b53edb7c4cc897c3bfd7"
+      },
+      {
+        "path": "team5_ui/img/outfits/data_ia_female.png",
+        "sha256": "826d6c79c52227eb88eb12f9c4ca8d4acba09da1b67da41f0d2f1dacf7401ac1"
+      },
+      {
+        "path": "team5_ui/img/ducky_backgrounds/datos_IA.webp",
+        "sha256": "adf7e8bcc7cd8186681d54dca625252471d8771f91d65bffa41efb7cf5599907"
+      }
+    ]
+  }
+]

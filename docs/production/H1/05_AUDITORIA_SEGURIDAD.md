@@ -1,0 +1,2 @@
+# Seguridad — revisión de alcance
+Evidencia previa: CSRF, inventario ajeno, origen WS inválido, gate de onboarding, secreto ausente. Settings producción: DEBUG False, hosts explícitos, cookies secure, SSL redirect, HSTS, Redis y PostgreSQL requeridos. Pendiente ejecutar check --deploy y registrar warnings (subdominios/preload requieren decisión de dominio), probar sesión WS autenticada, XSS, payloads, filtración de respuestas correctas, logs y TLS real. No se afirma auditoría exhaustiva ni ausencia de vulnerabilidades. No guardar secretos en evidencias.
