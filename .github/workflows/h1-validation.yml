@@ -12,13 +12,13 @@ jobs:
         motor: [sqlite, postgres]
     services:
       postgres:
-        image: postgres:16
+        image: ${{ matrix.motor == 'postgres' && 'postgres:16' || '' }}
         env:
           POSTGRES_DB: h1_ci
           POSTGRES_USER: h1_ci
           POSTGRES_PASSWORD: h1_ci_ephemeral_only
         ports: ['5432:5432']
-        options: --health-cmd 'pg_isready -U h1_ci -d h1_ci' --health-interval 5s --health-timeout 5s --health-retries 12
+        options: --health-cmd "pg_isready -U h1_ci -d h1_ci" --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       POSTGRES_DB: h1_ci
       POSTGRES_USER: h1_ci
