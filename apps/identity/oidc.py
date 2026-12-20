@@ -20,6 +20,8 @@ def validate():
         ["BANK_URL"] if settings.P6_BANK else []
     ):
         u = urlsplit(c[name])
+        if u.port not in (None, 443):
+            raise ValueError(name)
         if (
             u.scheme != "https"
             or not u.hostname
@@ -37,7 +39,8 @@ def validate():
         or not c["SECRET"]
     ):
         raise ValueError("config")
-    if settings.P6_BANK and not (c["BANK_SECRET"] and c["BANK_ISSUER"]):
+    if settings.P6_BANK and (not (c["BANK_SECRET"] and c["BANK_ISSUER"])
+                             or urlsplit(c["BANK_URL"]).path not in ("", "/")):
         raise ValueError("bank")
     return c
 

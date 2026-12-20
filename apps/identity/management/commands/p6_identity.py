@@ -6,11 +6,15 @@ from pathlib import Path
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, transaction, connection
 
 from apps.identity.models import ExternalIdentity
 from apps.identity.oidc import validate
-from apps.identity.services import eligible, identifier, provision
+from apps.identity.services import eligible, eligible_user, identifier, provision
+
+
+def database_name():
+    return str(connection.settings_dict["NAME"])
 
 
 class Command(BaseCommand):
@@ -21,6 +25,7 @@ class Command(BaseCommand):
         p.add_argument("--file")
         p.add_argument("--apply-sha256")
         p.add_argument("--offline-copy", action="store_true")
+        p.add_argument("--confirm-database")
 
     def handle(self, *args, **o):
         try:
@@ -44,6 +49,9 @@ class Command(BaseCommand):
                 return
             if not o["offline_copy"] or not o["file"]:
                 raise CommandError("Require --offline-copy and --file")
+            name = database_name()
+            if o["confirm_database"] != name or "p6_copy" not in Path(name).name.lower():
+                raise CommandError("Require a dedicated p6_copy database and exact --confirm-database")
             path = Path(o["file"])
             if action == "export":
                 buf = io.StringIO()
@@ -81,6 +89,7 @@ class Command(BaseCommand):
                         or user.user_permissions.exists()
                     ):
                         raise CommandError("Invalid or privileged mapping")
+                    eligible_user(user)
                     users.add(user.pk)
                     keys.add(key)
                     i, created = ExternalIdentity.objects.get_or_create(

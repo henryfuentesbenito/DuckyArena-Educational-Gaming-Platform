@@ -18,6 +18,8 @@ def identity_config(app_configs, **kwargs):
                 settings.DEBUG
                 or not settings.SESSION_COOKIE_SECURE
                 or not settings.CSRF_COOKIE_SECURE
+                or not settings.SESSION_COOKIE_HTTPONLY
+                or settings.SESSION_COOKIE_SAMESITE != "Lax"
                 or settings.SESSION_ENGINE != "django.contrib.sessions.backends.db"
             ):
                 raise ValueError()

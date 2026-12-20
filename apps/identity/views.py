@@ -1,3 +1,7 @@
+import logging
+
+import jwt
+import requests
 from django.conf import settings
 from django.contrib.auth import login
 from django.http import Http404, HttpResponse
@@ -9,6 +13,9 @@ from django.views.decorators.http import require_GET, require_POST
 from . import oidc
 from .models import ExternalIdentity
 from .services import provision, resolve
+
+
+logger = logging.getLogger(__name__)
 
 
 def context(request):
@@ -52,7 +59,14 @@ def callback(request):
         # Never expose provider responses, tokens or library diagnostics to the browser.
         subject, signup = oidc.finish(request)
         identity = resolve(subject, signup)
+    except (jwt.PyJWTError, ValueError, KeyError, TypeError):
+        logger.warning("P6 authentication rejected")
+        return denied()
+    except (requests.RequestException, OSError):
+        logger.warning("P6 provider unavailable")
+        return denied()
     except Exception:
+        logger.error("P6 unexpected authentication failure")
         return denied()
     login(request, identity.user, backend="django.contrib.auth.backends.ModelBackend")
     request.session.set_expiry(3600)

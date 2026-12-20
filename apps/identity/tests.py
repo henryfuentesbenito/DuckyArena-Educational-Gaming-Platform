@@ -189,7 +189,8 @@ class IdentityTests(TestCase):
         with self.assertRaises(ValueError):
             resolve("abc", True)
 
-    def test_mapping(self):
+    @patch("apps.identity.management.commands.p6_identity.database_name", return_value="p6_copy_test")
+    def test_mapping(self, db_name):
         u = User.objects.create_user(username="old", password="random")
         self.client.force_login(u)
         with TemporaryDirectory() as d:
@@ -199,7 +200,7 @@ class IdentityTests(TestCase):
             )
 
             def run(**kw):
-                call_command("p6_identity", "map", file=str(f), offline_copy=True, **kw)
+                call_command("p6_identity", "map", file=str(f), offline_copy=True, confirm_database="p6_copy_test", **kw)
 
             run()
             self.assertFalse(ExternalIdentity.objects.exists())
@@ -212,7 +213,7 @@ class IdentityTests(TestCase):
             with self.assertRaises(CommandError):
                 run()
             call_command(
-                "p6_identity", "export", file=str(f) + ".out", offline_copy=True
+                "p6_identity", "export", file=str(f) + ".out", offline_copy=True, confirm_database="p6_copy_test"
             )
             self.assertIn(
                 identifier(C["ISSUER"], "abc"), Path(str(f) + ".out").read_text()
@@ -237,7 +238,8 @@ class IdentityTests(TestCase):
         self.client.force_login(User.objects.create_user(username="other"))
         self.assertEqual(self.client.post("/identity/start/").status_code, 403)
 
-    def test_collision_rollback(self):
+    @patch("apps.identity.management.commands.p6_identity.database_name", return_value="p6_copy_test")
+    def test_collision_rollback(self, db_name):
         a, b = [User.objects.create_user(username=x) for x in ("a", "b")]
         with TemporaryDirectory() as d:
             f = Path(d) / "data"
@@ -249,7 +251,7 @@ class IdentityTests(TestCase):
                     "p6_identity",
                     "map",
                     file=str(f),
-                    offline_copy=True,
+                    offline_copy=True, confirm_database="p6_copy_test",
                     apply_sha256=hashlib.sha256(f.read_bytes()).hexdigest(),
                 )
             self.assertFalse(ExternalIdentity.objects.exists())
@@ -279,3 +281,58 @@ class ConcurrentSignup(TransactionTestCase):
         with ThreadPoolExecutor(2) as pool:
             self.assertEqual(len(set(pool.map(create, range(2)))), 1)
         self.assertEqual(User.objects.count(), 1)
+
+
+@override_settings(P6_ENABLED=True, P6_SIGNUP=True, P6=C, P6_BANK=False)
+class HardeningTests(TestCase):
+    def test_permissions_and_groups(self):
+        from django.contrib.auth.models import Group, Permission
+        i = resolve('privileged', True)
+        group = Group.objects.create(name='restricted')
+        i.user.groups.add(group)
+        with self.assertRaises(ValueError):
+            resolve('privileged', False)
+        i.user.groups.clear()
+        i.user.user_permissions.add(Permission.objects.first())
+        with self.assertRaises(ValueError):
+            resolve('privileged', False)
+
+    def test_immutable(self):
+        from django.db import DatabaseError, transaction
+        from django.db.models.deletion import ProtectedError
+        i = resolve('immutable', True)
+        for field, value in [('subject', 'other'), ('global_subject', 'a'*64), ('user_id', User.objects.create_user(username='other').pk)]:
+            with self.assertRaises(DatabaseError), transaction.atomic():
+                ExternalIdentity.objects.filter(pk=i.pk).update(**{field: value})
+        with self.assertRaises(ProtectedError), transaction.atomic():
+            ExternalIdentity.objects.filter(pk=i.pk).delete()
+        ExternalIdentity.objects.filter(pk=i.pk).update(ready=True)
+        i.refresh_from_db()
+        self.assertTrue(i.ready)
+
+    def test_database_guard(self):
+        with self.assertRaises(CommandError):
+            call_command('p6_identity', 'map', file='unused', offline_copy=True)
+
+    @override_settings(P6_BANK=True)
+    def test_unexpected_bank_failure(self):
+        from .services import provision
+        i = resolve('pending', True)
+        with patch('apps.identity.services.BankClient.provision', side_effect=RuntimeError('secret-test')):
+            with self.assertLogs('apps.identity.services', level='ERROR') as logs:
+                provision(i)
+        self.assertNotIn('secret-test', str(logs.output))
+        i.refresh_from_db()
+        self.assertFalse(i.ready)
+        with patch('apps.identity.services.BankClient.provision', return_value=dict(subject=i.global_subject, currency='DC', balance=2**63)):
+            provision(i)
+        i.refresh_from_db()
+        self.assertFalse(i.ready)
+
+    @override_settings(P6_BANK=True)
+    def test_bad_bank_origin(self):
+        from .oidc import validate
+        for url in ('https://bank.test/path', 'https://bank.test:1234'):
+            with self.settings(P6={**C, 'BANK_URL': url}):
+                with self.assertRaises(ValueError):
+                    validate()

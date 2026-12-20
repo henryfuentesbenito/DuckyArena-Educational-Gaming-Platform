@@ -1,3 +1,4 @@
+import logging
 import hashlib
 import re
 import secrets
@@ -18,7 +19,17 @@ def identifier(issuer, subject):
     return hashlib.sha256((issuer + "\0" + subject).encode()).hexdigest()
 
 
+logger = logging.getLogger(__name__)
+
+
+def eligible_user(user):
+    if (not user.is_active or user.is_staff or user.is_superuser
+            or user.groups.exists() or user.user_permissions.exists()):
+        raise ValueError("account")
+
+
 def eligible(i):
+    eligible_user(i.user)
     if (
         not i.user.is_active
         or i.user.is_staff
@@ -67,14 +78,18 @@ def provision(i):
         data = BankClient(c["BANK_URL"], c["BANK_ISSUER"], c["BANK_SECRET"]).provision(
             i.global_subject
         )
-    except (BankError, HTTPException, OSError, ValueError):
+    except (BankError, HTTPException, OSError, ValueError, TypeError, KeyError):
+        logger.warning("P6 bank provisioning pending")
+        return
+    except Exception:
+        logger.error("P6 unexpected provisioning failure")
         return
     if (
         isinstance(data, dict)
         and data.get("subject") == i.global_subject
         and data.get("currency") == "DC"
         and type(data.get("balance")) is int
-        and data["balance"] >= 0
+        and 0 <= data["balance"] < 2**63
     ):
         ExternalIdentity.objects.filter(
             pk=i.pk, global_subject=i.global_subject
