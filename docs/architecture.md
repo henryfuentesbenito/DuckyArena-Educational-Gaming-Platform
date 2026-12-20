@@ -488,8 +488,10 @@ XPEvent, todas las EvolutionEvent y puntos nuevos dentro de una transacción.
 El replay es histórico: snapshots e IDs persistidos, campos no almacenados None;
 no recalcula contra catálogos actuales ni modifica eventos. No inicializa S2-A,
 concede objetos/monedas, modifica atributos base ni resuelve Rewards/Core.
-El esquema existente no guarda niveles/puntos/códigos históricos completos;
-esa limitación forma parte explícita del contrato. La configuración de códigos
+En el esquema original no se guardaban niveles/puntos/códigos históricos completos;
+esa limitación se conserva para eventos anteriores a H1 V4.5.1. Desde la migración
+0016 se persiste el snapshot de los ocho campos adicionales para nuevas
+concesiones, sin rellenar los anteriores (véase la adenda del contrato S3). La configuración de códigos
 autorizados sigue ausente, por lo que las concesiones nuevas reales permanecen
 bloqueadas hasta disponer de ella. Este incremento no cambia modelos/migraciones.
 

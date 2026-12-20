@@ -8,6 +8,24 @@ ni aprobación global de Óscar/Core/Rewards. Requiere UserProfileEcomotor persi
 existente y con CharacterStats estructuralmente válidos, en la misma BD/alias.
 No inicializa, llama a S2-A, repara ni normaliza progreso. No autentica emisores.
 
+## Adenda H1 V4.5.1 · Replay completo para nuevas concesiones
+
+La migración 0016 añade `XPEvent.result_snapshot` (JSON nullable, versión 1).
+Las nuevas concesiones guardan los ocho campos de resultado que antes no
+persistían, dentro de la misma transacción y después de sincronizar stats.
+Un replay devuelve exactamente el resultado original, excepto `replayed=True`;
+los campos de cruces se devuelven como tuplas. No consulta catálogos ni utiliza
+el saldo de puntos actual. Si falla la escritura del snapshot, toda la
+concesión se revierte. Un snapshot presente pero inválido se rechaza como
+`InconsistentProgressError`, sin reparación implícita.
+
+**Compatibilidad:** los eventos anteriores a 0016 conservan NULL y siguen
+devolviendo None en los ocho campos históricos desconocidos. No se hace
+backfill. La tabla siguiente especifica el contrato anterior para esos
+eventos; en los que tengan snapshot, se devuelven los valores guardados.
+El resto del contrato (identidad, causalidad, cálculos, atomicidad) se conserva.
+No se modifica la política de puntos ni la firma de la operación.
+
 ## Interfaz y resultado
 
 `grant_historical_xp(profile, amount, operation_key)` recibe el perfil, un entero
@@ -98,4 +116,5 @@ misma clave/cantidad, clave igual/cantidad distinta, claves distintas con múlti
 transiciones, y timeout/retry. S3 no concede monedas/objetos, inventario, Rewards,
 puntos directos ni APIs; no modifica User/Bank. La idempotencia local no sustituye
 la de Rewards. Core, conservación legacy, autorización, configuración oficial y
-contratos compartidos siguen pendientes. Sin migraciones ni nuevas tablas.
+contratos compartidos siguen pendientes en el contrato original. S3 V1 no añadió
+migraciones posteriores; H1 V4.5.1 añade únicamente el campo de la adenda.

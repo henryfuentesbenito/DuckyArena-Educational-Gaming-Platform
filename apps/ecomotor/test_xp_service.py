@@ -159,15 +159,19 @@ class XPServiceTests(TestCase):
         first = grant_historical_xp(self.profile, 51, "test-replay")
         before = self.snapshot()
         result = grant_historical_xp(self.profile, 51, "test-replay")
-        self.assertTrue(result.replayed)
-        for name in ["profile_id", "xp_event_id", "amount", "operation_key", "xp_before",
-                     "xp_after", "evolution_event_ids", "evolved_stage_ids"]:
-            self.assertEqual(getattr(result, name), getattr(first, name))
+        self.assertEqual(result, replace(first, replayed=True))
         self.assertEqual(self.snapshot(), before)
 
     def test_replay_unstored_historical_fields_are_none(self):
-        grant_historical_xp(self.profile, 51, "test-none")
+        first = grant_historical_xp(self.profile, 51, "test-none")
+        # Simula una concesión registrada antes de la migración 0016.
+        XPEvent.objects.filter(pk=first.xp_event_id).update(result_snapshot=None)
+        before = self.snapshot()
         replay = grant_historical_xp(self.profile, 51, "test-none")
+        self.assertEqual(replay.xp_event_id, first.xp_event_id)
+        self.assertEqual(replay.evolution_event_ids, first.evolution_event_ids)
+        self.assertTrue(replay.replayed)
+        self.assertEqual(self.snapshot(), before)
         for name in ["level_before", "level_after", "stage_before_code", "stage_after_code",
                      "crossed_levels", "crossed_stage_codes", "stat_points_awarded",
                      "available_points_after"]:
@@ -176,10 +180,11 @@ class XPServiceTests(TestCase):
     def test_old_replay_after_later_grant_returns_old_snapshots(self):
         first = grant_historical_xp(self.profile, 17, "test-old")
         grant_historical_xp(self.profile, 85, "test-later")
+        CharacterStats.objects.filter(pk=self.stats.pk).update(available_points=1)
         before = self.snapshot()
         replay = grant_historical_xp(self.profile, 17, "test-old")
         self.assertEqual((replay.xp_before, replay.xp_after), (0, 17))
-        self.assertEqual(replay.xp_event_id, first.xp_event_id)
+        self.assertEqual(replay, replace(first, replayed=True))
         self.assertEqual(UserProfileEcomotor.objects.get().historical_xp_total, 102)
         self.assertEqual(self.snapshot(), before)
 
@@ -191,14 +196,52 @@ class XPServiceTests(TestCase):
         with patch.object(initialization_config, "INITIAL_CONFIGURATION", None), \
                 CaptureQueriesContext(connection) as queries:
             replay = grant_historical_xp(self.profile, 51, "test-catalog-replay")
-        self.assertEqual(replay.evolved_stage_ids, first.evolved_stage_ids)
-        self.assertIsNone(replay.crossed_stage_codes)
+        self.assertEqual(replay, replace(first, replayed=True))
         self.assertEqual(self.snapshot(), before)
         sql = " ".join(row["sql"].lower() for row in queries)
         self.assertNotIn('from "ecomotor_evolutionstage"', sql)
         self.assertNotIn('from "ecomotor_levelthreshold"', sql)
         self.assertFalse(any(row["sql"].lstrip().upper().startswith(
             ("INSERT ", "UPDATE ", "DELETE ")) for row in queries))
+
+    def test_replay_without_crossings_preserves_empty_tuples_and_zero_points(self):
+        first = grant_historical_xp(self.profile, 3, "test-empty-replay")
+        replay = grant_historical_xp(self.profile, 3, "test-empty-replay")
+        self.assertEqual(replay, replace(first, replayed=True))
+        self.assertEqual(replay.crossed_levels, ())
+        self.assertEqual(replay.crossed_stage_codes, ())
+        self.assertEqual(replay.stat_points_awarded, 0)
+        self.assertEqual(replay.available_points_after, 7)
+
+    def test_malformed_snapshot_rejected_without_writes(self):
+        first = grant_historical_xp(self.profile, 51, "test-bad-snapshot")
+        original = XPEvent.objects.get(pk=first.xp_event_id).result_snapshot
+        for bad in ({}, [], {**original, "version": True},
+                    {**original, "version": 2},
+                    {**original, "level_after": 1},
+                    {**original, "available_points_after": -1},
+                    {**original, "crossed_levels": [True, 3, 4]},
+                    {**original, "crossed_stage_codes": []}):
+            with self.subTest(snapshot=bad):
+                XPEvent.objects.filter(pk=first.xp_event_id).update(result_snapshot=bad)
+                self.assert_rejected_without_change(
+                    InconsistentProgressError, 51, "test-bad-snapshot",
+                )
+
+    def test_snapshot_write_failure_rolls_back_everything(self):
+        original_save = XPEvent.save
+
+        def fail_snapshot(instance, *args, **kwargs):
+            if kwargs.get("update_fields") == ["result_snapshot"]:
+                raise IntegrityError("test snapshot failure")
+            return original_save(instance, *args, **kwargs)
+
+        with patch.object(XPEvent, "save", fail_snapshot):
+            self.assert_rejected_without_change(XPDatabaseError, 51, "test-snapshot-failure")
+        first = grant_historical_xp(self.profile, 51, "test-snapshot-failure")
+        self.assertFalse(first.replayed)
+        self.assertEqual(grant_historical_xp(self.profile, 51, "test-snapshot-failure"),
+                         replace(first, replayed=True))
 
     def test_same_key_different_amount_is_conflict_without_writes(self):
         grant_historical_xp(self.profile, 3, "test-conflict")
