@@ -1,0 +1,181 @@
+openapi: 3.0.3
+info:
+  title: DuckyBank DC
+  version: 1.1.0
+servers:
+  - url: https://bank.example.invalid
+  - url: http://127.0.0.1:58080
+security:
+  - bank: [read]
+paths:
+  /oauth/token:
+    post:
+      security: [{basic: []}]
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [grant_type]
+              properties:
+                grant_type: {type: string, enum: [client_credentials]}
+                scope: {type: string}
+      responses:
+        '200':
+          description: Bearer válido 300 segundos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token: {type: string}
+                  expires_in: {type: integer}
+                  token_type: {type: string}
+                  scope: {type: string}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/wallets/{subject}:
+    parameters: [{$ref: '#/components/parameters/subject'}]
+    put:
+      security: [{bank: [provision]}]
+      responses:
+        '200': {$ref: '#/components/responses/Wallet'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/wallets/{subject}/balance:
+    parameters: [{$ref: '#/components/parameters/subject'}]
+    get:
+      responses:
+        '200': {$ref: '#/components/responses/Wallet'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/wallets/{subject}/transactions:
+    parameters: [{$ref: '#/components/parameters/subject'}]
+    get:
+      parameters:
+        - {name: scope, in: query, schema: {type: string, enum: [own, global], default: own}}
+        - {name: cursor, in: query, schema: {type: integer, format: int64, minimum: 1}}
+      responses:
+        '200':
+          description: Últimos 50 movimientos. scope=global requiere read e history_global; devuelve movimientos firmados sin payload.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: {type: array, items: {oneOf: [{$ref: '#/components/schemas/Receipt'}, {$ref: '#/components/schemas/GlobalEntry'}]}}
+                  next_cursor: {type: integer, format: int64, nullable: true}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/operations:
+    post:
+      description: Requiere el permiso del mismo nombre que kind. El cliente de recuperación necesita también read.
+      security: [{bank: [credit]}, {bank: [debit]}, {bank: [reversal]}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Request'}
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '409': {description: Clave reutilizada con otra petición o reversión inválida}
+        '422': {description: Saldo insuficiente o límite excedido. Rechazo persistido}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/operations/{operation_id}:
+    get:
+      parameters:
+        - {name: operation_id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/operations/by-key/{key}:
+    get:
+      parameters:
+        - {name: key, in: path, required: true, schema: {$ref: '#/components/schemas/Identifier'}}
+      responses:
+        '200':
+          description: Resultado aplicado o rechazo persistido
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - {$ref: '#/components/schemas/Receipt'}
+                  - type: object
+                    required: [status, error, request]
+                    properties:
+                      status: {type: string, enum: [rejected]}
+                      error: {type: string}
+                      request: {$ref: '#/components/schemas/Request'}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  parameters:
+    subject: {name: subject, in: path, required: true, schema: {$ref: '#/components/schemas/Identifier'}}
+  securitySchemes:
+    basic: {type: http, scheme: basic}
+    bank:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /oauth/token
+          scopes:
+            history_global: Historial global autorizado
+          read: Consultas
+            provision: Alta
+            credit: Abono
+            debit: Cargo
+            reversal: Compensación íntegra de débito propio
+  schemas:
+    Identifier: {type: string, pattern: '^[A-Za-z0-9_-][A-Za-z0-9_.:-]{0,127}$'}
+    Request:
+      type: object
+      additionalProperties: false
+      required: [subject, amount, kind, source, reference, idempotency_key]
+      properties:
+        subject: {$ref: '#/components/schemas/Identifier'}
+        amount: {type: integer, format: int64, minimum: 1}
+        kind: {type: string, enum: [credit, debit, reversal]}
+        source: {$ref: '#/components/schemas/Identifier'}
+        reference:
+          description: En reversal debe ser el UUID del débito original
+          allOf: [{$ref: '#/components/schemas/Identifier'}]
+        idempotency_key: {$ref: '#/components/schemas/Identifier'}
+    GlobalEntry:
+      type: object
+      required: [operation_id, amount, balance_after, currency, issuer]
+      properties:
+        operation_id: {type: string, format: uuid}
+        amount: {type: integer, format: int64}
+        balance_after: {type: integer, format: int64}
+        currency: {type: string, enum: [DC]}
+        issuer: {type: string}
+    Receipt:
+      type: object
+      required: [operation_id, status, amount, currency, balance_after, request]
+      properties:
+        operation_id: {type: string, format: uuid}
+        status: {type: string, enum: [applied]}
+        amount: {type: integer, format: int64}
+        currency: {type: string, enum: [DC]}
+        balance_after: {type: integer, format: int64}
+        request: {$ref: '#/components/schemas/Request'}
+  responses:
+    Result:
+      description: Recibo histórico
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Receipt'}
+    Wallet:
+      description: Saldo actual
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              subject: {type: string}
+              balance: {type: integer, format: int64}
+              currency: {type: string, enum: [DC]}
+    Error:
+      description: 400 formato, 401 credenciales, 403 autorización, 404 ausente, 405 método, 429 límite, 503 temporal
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: {type: string}
