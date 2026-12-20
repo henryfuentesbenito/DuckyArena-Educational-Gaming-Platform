@@ -112,9 +112,10 @@ def start_session(*,user,escape_room):
         if puzzle.type=='OBJECT' and puzzle.solution_hash not in puzzle.config.get('objects',[]):
             raise ValueError('El objeto correcto debe pertenecer al inventario de opciones.')
     now=timezone.now()
+    from apps.economy.escape import capture
     s=UserEscapeSession.objects.create(user=user,escape_room=escape_room,status='PLAYING',started_at=now,
         expires_at=now+timedelta(seconds=escape_room.time_limit_seconds),active_since=now,current_room=stages[0].room,current_stage=stages[0],
-        rules_snapshot={**PREHISTORY_RULES, 'time_limit_seconds':escape_room.time_limit_seconds, 'difficulty':escape_room.difficulty,'version':escape_room.version})
+        rules_snapshot={**PREHISTORY_RULES, **capture(user, escape_room), 'time_limit_seconds':escape_room.time_limit_seconds, 'difficulty':escape_room.difficulty,'version':escape_room.version})
     for room in escape_room.rooms.all():
         first=room.pk==s.current_room_id
         UserRoomProgress.objects.create(session=s,room=room,status='AVAILABLE' if first else 'LOCKED',started_at=now if first else None)
@@ -188,6 +189,8 @@ def _advance(s, stage):
         s.room_progress.filter(room=stage.room).update(
             status='COMPLETED', completed_at=now,
             final_fragment_acquired=stage.room.final_fragment, coins_awarded=0)
+        from apps.economy.escape import complete
+        complete(s, stage.room)
         next_room = s.escape_room.rooms.filter(order__gt=stage.room.order).order_by('order').first()
         if next_room:
             next_stage = next_room.stages.order_by('order').first()

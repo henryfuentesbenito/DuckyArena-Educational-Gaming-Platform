@@ -122,6 +122,9 @@ def _record_movement(
     reference_id="",
     description="",
 ):
+    from django.conf import settings
+    if settings.P7_EXTERNAL:
+        raise BankError("Local ledger disabled for P7")
     _require_operation_key(operation_key)
     _require_text(source, "source", 100)
     _require_text(issuing_entity, "issuing_entity", 100)

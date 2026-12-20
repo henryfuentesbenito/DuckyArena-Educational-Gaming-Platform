@@ -29,7 +29,7 @@ def settle_delivery(delivery_id):
     with transaction.atomic():
         delivery = TrainingRewardDelivery.objects.select_for_update().select_related(
             'attempt__user', 'attempt__cycle', 'attempt__exercise').get(pk=delivery_id)
-        if delivery.status in ('APPLIED', 'NO_REWARD'):
+        if delivery.status in ('APPLIED', 'NO_REWARD', 'PENDING_BANK', 'REVIEW'):
             return delivery
         if not handler_path:
             return delivery  # Pending is honest; never claim credit.
@@ -43,6 +43,13 @@ def settle_delivery(delivery_id):
                         xp_operation_key=f'training:xp:attempt:{attempt.pk}',
                         coin_operation_key=f'training:coin:cycle:{attempt.cycle_id}:exercise:{attempt.exercise_id}')
                 delivery.status = 'APPLIED'
+                if settings.P7_EXTERNAL and delivery.coin_amount:
+                    from apps.economy.models import Outbox
+                    intent = Outbox.objects.get(reward__source='TRAINING', user=attempt.user,
+                        reward__fact_id=f'cycle:{attempt.cycle_id}:exercise:{attempt.exercise_id}')
+                    intent.training = delivery
+                    intent.save(update_fields=['training'])
+                    delivery.status = intent.state
                 delivery.last_error = ''
                 delivery.save(update_fields=['status', 'last_error', 'updated_at'])
         except Exception as exc:

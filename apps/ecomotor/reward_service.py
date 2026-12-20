@@ -67,11 +67,16 @@ def process_reward(user, fact, *, authorize_fact):
                 grant_specialization_xp(profile, xp, key + ':xp', specialization_code=destination)
             else:
                 raise ValueError('Captured XP destination required')
-        if coins:
+        from django.conf import settings
+        external = coins and settings.P7_EXTERNAL
+        if coins and not external:
             from apps.bank.services import credit_coins
             credit_coins(user, coins, source=identity.origin_code, operation_key=key + ':dc', reference_type='reward_fact', reference_id=key)
         event = RewardEvent.objects.create(user=user, source=identity.origin_code, fact_id=identity.fact_id,
             payload_fingerprint=fingerprint, rules_version=decision.rule_set_version,
-            status='APPLIED' if xp or coins else 'NO_REWARD',
+            status='PENDING_BANK' if external else 'APPLIED' if xp or coins else 'NO_REWARD',
             result_snapshot={'xp':xp,'coins':coins,'xp_destination':destination,'rule_id':decision.matched_rule_id})
+        if external:
+            from apps.economy.queue import enqueue_reward
+            enqueue_reward(event, key)
         return event, False

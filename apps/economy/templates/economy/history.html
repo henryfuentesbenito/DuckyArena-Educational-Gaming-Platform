@@ -1,0 +1,16 @@
+{% extends "team5_ui/base.html" %}
+{% block content %}
+<section class="dark-panel">
+<h1>{% if shop %}Mis compras{% else %}DuckyBank{% endif %}</h1>
+{% if not shop %}<p>Saldo confirmado · {% if balance == None %}No disponible{% else %}{{ balance }} DC{% endif %}</p>{% endif %}
+<p>Operaciones de DuckyArena en P7. Actualiza para consultar los cambios.</p>
+{% for op in page %}
+<article><h2>{{ op.snapshot.sku|default:"Recompensa" }} · {{ op.amount }} DC</h2>
+<p>{{ op.created|date:"d/m/Y H:i" }} · {{ op.id }}</p>
+<strong>{% if op.state == "COMPLETED" %}Entregado{% elif op.state == "APPLIED" %}Abonado{% elif op.state == "FAILED" %}Compra rechazada{% elif op.state == "REVERSED" %}Débito revertido{% elif op.state == "REVIEW" %}En revisión{% elif op.state == "REVERSAL_PENDING" %}Reversión pendiente{% elif op.state == "GRANT_PENDING" or op.state == "DEBIT_CONFIRMED" %}Cobrado, entrega pendiente{% else %}Pendiente de confirmación bancaria{% endif %}</strong></article>
+{% empty %}<p>Sin operaciones.</p>{% endfor %}
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Anterior</a>{% endif %}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}">Siguiente</a>{% endif %}
+<a href="{% url 'bank:wallet' %}">Banco</a> · <a href="{% url 'shop:catalog' %}">Tienda</a>
+</section>
+{% endblock %}

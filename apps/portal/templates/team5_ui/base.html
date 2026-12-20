@@ -84,7 +84,7 @@
                     <!-- SALDO OFICIAL DE BANK -->
                     <a class="top-pill" href="{% url 'team5_ui:wallet' %}">
                         🪙
-                        <strong>{{ wallet.available_balance|default:0 }}</strong>
+                        <strong>{% if p7_external %}Ver Banco{% else %}{{ wallet.available_balance|default:0 }}{% endif %}</strong>
                         <b>＋</b>
                     </a>
 

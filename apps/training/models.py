@@ -159,7 +159,7 @@ class TrainingAchievement(models.Model):
 class TrainingRewardDelivery(models.Model):
     """Durable, unique result for the Team 5 reward bridge. No XP or coins stored here."""
     attempt = models.OneToOneField(TrainingAttempt, on_delete=models.CASCADE, related_name='reward_delivery')
-    status = models.CharField(max_length=16, default='PENDING', choices=[(x,x) for x in ('PENDING','APPLIED','NO_REWARD','FAILED')])
+    status = models.CharField(max_length=16, default='PENDING', choices=[(x,x) for x in ('PENDING','APPLIED','NO_REWARD','FAILED','PENDING_BANK','REVIEW')])
     xp_amount = models.PositiveIntegerField(default=0)
     coin_amount = models.PositiveIntegerField(default=0)
     last_error = models.TextField(blank=True)
