@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: DuckyBank DC
-  version: 1.0.0
+  version: 1.1.0
 servers:
   - url: https://bank.example.invalid
   - url: http://127.0.0.1:58080
@@ -51,16 +51,17 @@ paths:
     parameters: [{$ref: '#/components/parameters/subject'}]
     get:
       parameters:
+        - {name: scope, in: query, schema: {type: string, enum: [own, global], default: own}}
         - {name: cursor, in: query, schema: {type: integer, format: int64, minimum: 1}}
       responses:
         '200':
-          description: Últimos 50 movimientos del emisor en orden descendente
+          description: Últimos 50 movimientos. scope=global requiere read e history_global; devuelve movimientos firmados sin payload.
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  items: {type: array, items: {$ref: '#/components/schemas/Receipt'}}
+                  items: {type: array, items: {oneOf: [{$ref: '#/components/schemas/Receipt'}, {$ref: '#/components/schemas/GlobalEntry'}]}}
                   next_cursor: {type: integer, format: int64, nullable: true}
         default: {$ref: '#/components/responses/Error'}
   /v1/operations:
@@ -114,7 +115,8 @@ components:
         clientCredentials:
           tokenUrl: /oauth/token
           scopes:
-            read: Consultas
+            history_global: Historial global autorizado
+          read: Consultas
             provision: Alta
             credit: Abono
             debit: Cargo
@@ -134,6 +136,15 @@ components:
           description: En reversal debe ser el UUID del débito original
           allOf: [{$ref: '#/components/schemas/Identifier'}]
         idempotency_key: {$ref: '#/components/schemas/Identifier'}
+    GlobalEntry:
+      type: object
+      required: [operation_id, amount, balance_after, currency, issuer]
+      properties:
+        operation_id: {type: string, format: uuid}
+        amount: {type: integer, format: int64}
+        balance_after: {type: integer, format: int64}
+        currency: {type: string, enum: [DC]}
+        issuer: {type: string}
     Receipt:
       type: object
       required: [operation_id, status, amount, currency, balance_after, request]

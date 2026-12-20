@@ -12,12 +12,18 @@ class Command(BaseCommand):
         p.add_argument("mapping")
         p.add_argument("output")
         p.add_argument("--offline-copy", action="store_true")
+        p.add_argument("--expected-database", required=True)
 
     @transaction.atomic
-    def handle(self, mapping, output, offline_copy, **kwargs):
+    def handle(self, mapping, output, offline_copy, expected_database, **kwargs):
         if not offline_copy or connection.vendor != "postgresql":
             raise CommandError("Require offline PostgreSQL copy")
         with connection.cursor() as c:
+            c.execute("SELECT current_database()")
+            actual = c.fetchone()[0]
+            if actual != expected_database or not actual.startswith("h2_rehearsal_"):
+                raise CommandError("Require explicitly named h2_rehearsal_ copy")
+            c.execute("SET LOCAL lock_timeout='5s'")
             c.execute("LOCK TABLE bank_wallet,bank_transaction IN SHARE MODE")
         wallets = []
         users = set()

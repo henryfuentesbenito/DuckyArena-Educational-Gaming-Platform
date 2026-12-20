@@ -157,6 +157,15 @@ class BankTests(TransactionTestCase):
                 )
             ]
             f.write_text(json.dumps(data))
+            with self.assertRaises(CommandError):
+                call_command("ledger", snapshot=str(f), apply_sha256="0"*64)
+            self.assertFalse(Wallet.objects.exists())
+            bad = [dict(data[0], balance=5)]
+            f.write_text(json.dumps(bad))
+            with self.assertRaises(CommandError):
+                call_command("ledger", snapshot=str(f))
+            self.assertFalse(Wallet.objects.exists())
+            f.write_text(json.dumps(data))
             call_command("ledger", snapshot=str(f))
             self.assertFalse(Wallet.objects.exists())
             sha = hashlib.sha256(f.read_bytes()).hexdigest()
@@ -184,3 +193,59 @@ class BankTests(TransactionTestCase):
     @override_settings(CLIENTS={"arena": dict(cfg, rpm=1)})
     def test_rate(self):
         self.assertEqual(self.c.get("/v1/wallets/s/balance").status_code, 429)
+
+    def test_rejection_immutable(self):
+        from .models import Rejection
+        self.assertEqual(self.send('reject', 'debit').status_code, 422)
+        with self.assertRaises(DatabaseError):
+            Rejection.objects.update(result={})
+        with self.assertRaises(DatabaseError):
+            Rejection.objects.all().delete()
+
+    def test_cross_subject_key(self):
+        self.send()
+        self.c.put('/v1/wallets/t')
+        p = dict(payload(), subject='t')
+        self.assertEqual(self.c.post('/v1/operations', p, content_type='application/json').status_code, 409)
+        self.assertEqual(Wallet.objects.get(global_subject='t').available_balance, 0)
+
+    def test_overflow(self):
+        self.assertEqual(self.send(amount=2**63-1).status_code, 200)
+        self.assertEqual(self.send('overflow', amount=1).status_code, 422)
+        self.assertEqual(Wallet.objects.get().available_balance, 2**63-1)
+
+    def test_expired_and_revoked(self):
+        from .models import Token
+        Token.objects.update(expires=0)
+        self.assertEqual(self.c.get('/v1/wallets/s/balance').status_code, 401)
+        self.c = self.login_client('arena')
+        with self.settings(CLIENTS={'arena': dict(cfg, scopes=['read'])}):
+            self.assertEqual(self.send().status_code, 403)
+
+    def test_global_history(self):
+        self.send()
+        post('other', payload('other'))
+        url = '/v1/wallets/s/transactions'
+        self.assertEqual(self.c.get(url, {'scope':'global'}).status_code, 403)
+        with self.settings(CLIENTS={'arena':dict(cfg, scopes=cfg['scopes']+['history_global'])}):
+            c = self.login_client('arena')
+            self.assertEqual(len(c.get(url).json()['items']), 1)
+            items = c.get(url, {'scope':'global'}).json()['items']
+            self.assertEqual(len(items), 2)
+            self.assertNotIn('request', items[0])
+            self.assertEqual(c.get('/v1/wallets/z/transactions', {'scope':'global'}).status_code, 403)
+
+    def test_reversal_race(self):
+        from threading import Barrier
+        self.send()
+        oid = self.send('buy', 'debit').json()['operation_id']
+        gate = Barrier(2)
+        def worker(key):
+            try:
+                gate.wait(5)
+                return self.send(key, 'reversal', 10, oid).status_code
+            finally:
+                connections.close_all()
+        with ThreadPoolExecutor(2) as pool:
+            self.assertEqual(sorted(pool.map(worker, ['r1','r2'])), [200,409])
+        self.assertEqual(Wallet.objects.get().available_balance, 10)

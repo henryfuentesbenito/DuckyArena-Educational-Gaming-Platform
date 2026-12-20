@@ -39,7 +39,10 @@ def token(r):
     limit("auth:" + r.META.get("REMOTE_ADDR", ""), 60)
     auth = r.headers.get("Authorization", "")
     require(auth.startswith("Basic "), 401, "invalid_client")
-    issuer, secret = base64.b64decode(auth[6:], validate=True).decode().split(":", 1)
+    try:
+        issuer, secret = base64.b64decode(auth[6:], validate=True).decode().split(":", 1)
+    except (ValueError, UnicodeError):
+        raise Error(401, "invalid_client")
     config = settings.CLIENTS.get(issuer)
     require(
         config
@@ -201,13 +204,20 @@ def route(r, action, subject=None, key=None, oid=None):
     if action == "history":
         cursor = int(r.GET.get("cursor", 2**63 - 1))
         require(0 < cursor < 2**63)
+        global_history = r.GET.get("scope", "own")
+        require(global_history in ("own", "global"))
+        rows_query = w.transaction_set.filter(id__lt=cursor)
+        if global_history == "global":
+            allow("history_global")
+        else:
+            rows_query = rows_query.filter(issuer=t.issuer)
         rows = list(
-            w.transaction_set.filter(issuer=t.issuer, id__lt=cursor).order_by("-id")[
+            rows_query.order_by("-id")[
                 :51
             ]
         )
         return dict(
-            items=[receipt(i) for i in rows[:50]],
+            items=[dict(operation_id=str(i.operation_id), amount=i.amount, balance_after=i.balance_after, currency="DC", issuer=i.issuer) if global_history == "global" else receipt(i) for i in rows[:50]],
             next_cursor=rows[49].id if len(rows) > 50 else None,
         )
     return dict(subject=subject, balance=w.available_balance, currency="DC")

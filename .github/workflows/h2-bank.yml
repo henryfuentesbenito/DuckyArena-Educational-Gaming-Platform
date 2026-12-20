@@ -8,6 +8,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests_p5 -v
       - run: python3 p5_local.py init
       - run: docker compose --env-file .env.h2 -f compose.h2.yml up -d --build
       - run: python3 p5_local.py smoke

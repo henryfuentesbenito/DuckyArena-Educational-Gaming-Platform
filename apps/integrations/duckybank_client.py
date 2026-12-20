@@ -51,26 +51,26 @@ class BankClient:
             conn.close()
 
     def call(self, method, path, p=None):
-        if time.monotonic() >= self.expiry:
-            self.token = self._http(
-                "POST",
-                "/oauth/token",
-                self.basic,
-                urlencode({"grant_type": "client_credentials"}),
-                "application/x-www-form-urlencoded",
-            )["access_token"]
-            self.expiry = time.monotonic() + 270
-        try:
-            return self._http(
-                method,
-                "/v1/" + path,
-                "Bearer " + self.token,
-                json.dumps(p) if p else None,
-            )
-        except BankError as e:
-            if e.args[0] == 401:
+        for attempt in range(2):
+            if time.monotonic() >= self.expiry:
+                token = self._http(
+                    "POST", "/oauth/token", self.basic,
+                    urlencode({"grant_type": "client_credentials"}),
+                    "application/x-www-form-urlencoded",
+                )
+                if not isinstance(token, dict) or not isinstance(token.get("access_token"), str) or not token["access_token"]:
+                    raise ValueError("invalid token response")
+                self.token = token["access_token"]
+                self.expiry = time.monotonic() + 270
+            try:
+                return self._http(method, "/v1/" + path, "Bearer " + self.token,
+                                  json.dumps(p) if p else None)
+            except BankError as e:
+                if e.args[0] != 401:
+                    raise
                 self.expiry = 0
-            raise
+                if attempt:
+                    raise
 
     def provision(self, s):
         return self.call("PUT", "wallets/" + segment(s))
@@ -93,32 +93,43 @@ class BankClient:
     def operation(self, oid):
         return self.call("GET", "operations/" + segment(oid))
 
+    @staticmethod
+    def _receipt(result, p):
+        import uuid
+        if not isinstance(result, dict) or result.get("request") != p:
+            raise ValueError("unverified receipt")
+        if result.get("status") == "rejected" and result.get("error") in ("insufficient_balance", "balance_limit"):
+            raise BankError(422, result)
+        if (result.get("status") != "applied" or result.get("currency") != "DC"
+                or type(result.get("amount")) is not int or result["amount"] != p["amount"]
+                or type(result.get("balance_after")) is not int
+                or not 0 <= result["balance_after"] < 2**63
+                or not isinstance(result.get("operation_id"), str)):
+            raise ValueError("invalid receipt")
+        uuid.UUID(result["operation_id"])
+        return result
+
     def submit(self, **p):
         key = segment(p["idempotency_key"])
-        transient = (OSError, http.client.HTTPException, ValueError, KeyError)
+        transient = (OSError, http.client.HTTPException, ValueError, KeyError, TypeError)
+        uncertain = False
         for attempt in range(3):
             try:
-                result = self.call("POST", "operations", p)
-                if result["request"] != p or result["status"] != "applied":
-                    raise ValueError()
-                return result
+                return self._receipt(self.call("POST", "operations", p), p)
             except transient:
-                time.sleep(0.15 * 2**attempt)
-                try:
-                    old = self.lookup(key)
-                except transient:
-                    continue
-                except BankError as e:
-                    if e.args[0] != 404:
-                        raise Uncertain(key) from e
-                    continue
-                if old.get("request") != p:
-                    raise BankError(409, "key_conflict")
-                if old.get("status") == "rejected":
-                    raise BankError(422, old)
-                return old
+                uncertain = True
             except BankError as e:
-                if attempt:
+                if not uncertain:
+                    raise
+            time.sleep(0.15 * 2**attempt)
+            try:
+                old = self.lookup(key)
+                return self._receipt(old, p)
+            except transient:
+                continue
+            except BankError as e:
+                if e.args[0] == 422 and len(e.args) > 1 and isinstance(e.args[1], dict) and e.args[1].get("request") == p:
+                    raise
+                if e.args[0] != 404:
                     raise Uncertain(key) from e
-                raise
         raise Uncertain(key)
