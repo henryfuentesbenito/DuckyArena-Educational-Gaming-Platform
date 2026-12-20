@@ -121,6 +121,62 @@ def _catalogs(using):
     return levels, stages, codes
 
 
+_REPLAY_FIELDS = (
+    "level_before", "level_after", "stage_before_code", "stage_after_code",
+    "crossed_levels", "crossed_stage_codes", "stat_points_awarded",
+    "available_points_after",
+)
+
+
+def _result_snapshot(result):
+    # JSON conserva los códigos y saldos del instante de concesión, no los actuales.
+    snapshot = {name: getattr(result, name) for name in _REPLAY_FIELDS}
+    for name in ("crossed_levels", "crossed_stage_codes"):
+        snapshot[name] = list(snapshot[name])
+    return {"version": 1, **snapshot}
+
+
+def _replay_fields(snapshot, evolution_count):
+    if snapshot is None:
+        # Eventos anteriores a 0016: los campos ausentes nunca se inventan.
+        return dict.fromkeys(_REPLAY_FIELDS)
+
+    def invalid():
+        raise InconsistentProgressError("Snapshot de resultado XP inválido.")
+
+    if (not isinstance(snapshot, dict)
+            or set(snapshot) != {*_REPLAY_FIELDS, "version"}
+            or type(snapshot["version"]) is not int
+            or snapshot["version"] != 1):
+        invalid()
+    for name in ("level_before", "level_after", "stat_points_awarded",
+                 "available_points_after"):
+        value = snapshot[name]
+        if type(value) is not int or value < (1 if name.startswith("level") else 0):
+            invalid()
+    before, after = snapshot["level_before"], snapshot["level_after"]
+    levels = snapshot["crossed_levels"]
+    if (not isinstance(levels, list) or not before <= after
+            or len(levels) != after - before
+            or any(type(level) is not int or level != before + index
+                   for index, level in enumerate(levels, 1))):
+        invalid()
+    stages = snapshot["crossed_stage_codes"]
+    start, end = snapshot["stage_before_code"], snapshot["stage_after_code"]
+    if (not isinstance(stages, list) or len(stages) != evolution_count
+            or len(stages) > 6
+            or any(not isinstance(code, str) or not 1 <= len(code) <= 32
+                   for code in [start, end, *stages])
+            or len(set([start, *stages])) != 1 + len(stages)
+            or end != (stages[-1] if stages else start)):
+        invalid()
+    return {
+        **{name: snapshot[name] for name in _REPLAY_FIELDS},
+        "crossed_levels": tuple(levels),
+        "crossed_stage_codes": tuple(stages),
+    }
+
+
 def _replay(profile, event, using):
     if any(not isinstance(value, int) or isinstance(value, bool) for value in
            (event.amount, event.xp_before, event.xp_after)):
@@ -144,9 +200,7 @@ def _replay(profile, event, using):
         xp_before=event.xp_before, xp_after=event.xp_after,
         evolution_event_ids=tuple(row[0] for row in evolutions),
         evolved_stage_ids=tuple(row[1] for row in evolutions),
-        level_before=None, level_after=None, stage_before_code=None, stage_after_code=None,
-        crossed_levels=None, crossed_stage_codes=None, stat_points_awarded=None,
-        available_points_after=None,
+        **_replay_fields(event.result_snapshot, len(evolutions)),
     )
 
 
@@ -237,7 +291,7 @@ def grant_historical_xp(profile, amount, operation_key):
                 # Historical isolated service: preserve its original point semantics.
                 stats.available_points = points_after
                 stats.save(using=using, update_fields=["available_points"])
-            return XPGrantResult(
+            result = XPGrantResult(
                 replayed=False, profile_id=current.pk, xp_event_id=event.pk,
                 amount=amount, operation_key=operation_key,
                 xp_before=change.xp_before, xp_after=change.xp_after,
@@ -249,6 +303,11 @@ def grant_historical_xp(profile, amount, operation_key):
                 stat_points_awarded=change.total_stat_points_awarded,
                 available_points_after=points_after,
             )
+            # Mismo atomic que XP, evoluciones y stats: no queda un evento nuevo
+            # sin snapshot incluso si falla la escritura final.
+            event.result_snapshot = _result_snapshot(result)
+            event.save(using=using, update_fields=["result_snapshot"])
+            return result
     except DatabaseError as error:
         # atomic ya revirtió; jamás convertir una colisión/fallo en replay supuesto.
         raise XPDatabaseError("Concesión abortada por error de BD.") from error

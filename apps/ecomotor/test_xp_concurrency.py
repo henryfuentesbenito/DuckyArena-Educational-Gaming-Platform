@@ -1,6 +1,7 @@
 """Transacciones S3 realmente solapadas, en SQLite temporal file-backed."""
 
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event, get_ident
@@ -107,7 +108,7 @@ class XPConcurrencyTests(TransactionTestCase):
         self.assertTrue(second.replayed)
         self.assertEqual(first.xp_event_id, second.xp_event_id)
         self.assertEqual(first.evolution_event_ids, second.evolution_event_ids)
-        self.assertIsNone(second.stat_points_awarded)
+        self.assertEqual(second, replace(first, replayed=True))
         self.assert_persisted(17, 2, 2, 9, 1, 1)
 
     def test_simultaneous_same_key_different_amount_reports_conflict(self):

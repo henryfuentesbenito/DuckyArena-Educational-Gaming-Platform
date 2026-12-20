@@ -114,6 +114,8 @@ class XPEvent(models.Model):
     amount = models.PositiveBigIntegerField(validators=[MinValueValidator(1)])
     xp_before = models.PositiveBigIntegerField()
     xp_after = models.PositiveBigIntegerField()
+    # Null para concesiones anteriores a V4.5.1: no reconstruir pasado.
+    result_snapshot = models.JSONField(null=True, blank=True)
     operation_key = models.CharField(max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
 
