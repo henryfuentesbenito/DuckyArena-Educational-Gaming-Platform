@@ -1,0 +1,10 @@
+<form method="post" action="/identity/start/">
+  {% csrf_token %}
+  {% if signup %}
+    <input type="hidden" name="signup" value="1">
+    <button class="btn gold">Crear mi cuenta con el proveedor central</button>
+    <p>Si ya tienes un jugador local, solicita la migración antes de darte de alta.</p>
+  {% else %}
+    <button>Entrar con la cuenta compartida</button>
+  {% endif %}
+</form>

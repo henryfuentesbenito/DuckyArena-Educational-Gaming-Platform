@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     'apps.bank.apps.BankConfig',
     'apps.shop.apps.ShopConfig',
     "apps.portal.apps.PortalConfig",
+    "apps.identity",
 ]
 
 MIDDLEWARE = [
@@ -81,6 +82,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'apps.identity.views.context',
             ],
         },
     },
@@ -162,3 +164,12 @@ ECOMOTOR_OFFICIAL_CATALOG = True
 REQUIRE_PLAYER_ONBOARDING = os.environ.get('DUCKY_REQUIRE_ONBOARDING', '0') == '1'
 MIDDLEWARE.insert(MIDDLEWARE.index('django.contrib.auth.middleware.AuthenticationMiddleware') + 1,
                   'apps.portal.onboarding.PlayerOnboardingMiddleware')
+
+# P6 is opt-in. Never infer endpoints from an incoming request.
+P6_ENABLED = os.getenv("P6_ENABLED") == "1"
+P6_SIGNUP = os.getenv("P6_SIGNUP") == "1"
+P6_BANK = os.getenv("P6_BANK") == "1"
+P6 = {k: os.getenv("P6_" + k, "") for k in (
+    "ISSUER", "AUTHORIZE", "TOKEN", "JWKS", "CALLBACK", "CLIENT", "SECRET",
+    "BANK_URL", "BANK_ISSUER", "BANK_SECRET",
+)}

@@ -20,6 +20,7 @@ from django.views.generic import RedirectView
 from django.contrib.auth import views as auth_views
 from apps.portal import views as ui
 urlpatterns = [
+    path('identity/', include('apps.identity.urls')),
     path("favicon.ico", RedirectView.as_view(url="/static/team5_ui/img/characters/ducky_male.png", permanent=False)),
     path('admin/',admin.site.urls),
     path('escape/', include('apps.escape_arenas.urls')),
