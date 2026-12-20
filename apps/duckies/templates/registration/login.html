@@ -6,6 +6,7 @@
 </head>
 <body>
     <h1>Iniciar sesión</h1>
+    {% if p6_login %}{% include "identity/button.html" %}{% endif %}
 
     <form method="post">
         {% csrf_token %}

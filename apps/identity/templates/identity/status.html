@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Acceso compartido · DuckyArena</title>
+<main><h1>Cuenta compartida verificada</h1>
+<p>{% if not bank %}Banco externo desactivado.{% elif ready %}Cartera externa preparada.{% else %}Cartera externa pendiente. Puedes continuar sin repetir el registro.{% endif %}</p>
+<p>La tienda y las recompensas siguen usando la cartera local.</p>
+<a href="/">Continuar a DuckyArena</a>
+<form method="post" action="/accounts/logout/">{% csrf_token %}<button>Cerrar sesión local</button></form>
+</main></html>
