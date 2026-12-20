@@ -1,0 +1,28 @@
+name: duckybank-h2
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: duckybank
+      POSTGRES_USER: duckybank
+      POSTGRES_PASSWORD: ${BANK_PASSWORD:?}
+    volumes:
+      - bankdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "duckybank", "-d", "duckybank"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: ./services/duckybank
+    env_file: .env.h2
+    environment:
+      BANK_HOST: db
+      BANK_LOCAL: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:58080:8000"
+volumes:
+  bankdata:

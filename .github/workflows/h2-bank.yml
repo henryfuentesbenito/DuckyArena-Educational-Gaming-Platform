@@ -1,0 +1,16 @@
+name: H2 Bank
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 p5_local.py init
+      - run: docker compose --env-file .env.h2 -f compose.h2.yml up -d --build
+      - run: python3 p5_local.py smoke
+      - run: docker compose --env-file .env.h2 -f compose.h2.yml exec -T api python manage.py makemigrations --check --dry-run
+      - run: docker compose --env-file .env.h2 -f compose.h2.yml exec -T api python manage.py test
+      - run: docker compose --env-file .env.h2 -f compose.h2.yml exec -T api python manage.py ledger
