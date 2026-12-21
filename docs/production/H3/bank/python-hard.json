@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "python",
+  "difficulty": "hard",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "python-hard-01",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x*x for x in range(4) if x % 2 == 1)",
+      "options": [
+        {
+          "id": "0",
+          "text": "10"
+        },
+        {
+          "id": "1",
+          "text": "8"
+        },
+        {
+          "id": "2",
+          "text": "17"
+        },
+        {
+          "id": "3",
+          "text": "7"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "12"
+        },
+        {
+          "id": "5",
+          "text": "6"
+        },
+        {
+          "id": "6",
+          "text": "4"
+        },
+        {
+          "id": "7",
+          "text": "14"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 10."
+    },
+    {
+      "id": "python-hard-02",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len({(x*x) % 5 for x in range(5)})",
+      "options": [
+        {
+          "id": "0",
+          "text": "3"
+        },
+        {
+          "id": "1",
+          "text": "2"
+        },
+        {
+          "id": "2",
+          "text": "12"
+        },
+        {
+          "id": "3",
+          "text": "0"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "1"
+        },
+        {
+          "id": "6",
+          "text": "11"
+        },
+        {
+          "id": "7",
+          "text": "6"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 3."
+    },
+    {
+      "id": "python-hard-03",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x+y for x in range(6) for y in range(x) if y%4==0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "24"
+        },
+        {
+          "id": "1",
+          "text": "27"
+        },
+        {
+          "id": "2",
+          "text": "32"
+        },
+        {
+          "id": "3",
+          "text": "22"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "18"
+        },
+        {
+          "id": "5",
+          "text": "33"
+        },
+        {
+          "id": "6",
+          "text": "28"
+        },
+        {
+          "id": "7",
+          "text": "25"
+        }
+      ],
+      "explanation": "Para cada x toma los múltiplos de la segunda variable de paso menores que x y suma cada par. Resultado = 24."
+    },
+    {
+      "id": "python-hard-04",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x*x for x in range(7) if x % 5 == 1)",
+      "options": [
+        {
+          "id": "0",
+          "text": "38"
+        },
+        {
+          "id": "1",
+          "text": "31"
+        },
+        {
+          "id": "2",
+          "text": "37"
+        },
+        {
+          "id": "3",
+          "text": "28"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "32"
+        },
+        {
+          "id": "5",
+          "text": "29"
+        },
+        {
+          "id": "6",
+          "text": "41"
+        },
+        {
+          "id": "7",
+          "text": "30"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 37."
+    },
+    {
+      "id": "python-hard-05",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len({(x*x) % 8 for x in range(8)})",
+      "options": [
+        {
+          "id": "0",
+          "text": "3"
+        },
+        {
+          "id": "1",
+          "text": "1"
+        },
+        {
+          "id": "2",
+          "text": "10"
+        },
+        {
+          "id": "3",
+          "text": "11"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "6"
+        },
+        {
+          "id": "6",
+          "text": "5"
+        },
+        {
+          "id": "7",
+          "text": "2"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 3."
+    },
+    {
+      "id": "python-hard-06",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x+y for x in range(9) for y in range(x) if y%3==0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "108"
+        },
+        {
+          "id": "1",
+          "text": "111"
+        },
+        {
+          "id": "2",
+          "text": "116"
+        },
+        {
+          "id": "3",
+          "text": "101"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "98"
+        },
+        {
+          "id": "5",
+          "text": "128"
+        },
+        {
+          "id": "6",
+          "text": "126"
+        },
+        {
+          "id": "7",
+          "text": "96"
+        }
+      ],
+      "explanation": "Para cada x toma los múltiplos de la segunda variable de paso menores que x y suma cada par. Resultado = 108."
+    },
+    {
+      "id": "python-hard-07",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x*x for x in range(10) if x % 4 == 1)",
+      "options": [
+        {
+          "id": "0",
+          "text": "107"
+        },
+        {
+          "id": "1",
+          "text": "83"
+        },
+        {
+          "id": "2",
+          "text": "122"
+        },
+        {
+          "id": "3",
+          "text": "128"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "96"
+        },
+        {
+          "id": "5",
+          "text": "120"
+        },
+        {
+          "id": "6",
+          "text": "116"
+        },
+        {
+          "id": "7",
+          "text": "94"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 107."
+    },
+    {
+      "id": "python-hard-08",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len({(x*x) % 11 for x in range(11)})",
+      "options": [
+        {
+          "id": "0",
+          "text": "7"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "11"
+        },
+        {
+          "id": "3",
+          "text": "5"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1"
+        },
+        {
+          "id": "5",
+          "text": "0"
+        },
+        {
+          "id": "6",
+          "text": "13"
+        },
+        {
+          "id": "7",
+          "text": "12"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 6."
+    },
+    {
+      "id": "python-hard-09",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x+y for x in range(12) for y in range(x) if y%2==0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "359"
+        },
+        {
+          "id": "1",
+          "text": "381"
+        },
+        {
+          "id": "2",
+          "text": "367"
+        },
+        {
+          "id": "3",
+          "text": "429"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "430"
+        },
+        {
+          "id": "5",
+          "text": "412"
+        },
+        {
+          "id": "6",
+          "text": "352"
+        },
+        {
+          "id": "7",
+          "text": "395"
+        }
+      ],
+      "explanation": "Para cada x toma los múltiplos de la segunda variable de paso menores que x y suma cada par. Resultado = 381."
+    },
+    {
+      "id": "python-hard-10",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x*x for x in range(13) if x % 3 == 1)",
+      "options": [
+        {
+          "id": "0",
+          "text": "166"
+        },
+        {
+          "id": "1",
+          "text": "178"
+        },
+        {
+          "id": "2",
+          "text": "162"
+        },
+        {
+          "id": "3",
+          "text": "193"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "130"
+        },
+        {
+          "id": "5",
+          "text": "181"
+        },
+        {
+          "id": "6",
+          "text": "206"
+        },
+        {
+          "id": "7",
+          "text": "199"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 166."
+    },
+    {
+      "id": "python-hard-11",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len({(x*x) % 14 for x in range(14)})",
+      "options": [
+        {
+          "id": "0",
+          "text": "8"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "5"
+        },
+        {
+          "id": "3",
+          "text": "6"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "15"
+        },
+        {
+          "id": "5",
+          "text": "2"
+        },
+        {
+          "id": "6",
+          "text": "10"
+        },
+        {
+          "id": "7",
+          "text": "12"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 8."
+    },
+    {
+      "id": "python-hard-12",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x+y for x in range(15) for y in range(x) if y%5==0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "371"
+        },
+        {
+          "id": "1",
+          "text": "296"
+        },
+        {
+          "id": "2",
+          "text": "330"
+        },
+        {
+          "id": "3",
+          "text": "333"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "307"
+        },
+        {
+          "id": "5",
+          "text": "297"
+        },
+        {
+          "id": "6",
+          "text": "386"
+        },
+        {
+          "id": "7",
+          "text": "388"
+        }
+      ],
+      "explanation": "Para cada x toma los múltiplos de la segunda variable de paso menores que x y suma cada par. Resultado = 330."
+    },
+    {
+      "id": "python-hard-13",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x*x for x in range(16) if x % 2 == 1)",
+      "options": [
+        {
+          "id": "0",
+          "text": "556"
+        },
+        {
+          "id": "1",
+          "text": "653"
+        },
+        {
+          "id": "2",
+          "text": "641"
+        },
+        {
+          "id": "3",
+          "text": "680"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "618"
+        },
+        {
+          "id": "5",
+          "text": "839"
+        },
+        {
+          "id": "6",
+          "text": "546"
+        },
+        {
+          "id": "7",
+          "text": "576"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 680."
+    },
+    {
+      "id": "python-hard-14",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len({(x*x) % 17 for x in range(17)})",
+      "options": [
+        {
+          "id": "0",
+          "text": "15"
+        },
+        {
+          "id": "1",
+          "text": "18"
+        },
+        {
+          "id": "2",
+          "text": "7"
+        },
+        {
+          "id": "3",
+          "text": "9"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "14"
+        },
+        {
+          "id": "5",
+          "text": "11"
+        },
+        {
+          "id": "6",
+          "text": "6"
+        },
+        {
+          "id": "7",
+          "text": "17"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 9."
+    },
+    {
+      "id": "python-hard-15",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x+y for x in range(18) for y in range(x) if y%4==0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "565"
+        },
+        {
+          "id": "1",
+          "text": "540"
+        },
+        {
+          "id": "2",
+          "text": "610"
+        },
+        {
+          "id": "3",
+          "text": "705"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "860"
+        },
+        {
+          "id": "5",
+          "text": "567"
+        },
+        {
+          "id": "6",
+          "text": "535"
+        },
+        {
+          "id": "7",
+          "text": "690"
+        }
+      ],
+      "explanation": "Para cada x toma los múltiplos de la segunda variable de paso menores que x y suma cada par. Resultado = 705."
+    },
+    {
+      "id": "python-hard-16",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x*x for x in range(19) if x % 5 == 1)",
+      "options": [
+        {
+          "id": "0",
+          "text": "460"
+        },
+        {
+          "id": "1",
+          "text": "509"
+        },
+        {
+          "id": "2",
+          "text": "414"
+        },
+        {
+          "id": "3",
+          "text": "409"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "324"
+        },
+        {
+          "id": "5",
+          "text": "326"
+        },
+        {
+          "id": "6",
+          "text": "401"
+        },
+        {
+          "id": "7",
+          "text": "368"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 414."
+    },
+    {
+      "id": "python-hard-17",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len({(x*x) % 20 for x in range(20)})",
+      "options": [
+        {
+          "id": "0",
+          "text": "11"
+        },
+        {
+          "id": "1",
+          "text": "0"
+        },
+        {
+          "id": "2",
+          "text": "6"
+        },
+        {
+          "id": "3",
+          "text": "13"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "5"
+        },
+        {
+          "id": "5",
+          "text": "8"
+        },
+        {
+          "id": "6",
+          "text": "4"
+        },
+        {
+          "id": "7",
+          "text": "10"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 6."
+    },
+    {
+      "id": "python-hard-18",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x+y for x in range(21) for y in range(x) if y%3==0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "1219"
+        },
+        {
+          "id": "1",
+          "text": "1836"
+        },
+        {
+          "id": "2",
+          "text": "1470"
+        },
+        {
+          "id": "3",
+          "text": "1798"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1390"
+        },
+        {
+          "id": "5",
+          "text": "1472"
+        },
+        {
+          "id": "6",
+          "text": "1291"
+        },
+        {
+          "id": "7",
+          "text": "1276"
+        }
+      ],
+      "explanation": "Para cada x toma los múltiplos de la segunda variable de paso menores que x y suma cada par. Resultado = 1470."
+    },
+    {
+      "id": "python-hard-19",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x*x for x in range(22) if x % 4 == 1)",
+      "options": [
+        {
+          "id": "0",
+          "text": "1006"
+        },
+        {
+          "id": "1",
+          "text": "1225"
+        },
+        {
+          "id": "2",
+          "text": "1096"
+        },
+        {
+          "id": "3",
+          "text": "999"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1193"
+        },
+        {
+          "id": "5",
+          "text": "1201"
+        },
+        {
+          "id": "6",
+          "text": "934"
+        },
+        {
+          "id": "7",
+          "text": "1138"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 1006."
+    },
+    {
+      "id": "python-hard-20",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len({(x*x) % 23 for x in range(23)})",
+      "options": [
+        {
+          "id": "0",
+          "text": "6"
+        },
+        {
+          "id": "1",
+          "text": "20"
+        },
+        {
+          "id": "2",
+          "text": "14"
+        },
+        {
+          "id": "3",
+          "text": "12"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "18"
+        },
+        {
+          "id": "5",
+          "text": "13"
+        },
+        {
+          "id": "6",
+          "text": "9"
+        },
+        {
+          "id": "7",
+          "text": "19"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 12."
+    },
+    {
+      "id": "python-hard-21",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x+y for x in range(24) for y in range(x) if y%2==0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "3468"
+        },
+        {
+          "id": "1",
+          "text": "3246"
+        },
+        {
+          "id": "2",
+          "text": "3996"
+        },
+        {
+          "id": "3",
+          "text": "2552"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "3572"
+        },
+        {
+          "id": "5",
+          "text": "3105"
+        },
+        {
+          "id": "6",
+          "text": "3672"
+        },
+        {
+          "id": "7",
+          "text": "3062"
+        }
+      ],
+      "explanation": "Para cada x toma los múltiplos de la segunda variable de paso menores que x y suma cada par. Resultado = 3246."
+    },
+    {
+      "id": "python-hard-22",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x*x for x in range(25) if x % 3 == 1)",
+      "options": [
+        {
+          "id": "0",
+          "text": "1303"
+        },
+        {
+          "id": "1",
+          "text": "1345"
+        },
+        {
+          "id": "2",
+          "text": "1436"
+        },
+        {
+          "id": "3",
+          "text": "1487"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1576"
+        },
+        {
+          "id": "5",
+          "text": "1444"
+        },
+        {
+          "id": "6",
+          "text": "1564"
+        },
+        {
+          "id": "7",
+          "text": "1347"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 1436."
+    },
+    {
+      "id": "python-hard-23",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len({(x*x) % 26 for x in range(26)})",
+      "options": [
+        {
+          "id": "0",
+          "text": "14"
+        },
+        {
+          "id": "1",
+          "text": "10"
+        },
+        {
+          "id": "2",
+          "text": "11"
+        },
+        {
+          "id": "3",
+          "text": "20"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "22"
+        },
+        {
+          "id": "5",
+          "text": "9"
+        },
+        {
+          "id": "6",
+          "text": "13"
+        },
+        {
+          "id": "7",
+          "text": "16"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 14."
+    },
+    {
+      "id": "python-hard-24",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x+y for x in range(27) for y in range(x) if y%5==0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "2025"
+        },
+        {
+          "id": "1",
+          "text": "1956"
+        },
+        {
+          "id": "2",
+          "text": "1718"
+        },
+        {
+          "id": "3",
+          "text": "1668"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "2422"
+        },
+        {
+          "id": "5",
+          "text": "1473"
+        },
+        {
+          "id": "6",
+          "text": "1567"
+        },
+        {
+          "id": "7",
+          "text": "1604"
+        }
+      ],
+      "explanation": "Para cada x toma los múltiplos de la segunda variable de paso menores que x y suma cada par. Resultado = 1956."
+    },
+    {
+      "id": "python-hard-25",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x*x for x in range(28) if x % 2 == 1)",
+      "options": [
+        {
+          "id": "0",
+          "text": "2751"
+        },
+        {
+          "id": "1",
+          "text": "3850"
+        },
+        {
+          "id": "2",
+          "text": "3654"
+        },
+        {
+          "id": "3",
+          "text": "3942"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "4522"
+        },
+        {
+          "id": "5",
+          "text": "4002"
+        },
+        {
+          "id": "6",
+          "text": "3754"
+        },
+        {
+          "id": "7",
+          "text": "3342"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 3654."
+    },
+    {
+      "id": "python-hard-26",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len({(x*x) % 29 for x in range(29)})",
+      "options": [
+        {
+          "id": "0",
+          "text": "9"
+        },
+        {
+          "id": "1",
+          "text": "19"
+        },
+        {
+          "id": "2",
+          "text": "23"
+        },
+        {
+          "id": "3",
+          "text": "15"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "18"
+        },
+        {
+          "id": "5",
+          "text": "17"
+        },
+        {
+          "id": "6",
+          "text": "10"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 15."
+    },
+    {
+      "id": "python-hard-27",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x+y for x in range(30) for y in range(x) if y%4==0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "3312"
+        },
+        {
+          "id": "1",
+          "text": "3617"
+        },
+        {
+          "id": "2",
+          "text": "3636"
+        },
+        {
+          "id": "3",
+          "text": "2552"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "3349"
+        },
+        {
+          "id": "5",
+          "text": "2634"
+        },
+        {
+          "id": "6",
+          "text": "3131"
+        },
+        {
+          "id": "7",
+          "text": "3524"
+        }
+      ],
+      "explanation": "Para cada x toma los múltiplos de la segunda variable de paso menores que x y suma cada par. Resultado = 3312."
+    },
+    {
+      "id": "python-hard-28",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x*x for x in range(31) if x % 5 == 1)",
+      "options": [
+        {
+          "id": "0",
+          "text": "1531"
+        },
+        {
+          "id": "1",
+          "text": "1778"
+        },
+        {
+          "id": "2",
+          "text": "1551"
+        },
+        {
+          "id": "3",
+          "text": "1811"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1403"
+        },
+        {
+          "id": "5",
+          "text": "1855"
+        },
+        {
+          "id": "6",
+          "text": "1907"
+        },
+        {
+          "id": "7",
+          "text": "1302"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 1531."
+    },
+    {
+      "id": "python-hard-29",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len({(x*x) % 32 for x in range(32)})",
+      "options": [
+        {
+          "id": "0",
+          "text": "7"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "2"
+        },
+        {
+          "id": "3",
+          "text": "1"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "3"
+        },
+        {
+          "id": "6",
+          "text": "14"
+        },
+        {
+          "id": "7",
+          "text": "13"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 7."
+    },
+    {
+      "id": "python-hard-30",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(x+y for x in range(33) for y in range(x) if y%3==0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "6851"
+        },
+        {
+          "id": "1",
+          "text": "5808"
+        },
+        {
+          "id": "2",
+          "text": "6746"
+        },
+        {
+          "id": "3",
+          "text": "5841"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "7143"
+        },
+        {
+          "id": "5",
+          "text": "7014"
+        },
+        {
+          "id": "6",
+          "text": "6011"
+        },
+        {
+          "id": "7",
+          "text": "6169"
+        }
+      ],
+      "explanation": "Para cada x toma los múltiplos de la segunda variable de paso menores que x y suma cada par. Resultado = 5808."
+    }
+  ]
+}

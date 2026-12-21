@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "javascript",
+  "difficulty": "hard",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "javascript-hard-01",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Array.from({length:4},(_,i)=>i).filter(x=>x%2===0).reduce((s,x)=>s+x*x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "13"
+        },
+        {
+          "id": "1",
+          "text": "5"
+        },
+        {
+          "id": "2",
+          "text": "7"
+        },
+        {
+          "id": "3",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "12"
+        },
+        {
+          "id": "5",
+          "text": "2"
+        },
+        {
+          "id": "6",
+          "text": "0"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 4."
+    },
+    {
+      "id": "javascript-hard-02",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "new Set(Array.from({length:5},(_,x)=>x*x%5)).size",
+      "options": [
+        {
+          "id": "0",
+          "text": "0"
+        },
+        {
+          "id": "1",
+          "text": "4"
+        },
+        {
+          "id": "2",
+          "text": "3"
+        },
+        {
+          "id": "3",
+          "text": "9"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1"
+        },
+        {
+          "id": "5",
+          "text": "11"
+        },
+        {
+          "id": "6",
+          "text": "7"
+        },
+        {
+          "id": "7",
+          "text": "6"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 3."
+    },
+    {
+      "id": "javascript-hard-03",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[6,4,3].flatMap(x=>[x,x+1]).reduceRight((s,x)=>s*2+x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "214"
+        },
+        {
+          "id": "1",
+          "text": "245"
+        },
+        {
+          "id": "2",
+          "text": "252"
+        },
+        {
+          "id": "3",
+          "text": "212"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "224"
+        },
+        {
+          "id": "5",
+          "text": "256"
+        },
+        {
+          "id": "6",
+          "text": "215"
+        },
+        {
+          "id": "7",
+          "text": "279"
+        }
+      ],
+      "explanation": "Recorre los pares expandidos de derecha a izquierda duplicando el acumulador en cada paso. Resultado = 252."
+    },
+    {
+      "id": "javascript-hard-04",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Array.from({length:7},(_,i)=>i).filter(x=>x%5===0).reduce((s,x)=>s+x*x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "26"
+        },
+        {
+          "id": "1",
+          "text": "25"
+        },
+        {
+          "id": "2",
+          "text": "34"
+        },
+        {
+          "id": "3",
+          "text": "21"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "23"
+        },
+        {
+          "id": "5",
+          "text": "27"
+        },
+        {
+          "id": "6",
+          "text": "22"
+        },
+        {
+          "id": "7",
+          "text": "29"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 25."
+    },
+    {
+      "id": "javascript-hard-05",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "new Set(Array.from({length:8},(_,x)=>x*x%8)).size",
+      "options": [
+        {
+          "id": "0",
+          "text": "8"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "3"
+        },
+        {
+          "id": "3",
+          "text": "10"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "2"
+        },
+        {
+          "id": "5",
+          "text": "0"
+        },
+        {
+          "id": "6",
+          "text": "9"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 3."
+    },
+    {
+      "id": "javascript-hard-06",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[9,3,3].flatMap(x=>[x,x+1]).reduceRight((s,x)=>s*2+x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "279"
+        },
+        {
+          "id": "1",
+          "text": "249"
+        },
+        {
+          "id": "2",
+          "text": "193"
+        },
+        {
+          "id": "3",
+          "text": "263"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "252"
+        },
+        {
+          "id": "5",
+          "text": "245"
+        },
+        {
+          "id": "6",
+          "text": "251"
+        },
+        {
+          "id": "7",
+          "text": "276"
+        }
+      ],
+      "explanation": "Recorre los pares expandidos de derecha a izquierda duplicando el acumulador en cada paso. Resultado = 249."
+    },
+    {
+      "id": "javascript-hard-07",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Array.from({length:10},(_,i)=>i).filter(x=>x%4===0).reduce((s,x)=>s+x*x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "94"
+        },
+        {
+          "id": "1",
+          "text": "77"
+        },
+        {
+          "id": "2",
+          "text": "60"
+        },
+        {
+          "id": "3",
+          "text": "80"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "65"
+        },
+        {
+          "id": "5",
+          "text": "91"
+        },
+        {
+          "id": "6",
+          "text": "88"
+        },
+        {
+          "id": "7",
+          "text": "98"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 80."
+    },
+    {
+      "id": "javascript-hard-08",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "new Set(Array.from({length:11},(_,x)=>x*x%11)).size",
+      "options": [
+        {
+          "id": "0",
+          "text": "2"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "4"
+        },
+        {
+          "id": "3",
+          "text": "1"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9"
+        },
+        {
+          "id": "5",
+          "text": "3"
+        },
+        {
+          "id": "6",
+          "text": "8"
+        },
+        {
+          "id": "7",
+          "text": "14"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 6."
+    },
+    {
+      "id": "javascript-hard-09",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[12,2,3].flatMap(x=>[x,x+1]).reduceRight((s,x)=>s*2+x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "271"
+        },
+        {
+          "id": "1",
+          "text": "199"
+        },
+        {
+          "id": "2",
+          "text": "246"
+        },
+        {
+          "id": "3",
+          "text": "268"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "292"
+        },
+        {
+          "id": "5",
+          "text": "221"
+        },
+        {
+          "id": "6",
+          "text": "238"
+        },
+        {
+          "id": "7",
+          "text": "291"
+        }
+      ],
+      "explanation": "Recorre los pares expandidos de derecha a izquierda duplicando el acumulador en cada paso. Resultado = 246."
+    },
+    {
+      "id": "javascript-hard-10",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Array.from({length:13},(_,i)=>i).filter(x=>x%3===0).reduce((s,x)=>s+x*x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "277"
+        },
+        {
+          "id": "1",
+          "text": "208"
+        },
+        {
+          "id": "2",
+          "text": "210"
+        },
+        {
+          "id": "3",
+          "text": "270"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "263"
+        },
+        {
+          "id": "5",
+          "text": "335"
+        },
+        {
+          "id": "6",
+          "text": "235"
+        },
+        {
+          "id": "7",
+          "text": "316"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 270."
+    },
+    {
+      "id": "javascript-hard-11",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "new Set(Array.from({length:14},(_,x)=>x*x%14)).size",
+      "options": [
+        {
+          "id": "0",
+          "text": "7"
+        },
+        {
+          "id": "1",
+          "text": "8"
+        },
+        {
+          "id": "2",
+          "text": "13"
+        },
+        {
+          "id": "3",
+          "text": "6"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "5"
+        },
+        {
+          "id": "5",
+          "text": "4"
+        },
+        {
+          "id": "6",
+          "text": "14"
+        },
+        {
+          "id": "7",
+          "text": "10"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 8."
+    },
+    {
+      "id": "javascript-hard-12",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[15,5,3].flatMap(x=>[x,x+1]).reduceRight((s,x)=>s*2+x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "312"
+        },
+        {
+          "id": "1",
+          "text": "291"
+        },
+        {
+          "id": "2",
+          "text": "294"
+        },
+        {
+          "id": "3",
+          "text": "275"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "246"
+        },
+        {
+          "id": "5",
+          "text": "237"
+        },
+        {
+          "id": "6",
+          "text": "224"
+        },
+        {
+          "id": "7",
+          "text": "269"
+        }
+      ],
+      "explanation": "Recorre los pares expandidos de derecha a izquierda duplicando el acumulador en cada paso. Resultado = 291."
+    },
+    {
+      "id": "javascript-hard-13",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Array.from({length:16},(_,i)=>i).filter(x=>x%2===0).reduce((s,x)=>s+x*x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "676"
+        },
+        {
+          "id": "1",
+          "text": "560"
+        },
+        {
+          "id": "2",
+          "text": "529"
+        },
+        {
+          "id": "3",
+          "text": "561"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "469"
+        },
+        {
+          "id": "5",
+          "text": "589"
+        },
+        {
+          "id": "6",
+          "text": "556"
+        },
+        {
+          "id": "7",
+          "text": "586"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 560."
+    },
+    {
+      "id": "javascript-hard-14",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "new Set(Array.from({length:17},(_,x)=>x*x%17)).size",
+      "options": [
+        {
+          "id": "0",
+          "text": "13"
+        },
+        {
+          "id": "1",
+          "text": "11"
+        },
+        {
+          "id": "2",
+          "text": "8"
+        },
+        {
+          "id": "3",
+          "text": "9"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "6"
+        },
+        {
+          "id": "5",
+          "text": "5"
+        },
+        {
+          "id": "6",
+          "text": "14"
+        },
+        {
+          "id": "7",
+          "text": "18"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 9."
+    },
+    {
+      "id": "javascript-hard-15",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[18,4,3].flatMap(x=>[x,x+1]).reduceRight((s,x)=>s*2+x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "222"
+        },
+        {
+          "id": "1",
+          "text": "318"
+        },
+        {
+          "id": "2",
+          "text": "234"
+        },
+        {
+          "id": "3",
+          "text": "288"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "255"
+        },
+        {
+          "id": "5",
+          "text": "356"
+        },
+        {
+          "id": "6",
+          "text": "229"
+        },
+        {
+          "id": "7",
+          "text": "348"
+        }
+      ],
+      "explanation": "Recorre los pares expandidos de derecha a izquierda duplicando el acumulador en cada paso. Resultado = 288."
+    },
+    {
+      "id": "javascript-hard-16",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Array.from({length:19},(_,i)=>i).filter(x=>x%5===0).reduce((s,x)=>s+x*x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "350"
+        },
+        {
+          "id": "1",
+          "text": "266"
+        },
+        {
+          "id": "2",
+          "text": "403"
+        },
+        {
+          "id": "3",
+          "text": "315"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "296"
+        },
+        {
+          "id": "5",
+          "text": "306"
+        },
+        {
+          "id": "6",
+          "text": "365"
+        },
+        {
+          "id": "7",
+          "text": "272"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 350."
+    },
+    {
+      "id": "javascript-hard-17",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "new Set(Array.from({length:20},(_,x)=>x*x%20)).size",
+      "options": [
+        {
+          "id": "0",
+          "text": "12"
+        },
+        {
+          "id": "1",
+          "text": "8"
+        },
+        {
+          "id": "2",
+          "text": "0"
+        },
+        {
+          "id": "3",
+          "text": "6"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "14"
+        },
+        {
+          "id": "5",
+          "text": "3"
+        },
+        {
+          "id": "6",
+          "text": "2"
+        },
+        {
+          "id": "7",
+          "text": "15"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 6."
+    },
+    {
+      "id": "javascript-hard-18",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[21,3,3].flatMap(x=>[x,x+1]).reduceRight((s,x)=>s*2+x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "319"
+        },
+        {
+          "id": "1",
+          "text": "285"
+        },
+        {
+          "id": "2",
+          "text": "242"
+        },
+        {
+          "id": "3",
+          "text": "348"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "356"
+        },
+        {
+          "id": "5",
+          "text": "256"
+        },
+        {
+          "id": "6",
+          "text": "258"
+        },
+        {
+          "id": "7",
+          "text": "337"
+        }
+      ],
+      "explanation": "Recorre los pares expandidos de derecha a izquierda duplicando el acumulador en cada paso. Resultado = 285."
+    },
+    {
+      "id": "javascript-hard-19",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Array.from({length:22},(_,i)=>i).filter(x=>x%4===0).reduce((s,x)=>s+x*x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "880"
+        },
+        {
+          "id": "1",
+          "text": "1021"
+        },
+        {
+          "id": "2",
+          "text": "696"
+        },
+        {
+          "id": "3",
+          "text": "986"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "870"
+        },
+        {
+          "id": "5",
+          "text": "1055"
+        },
+        {
+          "id": "6",
+          "text": "916"
+        },
+        {
+          "id": "7",
+          "text": "1083"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 880."
+    },
+    {
+      "id": "javascript-hard-20",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "new Set(Array.from({length:23},(_,x)=>x*x%23)).size",
+      "options": [
+        {
+          "id": "0",
+          "text": "7"
+        },
+        {
+          "id": "1",
+          "text": "18"
+        },
+        {
+          "id": "2",
+          "text": "8"
+        },
+        {
+          "id": "3",
+          "text": "12"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "10"
+        },
+        {
+          "id": "5",
+          "text": "11"
+        },
+        {
+          "id": "6",
+          "text": "6"
+        },
+        {
+          "id": "7",
+          "text": "17"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 12."
+    },
+    {
+      "id": "javascript-hard-21",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[24,2,3].flatMap(x=>[x,x+1]).reduceRight((s,x)=>s*2+x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "282"
+        },
+        {
+          "id": "1",
+          "text": "334"
+        },
+        {
+          "id": "2",
+          "text": "244"
+        },
+        {
+          "id": "3",
+          "text": "316"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "317"
+        },
+        {
+          "id": "5",
+          "text": "239"
+        },
+        {
+          "id": "6",
+          "text": "220"
+        },
+        {
+          "id": "7",
+          "text": "271"
+        }
+      ],
+      "explanation": "Recorre los pares expandidos de derecha a izquierda duplicando el acumulador en cada paso. Resultado = 282."
+    },
+    {
+      "id": "javascript-hard-22",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Array.from({length:25},(_,i)=>i).filter(x=>x%3===0).reduce((s,x)=>s+x*x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "1851"
+        },
+        {
+          "id": "1",
+          "text": "1836"
+        },
+        {
+          "id": "2",
+          "text": "1521"
+        },
+        {
+          "id": "3",
+          "text": "1458"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1928"
+        },
+        {
+          "id": "5",
+          "text": "1942"
+        },
+        {
+          "id": "6",
+          "text": "2209"
+        },
+        {
+          "id": "7",
+          "text": "2272"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 1836."
+    },
+    {
+      "id": "javascript-hard-23",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "new Set(Array.from({length:26},(_,x)=>x*x%26)).size",
+      "options": [
+        {
+          "id": "0",
+          "text": "22"
+        },
+        {
+          "id": "1",
+          "text": "14"
+        },
+        {
+          "id": "2",
+          "text": "9"
+        },
+        {
+          "id": "3",
+          "text": "17"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "8"
+        },
+        {
+          "id": "6",
+          "text": "11"
+        },
+        {
+          "id": "7",
+          "text": "23"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 14."
+    },
+    {
+      "id": "javascript-hard-24",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[27,5,3].flatMap(x=>[x,x+1]).reduceRight((s,x)=>s*2+x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "328"
+        },
+        {
+          "id": "1",
+          "text": "327"
+        },
+        {
+          "id": "2",
+          "text": "404"
+        },
+        {
+          "id": "3",
+          "text": "354"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "273"
+        },
+        {
+          "id": "5",
+          "text": "289"
+        },
+        {
+          "id": "6",
+          "text": "393"
+        },
+        {
+          "id": "7",
+          "text": "278"
+        }
+      ],
+      "explanation": "Recorre los pares expandidos de derecha a izquierda duplicando el acumulador en cada paso. Resultado = 327."
+    },
+    {
+      "id": "javascript-hard-25",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Array.from({length:28},(_,i)=>i).filter(x=>x%2===0).reduce((s,x)=>s+x*x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "3428"
+        },
+        {
+          "id": "1",
+          "text": "3276"
+        },
+        {
+          "id": "2",
+          "text": "2518"
+        },
+        {
+          "id": "3",
+          "text": "2881"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "2521"
+        },
+        {
+          "id": "5",
+          "text": "3465"
+        },
+        {
+          "id": "6",
+          "text": "2618"
+        },
+        {
+          "id": "7",
+          "text": "3624"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 3276."
+    },
+    {
+      "id": "javascript-hard-26",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "new Set(Array.from({length:29},(_,x)=>x*x%29)).size",
+      "options": [
+        {
+          "id": "0",
+          "text": "11"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "13"
+        },
+        {
+          "id": "3",
+          "text": "15"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "17"
+        },
+        {
+          "id": "5",
+          "text": "16"
+        },
+        {
+          "id": "6",
+          "text": "18"
+        },
+        {
+          "id": "7",
+          "text": "22"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 15."
+    },
+    {
+      "id": "javascript-hard-27",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[30,4,3].flatMap(x=>[x,x+1]).reduceRight((s,x)=>s*2+x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "266"
+        },
+        {
+          "id": "1",
+          "text": "324"
+        },
+        {
+          "id": "2",
+          "text": "390"
+        },
+        {
+          "id": "3",
+          "text": "361"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "405"
+        },
+        {
+          "id": "5",
+          "text": "331"
+        },
+        {
+          "id": "6",
+          "text": "369"
+        },
+        {
+          "id": "7",
+          "text": "389"
+        }
+      ],
+      "explanation": "Recorre los pares expandidos de derecha a izquierda duplicando el acumulador en cada paso. Resultado = 324."
+    },
+    {
+      "id": "javascript-hard-28",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Array.from({length:31},(_,i)=>i).filter(x=>x%5===0).reduce((s,x)=>s+x*x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "2563"
+        },
+        {
+          "id": "1",
+          "text": "2652"
+        },
+        {
+          "id": "2",
+          "text": "2401"
+        },
+        {
+          "id": "3",
+          "text": "2275"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1914"
+        },
+        {
+          "id": "5",
+          "text": "2506"
+        },
+        {
+          "id": "6",
+          "text": "1843"
+        },
+        {
+          "id": "7",
+          "text": "2575"
+        }
+      ],
+      "explanation": "Suma los cuadrados que cumplen la condición sobre el índice. Resultado = 2275."
+    },
+    {
+      "id": "javascript-hard-29",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "new Set(Array.from({length:32},(_,x)=>x*x%32)).size",
+      "options": [
+        {
+          "id": "0",
+          "text": "13"
+        },
+        {
+          "id": "1",
+          "text": "4"
+        },
+        {
+          "id": "2",
+          "text": "7"
+        },
+        {
+          "id": "3",
+          "text": "3"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "10"
+        },
+        {
+          "id": "5",
+          "text": "12"
+        },
+        {
+          "id": "6",
+          "text": "14"
+        },
+        {
+          "id": "7",
+          "text": "2"
+        }
+      ],
+      "explanation": "El conjunto cuenta una sola vez cada resto distinto. Resultado = 7."
+    },
+    {
+      "id": "javascript-hard-30",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[33,3,3].flatMap(x=>[x,x+1]).reduceRight((s,x)=>s*2+x,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "297"
+        },
+        {
+          "id": "1",
+          "text": "321"
+        },
+        {
+          "id": "2",
+          "text": "356"
+        },
+        {
+          "id": "3",
+          "text": "245"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "342"
+        },
+        {
+          "id": "5",
+          "text": "354"
+        },
+        {
+          "id": "6",
+          "text": "268"
+        },
+        {
+          "id": "7",
+          "text": "257"
+        }
+      ],
+      "explanation": "Recorre los pares expandidos de derecha a izquierda duplicando el acumulador en cada paso. Resultado = 321."
+    }
+  ]
+}

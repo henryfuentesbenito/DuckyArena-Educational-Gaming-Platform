@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}QuizArenas · DuckyArena{% endblock %}
+{% block extra_css %}
+<style>
+#qa{max-width:1060px;margin:auto;color:#18284b;overflow-wrap:anywhere}
+#qa .banner{background:linear-gradient(112deg,#142443,#37318b);border-radius:24px;padding:24px;color:white;margin-bottom:20px}
+#qa h1{color:white;font-size:clamp(28px,5vw,46px);margin:8px 0}
+#qa h2,#qa h3{margin:8px 0 16px;line-height:1.35;color:#142443}
+#qa .tag{font:bold 12px monospace;letter-spacing:2px;color:#75efcf}
+#qa .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}
+#qa article{border:1px solid #dfe5f2;background:white;border-radius:20px;padding:clamp(14px,3vw,26px);box-shadow:0 6px 20px #24345209;min-width:0;margin-bottom:12px}
+#qa button,#qa select,#qa input{font:inherit;border:1px solid #c6d0e3;padding:12px;border-radius:12px;background:#fff;color:#18284b;max-width:100%;margin:4px 4px 8px 0}
+#qa label,#qa input,#qa select{display:block;width:100%}
+#qa button{cursor:pointer;background:#4338ba;border-color:#4338ba;color:white;font-weight:650;min-height:44px}
+#qa button:hover{background:#282079;color:white}
+#qa button:disabled{opacity:.55;cursor:wait}
+#qa :focus-visible{outline:3px solid #008669;outline-offset:3px}
+#qa pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10203c;color:#9cf4df;font:16px/1.6 monospace;padding:16px;border-radius:12px;margin:12px 0}
+#qa pre:empty{display:none}
+#qa #options button{width:100%;margin:0;text-align:left;background:#f2f4ff;color:#282079;border:2px solid #c9caff;font-size:18px}
+#qa #options button:hover{border-color:#4338ba}
+#qa #options.smoke button:not(:focus){color:transparent;background:#8b96ad}
+#qa #clock{float:right;font-weight:800;color:#4338ba;font-size:21px}
+#qa li{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #e8ebf3}
+#qa #players li:first-child.winner{background:#fff4cd;border-radius:12px}
+#qa #notice{color:#a12727;font-weight:600;margin:8px 0}
+#qa #feedback,#qa #settlement{color:#006550;font-weight:650;margin:12px 0}
+#qa [hidden]{display:none!important}
+</style>
+{% endblock %}
+{% block content %}
+<section id="qa">
+<header class="banner"><span class="tag">DUCKYARENA / LABORATORIO</span><h1>QuizArenas</h1>
+<p id="network">De 1 a 30 jugadores · Preguntas de práctica pendientes de revisión</p></header>
+{% csrf_token %}
+<p role="status" id="notice"></p>
+<div id="setup">
+<div class="tiles">
+<article><h2>Crear sala</h2>
+<label>Tecnología y dificultad<select id="category">{% for b in banks %}<option value="{{ b.technology }}:{{ b.difficulty }}">{{ b.technology }} / {{ b.difficulty }}</option>{% empty %}<option value="">Sin categorías disponibles</option>{% endfor %}</select></label>
+<label>Preguntas (5 a 30)<input type="number" id="quantity" value="5" min="5" max="30"></label>
+<button id="create">Crear sala</button></article>
+<article><h2>Unirse a una partida</h2>
+<label>PIN de seis cifras<input id="pin" inputmode="numeric" placeholder="000000" maxlength="6" autocomplete="off"></label>
+<button id="join">Entrar como jugador</button><button id="resume">Recuperar sala</button>
+<p>Si eres anfitrión, puedes dirigir la partida o apuntarte también como jugador.</p></article>
+</div>
+<article><h2>Mis partidas</h2>
+{% for p in history %}<button data-pin="{{ p.session.pin }}">{{ p.session.pin }} · {{ p.session.state }} · {{ p.score }} puntos</button>{% empty %}Aún no has jugado.{% endfor %}</article>
+</div>
+<div id="room" hidden>
+<article><span id="clock"></span><h2 id="heading"></h2>
+<div id="actions"></div><h3 id="statement"></h3><pre id="code"></pre>
+<div id="options" class="tiles"></div><p id="feedback" aria-live="polite"></p>
+<div id="tactical"></div><p id="settlement"></p></article>
+<article><h2 id="ranking">Participantes</h2><ol id="players"></ol></article>
+<a href="{% url 'quiz_games:p8_home' %}">Volver a salas e historial</a> · Salir de la pantalla no pausa la partida.
+</div>
+</section>
+<script>
+(() => {
+const $=id=>document.getElementById(id), csrf=$('qa').querySelector('[name=csrfmiddlewaretoken]').value;
+const labels={LOBBY:'Sala de espera',OPEN:'En juego',CLOSED:'Ronda cerrada',FINISHED:'Finalizada',CANCELLED:'Cancelada',PENDING:'Liquidación pendiente',QUEUED:'Crédito en cola',APPLIED:'Aplicada',NO_REWARD:'Sin premios',REVIEW:'En revisión'};
+const items={shop_noise_filter:'Filtro',shop_slow_time:'Tiempo lento',shop_firewall_shield:'Escudo',shop_smoke_screen:'Humo',shop_option_inflator:'Inflador',shop_overclock:'Aceleración'};
+const errors={ACTIVE_PARTICIPATION:'Ya estás en otra partida. Recupérala desde el historial.',NOT_FOUND:'Sala no encontrada.',ROOM_FULL:'Sala completa.',DEADLINE:'Se acabó el tiempo.',PLAYER_CLOSED:'Ese jugador ya terminó.',PROVIDER_UNAVAILABLE:'Categoría no disponible.',INVALID_COMMAND:'Acción no disponible. Comprueba el nivel y las ranuras.',START_INVALID:'Faltan jugadores o la sala ha caducado.',RATE_LIMIT:'Demasiados intentos. Espera un momento.'};
+let pin='',ws,busy=false,reading=false,serial=0,stamp='',lastTick=0,current;
+async function send(payload){
+ const response=await fetch("{% url 'quiz_games:p8_command' %}",{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRFToken':csrf},body:JSON.stringify(payload),signal:AbortSignal.timeout(8000)});
+ const data=await response.json();if(!response.ok)throw Error(errors[data.error]||data.error||'Sesión no disponible');return data;
+}
+function button(parent,label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);}
+async function run(d){
+ if(busy)return;
+ busy=true;d.request_id=crypto.randomUUID();$('notice').textContent='';
+ $('qa').querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+  let data;
+  try{data=await send(d);}catch(err){if(err.name!=='TimeoutError'&&err.name!=='TypeError')throw err;data=await send(d);}
+  if(data.pin!==pin)openRoom(data.pin);
+  if(data.blocked)$('notice').textContent='El escudo bloqueó el ataque.';
+ }catch(err){$('notice').textContent=err.message;}
+ finally{busy=false;$('qa').querySelectorAll('button').forEach(b=>b.disabled=false);refresh();}
+}
+function render(s){
+ if(s.pin!==pin || (current && (s.revision<current.revision || s.revision===current.revision&&s.server_now<current.server_now)))return;
+ current=s;$('setup').hidden=true;$('room').hidden=false;
+ $('clock').textContent=s.remaining_ms===undefined||s.answered?'':Math.ceil(s.remaining_ms/1000)+' s';
+ const next=JSON.stringify({...s,server_now:null,remaining_ms:s.remaining_ms>0});
+ if(stamp===next)return; stamp=next;
+ $('heading').textContent='PIN '+pin+' · '+labels[s.state]+' · '+s.round+'/'+s.total;
+ $('statement').textContent=s.statement||'';$('code').textContent=s.code||'';
+ $('feedback').textContent=s.correct_text?'Respuesta correcta · '+s.correct_text+' — '+s.explanation:s.answered?'Respuesta registrada. Esperando al resto.':s.smoke?'Humo activo. Puedes seleccionar o usar el teclado.':s.remaining_ms===0?'Tiempo agotado.':'';
+ $('settlement').textContent=s.hits===undefined?'':s.hits+' aciertos · Premio previsto '+s.xp+' XP y '+s.dc+' DC · '+(labels[s.settlement]||s.settlement);
+ for(const id of ['actions','options','players','tactical'])$(id).replaceChildren();
+ const cmd=action=>run({action,pin,revision:s.revision});
+ if(s.host&&s.state==='LOBBY'){
+  if(!s.member)button($('actions'),'Participar también',()=>cmd('join'));
+  if(s.players.length)button($('actions'),'Iniciar',()=>cmd('start'));
+ }
+ if(s.host&&s.state==='CLOSED')button($('actions'),'Siguiente pregunta',()=>cmd('advance'));
+ if(s.host&&['LOBBY','OPEN','CLOSED'].includes(s.state))button($('actions'),'Cancelar partida',()=>{if(confirm('¿Cancelar sin premios ni devolución de consumos?'))cmd('cancel');});
+ $('ranking').textContent=s.state==='FINISHED'?'Clasificación final':'Participantes · '+s.players.length;
+ s.players.forEach((p,i)=>{
+  const li=document.createElement('li');
+  if(s.state==='FINISHED')li.className='winner';
+  if(p.avatar?.image_url){const img=document.createElement('img');img.src=p.avatar.image_url;img.alt='';img.width=44;li.append(img);}
+  li.append((s.state==='FINISHED'?'#'+(i+1)+' · ':'')+p.name+(s.member===p.id?' (tú)':'')+(p.score===null?'':' · '+p.score+' puntos'));$('players').append(li);
+ });
+ const panel=$('tactical');
+ if(s.inventory){
+  panel.append('Equipamiento · '+(s.equipment.map(([c,l])=>items[c]+' N'+l).join(', ')||'Sin equipar')+' ');
+  const link=document.createElement('a');link.href='/shop/';link.textContent='Tienda';link.target='_blank';link.rel='noopener';panel.append(link,document.createElement('br'));
+  for(const row of s.inventory)button(panel,'Equipar '+items[row.item__code]+' N'+row.item_level__level+' ×'+row.quantity,()=>run({action:'equip',pin,inventory_id:row.pk}));
+ }
+ if(s.state==='OPEN'&&!s.answered&&s.remaining_ms>0){
+  $('options').classList.toggle('smoke',s.smoke);
+  for(const o of s.options)button($('options'),o.text,()=>run({action:'answer',pin,round_id:s.round_id,option:o.id}));
+  if(s.effects.length)panel.append('Efectos activos · '+s.effects.map(k=>items[k]).join(', '));
+  if(!s.activated&&s.equipment.length){
+   const target=document.createElement('select');target.setAttribute('aria-label','Objetivo del ataque');
+   for(const p of s.players)if(p.id!==s.member)target.add(new Option(p.name,p.id));
+   if(target.length)panel.append(target);
+   for(const [code,level] of s.equipment){
+    const attack=['shop_smoke_screen','shop_option_inflator','shop_overclock'].includes(code);
+    if(!attack||target.length)button(panel,items[code]+' N'+level,()=>run({action:'activate',pin,round_id:s.round_id,code,level,target:attack?Number(target.value):s.member}));
+   }
+  }
+ }
+}
+function connect(){
+ const id=serial,sock=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws/quiz/p8/'+pin+'/');ws=sock;
+ sock.onmessage=event=>{if(id!==serial)return;const m=JSON.parse(event.data);if(m.type==='state_snapshot')render(m.data);};
+ sock.onopen=()=>{if(id===serial)$('network').textContent='En directo · '+pin;};
+ sock.onclose=()=>{if(id!==serial)return;$('network').textContent='Reconectando · actualización por HTTP';setTimeout(()=>{if(id===serial&&current)connect();},5000);};
+}
+function openRoom(value){
+ if(!/^[0-9]{6}$/.test(value)){$('notice').textContent='Introduce seis cifras.';return;}
+ serial++;ws?.close();current=null;stamp='';pin=value;reading=false;$('notice').textContent='';refresh();connect();
+}
+async function refresh(){
+ if(!pin||reading)return;const id=serial;reading=true;
+ try{
+  const response=await fetch("{% url 'quiz_games:p8_home' %}state/"+pin+"/",{cache:'no-store',signal:AbortSignal.timeout(6000)});
+  if(id!==serial)return;if(!response.ok)throw Error('Sala no accesible');
+  const data=await response.json();if(id!==serial)return;render(data);
+  if(!busy&&data.state==='OPEN'&&Date.now()-lastTick>2000&&(data.host||data.remaining_ms===0)){lastTick=Date.now();await send({action:'tick',pin});}
+ }catch(err){if(id===serial)$('notice').textContent=err.message;}
+ finally{if(id===serial)reading=false;}
+}
+$('create').onclick=()=>{const [technology,difficulty]=$('category').value.split(':');run({action:'create',technology,difficulty,quantity:Number($('quantity').value)});};
+$('join').onclick=()=>run({action:'join',pin:$('pin').value});
+$('resume').onclick=()=>openRoom($('pin').value);
+document.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>openRoom(b.dataset.pin));
+setInterval(()=>{if(current?.state==='OPEN'||ws?.readyState!==1||current?.settlement==='PENDING'||current?.settlement==='QUEUED')refresh();},1000);
+setInterval(refresh,10000);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "docker",
+  "difficulty": "hard",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "docker-hard-01",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB ocupan las capas únicas si ambas imágenes comparten solo la base?",
+      "code": "Base 32 MiB, API añade 2 MiB, web añade 1 MiB",
+      "options": [
+        {
+          "id": "0",
+          "text": "39"
+        },
+        {
+          "id": "1",
+          "text": "40"
+        },
+        {
+          "id": "2",
+          "text": "36"
+        },
+        {
+          "id": "3",
+          "text": "35"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "29"
+        },
+        {
+          "id": "5",
+          "text": "33"
+        },
+        {
+          "id": "6",
+          "text": "27"
+        },
+        {
+          "id": "7",
+          "text": "38"
+        }
+      ],
+      "explanation": "La capa común solo se cuenta una vez. Resultado = 35."
+    },
+    {
+      "id": "docker-hard-02",
+      "type": "single_choice",
+      "statement": "¿Cuántas ejecuciones como máximo habrá en total si todas fallan tras 20 segundos y se aplica la política indicada?",
+      "code": "3 contenedores, cada uno con --restart=on-failure:5",
+      "options": [
+        {
+          "id": "0",
+          "text": "23"
+        },
+        {
+          "id": "1",
+          "text": "18"
+        },
+        {
+          "id": "2",
+          "text": "21"
+        },
+        {
+          "id": "3",
+          "text": "22"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "16"
+        },
+        {
+          "id": "5",
+          "text": "20"
+        },
+        {
+          "id": "6",
+          "text": "14"
+        },
+        {
+          "id": "7",
+          "text": "25"
+        }
+      ],
+      "explanation": "Cada contenedor tiene un arranque inicial y el número indicado de reintentos. Resultado = 18."
+    },
+    {
+      "id": "docker-hard-03",
+      "type": "single_choice",
+      "statement": "¿Cuántos milisegundos de CPU suman las cuotas durante un período común?",
+      "code": "4 contenedores con --cpu-period=100000 --cpu-quota=6000",
+      "options": [
+        {
+          "id": "0",
+          "text": "20"
+        },
+        {
+          "id": "1",
+          "text": "25"
+        },
+        {
+          "id": "2",
+          "text": "30"
+        },
+        {
+          "id": "3",
+          "text": "24"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "32"
+        },
+        {
+          "id": "5",
+          "text": "19"
+        },
+        {
+          "id": "6",
+          "text": "22"
+        },
+        {
+          "id": "7",
+          "text": "28"
+        }
+      ],
+      "explanation": "La cuota se expresa en microsegundos por período y contenedor. Resultado = 24."
+    },
+    {
+      "id": "docker-hard-04",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB ocupan las capas únicas si ambas imágenes comparten solo la base?",
+      "code": "Base 56 MiB, API añade 5 MiB, web añade 1 MiB",
+      "options": [
+        {
+          "id": "0",
+          "text": "76"
+        },
+        {
+          "id": "1",
+          "text": "67"
+        },
+        {
+          "id": "2",
+          "text": "62"
+        },
+        {
+          "id": "3",
+          "text": "56"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "65"
+        },
+        {
+          "id": "5",
+          "text": "63"
+        },
+        {
+          "id": "6",
+          "text": "68"
+        },
+        {
+          "id": "7",
+          "text": "50"
+        }
+      ],
+      "explanation": "La capa común solo se cuenta una vez. Resultado = 62."
+    },
+    {
+      "id": "docker-hard-05",
+      "type": "single_choice",
+      "statement": "¿Cuántas ejecuciones como máximo habrá en total si todas fallan tras 20 segundos y se aplica la política indicada?",
+      "code": "2 contenedores, cada uno con --restart=on-failure:8",
+      "options": [
+        {
+          "id": "0",
+          "text": "18"
+        },
+        {
+          "id": "1",
+          "text": "19"
+        },
+        {
+          "id": "2",
+          "text": "23"
+        },
+        {
+          "id": "3",
+          "text": "15"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "22"
+        },
+        {
+          "id": "5",
+          "text": "26"
+        },
+        {
+          "id": "6",
+          "text": "17"
+        },
+        {
+          "id": "7",
+          "text": "12"
+        }
+      ],
+      "explanation": "Cada contenedor tiene un arranque inicial y el número indicado de reintentos. Resultado = 18."
+    },
+    {
+      "id": "docker-hard-06",
+      "type": "single_choice",
+      "statement": "¿Cuántos milisegundos de CPU suman las cuotas durante un período común?",
+      "code": "3 contenedores con --cpu-period=100000 --cpu-quota=9000",
+      "options": [
+        {
+          "id": "0",
+          "text": "25"
+        },
+        {
+          "id": "1",
+          "text": "21"
+        },
+        {
+          "id": "2",
+          "text": "29"
+        },
+        {
+          "id": "3",
+          "text": "27"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "32"
+        },
+        {
+          "id": "5",
+          "text": "36"
+        },
+        {
+          "id": "6",
+          "text": "31"
+        },
+        {
+          "id": "7",
+          "text": "26"
+        }
+      ],
+      "explanation": "La cuota se expresa en microsegundos por período y contenedor. Resultado = 27."
+    },
+    {
+      "id": "docker-hard-07",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB ocupan las capas únicas si ambas imágenes comparten solo la base?",
+      "code": "Base 80 MiB, API añade 4 MiB, web añade 1 MiB",
+      "options": [
+        {
+          "id": "0",
+          "text": "104"
+        },
+        {
+          "id": "1",
+          "text": "80"
+        },
+        {
+          "id": "2",
+          "text": "94"
+        },
+        {
+          "id": "3",
+          "text": "85"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "71"
+        },
+        {
+          "id": "5",
+          "text": "75"
+        },
+        {
+          "id": "6",
+          "text": "95"
+        },
+        {
+          "id": "7",
+          "text": "89"
+        }
+      ],
+      "explanation": "La capa común solo se cuenta una vez. Resultado = 85."
+    },
+    {
+      "id": "docker-hard-08",
+      "type": "single_choice",
+      "statement": "¿Cuántas ejecuciones como máximo habrá en total si todas fallan tras 20 segundos y se aplica la política indicada?",
+      "code": "5 contenedores, cada uno con --restart=on-failure:11",
+      "options": [
+        {
+          "id": "0",
+          "text": "66"
+        },
+        {
+          "id": "1",
+          "text": "56"
+        },
+        {
+          "id": "2",
+          "text": "60"
+        },
+        {
+          "id": "3",
+          "text": "67"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "50"
+        },
+        {
+          "id": "5",
+          "text": "75"
+        },
+        {
+          "id": "6",
+          "text": "59"
+        },
+        {
+          "id": "7",
+          "text": "73"
+        }
+      ],
+      "explanation": "Cada contenedor tiene un arranque inicial y el número indicado de reintentos. Resultado = 60."
+    },
+    {
+      "id": "docker-hard-09",
+      "type": "single_choice",
+      "statement": "¿Cuántos milisegundos de CPU suman las cuotas durante un período común?",
+      "code": "2 contenedores con --cpu-period=100000 --cpu-quota=12000",
+      "options": [
+        {
+          "id": "0",
+          "text": "19"
+        },
+        {
+          "id": "1",
+          "text": "24"
+        },
+        {
+          "id": "2",
+          "text": "27"
+        },
+        {
+          "id": "3",
+          "text": "22"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "30"
+        },
+        {
+          "id": "5",
+          "text": "20"
+        },
+        {
+          "id": "6",
+          "text": "33"
+        },
+        {
+          "id": "7",
+          "text": "32"
+        }
+      ],
+      "explanation": "La cuota se expresa en microsegundos por período y contenedor. Resultado = 24."
+    },
+    {
+      "id": "docker-hard-10",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB ocupan las capas únicas si ambas imágenes comparten solo la base?",
+      "code": "Base 104 MiB, API añade 3 MiB, web añade 1 MiB",
+      "options": [
+        {
+          "id": "0",
+          "text": "108"
+        },
+        {
+          "id": "1",
+          "text": "85"
+        },
+        {
+          "id": "2",
+          "text": "111"
+        },
+        {
+          "id": "3",
+          "text": "105"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "94"
+        },
+        {
+          "id": "5",
+          "text": "112"
+        },
+        {
+          "id": "6",
+          "text": "116"
+        },
+        {
+          "id": "7",
+          "text": "118"
+        }
+      ],
+      "explanation": "La capa común solo se cuenta una vez. Resultado = 108."
+    },
+    {
+      "id": "docker-hard-11",
+      "type": "single_choice",
+      "statement": "¿Cuántas ejecuciones como máximo habrá en total si todas fallan tras 20 segundos y se aplica la política indicada?",
+      "code": "4 contenedores, cada uno con --restart=on-failure:14",
+      "options": [
+        {
+          "id": "0",
+          "text": "73"
+        },
+        {
+          "id": "1",
+          "text": "75"
+        },
+        {
+          "id": "2",
+          "text": "61"
+        },
+        {
+          "id": "3",
+          "text": "60"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "70"
+        },
+        {
+          "id": "5",
+          "text": "45"
+        },
+        {
+          "id": "6",
+          "text": "67"
+        },
+        {
+          "id": "7",
+          "text": "71"
+        }
+      ],
+      "explanation": "Cada contenedor tiene un arranque inicial y el número indicado de reintentos. Resultado = 60."
+    },
+    {
+      "id": "docker-hard-12",
+      "type": "single_choice",
+      "statement": "¿Cuántos milisegundos de CPU suman las cuotas durante un período común?",
+      "code": "5 contenedores con --cpu-period=100000 --cpu-quota=15000",
+      "options": [
+        {
+          "id": "0",
+          "text": "72"
+        },
+        {
+          "id": "1",
+          "text": "90"
+        },
+        {
+          "id": "2",
+          "text": "75"
+        },
+        {
+          "id": "3",
+          "text": "79"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "74"
+        },
+        {
+          "id": "5",
+          "text": "62"
+        },
+        {
+          "id": "6",
+          "text": "66"
+        },
+        {
+          "id": "7",
+          "text": "59"
+        }
+      ],
+      "explanation": "La cuota se expresa en microsegundos por período y contenedor. Resultado = 75."
+    },
+    {
+      "id": "docker-hard-13",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB ocupan las capas únicas si ambas imágenes comparten solo la base?",
+      "code": "Base 128 MiB, API añade 2 MiB, web añade 1 MiB",
+      "options": [
+        {
+          "id": "0",
+          "text": "131"
+        },
+        {
+          "id": "1",
+          "text": "115"
+        },
+        {
+          "id": "2",
+          "text": "150"
+        },
+        {
+          "id": "3",
+          "text": "124"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "126"
+        },
+        {
+          "id": "5",
+          "text": "123"
+        },
+        {
+          "id": "6",
+          "text": "120"
+        },
+        {
+          "id": "7",
+          "text": "112"
+        }
+      ],
+      "explanation": "La capa común solo se cuenta una vez. Resultado = 131."
+    },
+    {
+      "id": "docker-hard-14",
+      "type": "single_choice",
+      "statement": "¿Cuántas ejecuciones como máximo habrá en total si todas fallan tras 20 segundos y se aplica la política indicada?",
+      "code": "3 contenedores, cada uno con --restart=on-failure:17",
+      "options": [
+        {
+          "id": "0",
+          "text": "45"
+        },
+        {
+          "id": "1",
+          "text": "62"
+        },
+        {
+          "id": "2",
+          "text": "54"
+        },
+        {
+          "id": "3",
+          "text": "46"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "49"
+        },
+        {
+          "id": "5",
+          "text": "67"
+        },
+        {
+          "id": "6",
+          "text": "43"
+        },
+        {
+          "id": "7",
+          "text": "65"
+        }
+      ],
+      "explanation": "Cada contenedor tiene un arranque inicial y el número indicado de reintentos. Resultado = 54."
+    },
+    {
+      "id": "docker-hard-15",
+      "type": "single_choice",
+      "statement": "¿Cuántos milisegundos de CPU suman las cuotas durante un período común?",
+      "code": "4 contenedores con --cpu-period=100000 --cpu-quota=18000",
+      "options": [
+        {
+          "id": "0",
+          "text": "73"
+        },
+        {
+          "id": "1",
+          "text": "82"
+        },
+        {
+          "id": "2",
+          "text": "72"
+        },
+        {
+          "id": "3",
+          "text": "69"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "68"
+        },
+        {
+          "id": "5",
+          "text": "88"
+        },
+        {
+          "id": "6",
+          "text": "74"
+        },
+        {
+          "id": "7",
+          "text": "57"
+        }
+      ],
+      "explanation": "La cuota se expresa en microsegundos por período y contenedor. Resultado = 72."
+    },
+    {
+      "id": "docker-hard-16",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB ocupan las capas únicas si ambas imágenes comparten solo la base?",
+      "code": "Base 152 MiB, API añade 5 MiB, web añade 1 MiB",
+      "options": [
+        {
+          "id": "0",
+          "text": "188"
+        },
+        {
+          "id": "1",
+          "text": "140"
+        },
+        {
+          "id": "2",
+          "text": "142"
+        },
+        {
+          "id": "3",
+          "text": "158"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "177"
+        },
+        {
+          "id": "5",
+          "text": "168"
+        },
+        {
+          "id": "6",
+          "text": "192"
+        },
+        {
+          "id": "7",
+          "text": "141"
+        }
+      ],
+      "explanation": "La capa común solo se cuenta una vez. Resultado = 158."
+    },
+    {
+      "id": "docker-hard-17",
+      "type": "single_choice",
+      "statement": "¿Cuántas ejecuciones como máximo habrá en total si todas fallan tras 20 segundos y se aplica la política indicada?",
+      "code": "2 contenedores, cada uno con --restart=on-failure:20",
+      "options": [
+        {
+          "id": "0",
+          "text": "46"
+        },
+        {
+          "id": "1",
+          "text": "34"
+        },
+        {
+          "id": "2",
+          "text": "42"
+        },
+        {
+          "id": "3",
+          "text": "49"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "47"
+        },
+        {
+          "id": "5",
+          "text": "43"
+        },
+        {
+          "id": "6",
+          "text": "44"
+        },
+        {
+          "id": "7",
+          "text": "52"
+        }
+      ],
+      "explanation": "Cada contenedor tiene un arranque inicial y el número indicado de reintentos. Resultado = 42."
+    },
+    {
+      "id": "docker-hard-18",
+      "type": "single_choice",
+      "statement": "¿Cuántos milisegundos de CPU suman las cuotas durante un período común?",
+      "code": "3 contenedores con --cpu-period=100000 --cpu-quota=21000",
+      "options": [
+        {
+          "id": "0",
+          "text": "51"
+        },
+        {
+          "id": "1",
+          "text": "59"
+        },
+        {
+          "id": "2",
+          "text": "63"
+        },
+        {
+          "id": "3",
+          "text": "60"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "78"
+        },
+        {
+          "id": "5",
+          "text": "66"
+        },
+        {
+          "id": "6",
+          "text": "75"
+        },
+        {
+          "id": "7",
+          "text": "73"
+        }
+      ],
+      "explanation": "La cuota se expresa en microsegundos por período y contenedor. Resultado = 63."
+    },
+    {
+      "id": "docker-hard-19",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB ocupan las capas únicas si ambas imágenes comparten solo la base?",
+      "code": "Base 176 MiB, API añade 4 MiB, web añade 1 MiB",
+      "options": [
+        {
+          "id": "0",
+          "text": "178"
+        },
+        {
+          "id": "1",
+          "text": "194"
+        },
+        {
+          "id": "2",
+          "text": "140"
+        },
+        {
+          "id": "3",
+          "text": "181"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "218"
+        },
+        {
+          "id": "5",
+          "text": "166"
+        },
+        {
+          "id": "6",
+          "text": "160"
+        },
+        {
+          "id": "7",
+          "text": "211"
+        }
+      ],
+      "explanation": "La capa común solo se cuenta una vez. Resultado = 181."
+    },
+    {
+      "id": "docker-hard-20",
+      "type": "single_choice",
+      "statement": "¿Cuántas ejecuciones como máximo habrá en total si todas fallan tras 20 segundos y se aplica la política indicada?",
+      "code": "5 contenedores, cada uno con --restart=on-failure:23",
+      "options": [
+        {
+          "id": "0",
+          "text": "131"
+        },
+        {
+          "id": "1",
+          "text": "111"
+        },
+        {
+          "id": "2",
+          "text": "95"
+        },
+        {
+          "id": "3",
+          "text": "120"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "145"
+        },
+        {
+          "id": "5",
+          "text": "138"
+        },
+        {
+          "id": "6",
+          "text": "105"
+        },
+        {
+          "id": "7",
+          "text": "147"
+        }
+      ],
+      "explanation": "Cada contenedor tiene un arranque inicial y el número indicado de reintentos. Resultado = 120."
+    },
+    {
+      "id": "docker-hard-21",
+      "type": "single_choice",
+      "statement": "¿Cuántos milisegundos de CPU suman las cuotas durante un período común?",
+      "code": "2 contenedores con --cpu-period=100000 --cpu-quota=24000",
+      "options": [
+        {
+          "id": "0",
+          "text": "49"
+        },
+        {
+          "id": "1",
+          "text": "48"
+        },
+        {
+          "id": "2",
+          "text": "40"
+        },
+        {
+          "id": "3",
+          "text": "44"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "37"
+        },
+        {
+          "id": "5",
+          "text": "50"
+        },
+        {
+          "id": "6",
+          "text": "59"
+        },
+        {
+          "id": "7",
+          "text": "41"
+        }
+      ],
+      "explanation": "La cuota se expresa en microsegundos por período y contenedor. Resultado = 48."
+    },
+    {
+      "id": "docker-hard-22",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB ocupan las capas únicas si ambas imágenes comparten solo la base?",
+      "code": "Base 200 MiB, API añade 3 MiB, web añade 1 MiB",
+      "options": [
+        {
+          "id": "0",
+          "text": "204"
+        },
+        {
+          "id": "1",
+          "text": "201"
+        },
+        {
+          "id": "2",
+          "text": "197"
+        },
+        {
+          "id": "3",
+          "text": "194"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "190"
+        },
+        {
+          "id": "5",
+          "text": "238"
+        },
+        {
+          "id": "6",
+          "text": "191"
+        },
+        {
+          "id": "7",
+          "text": "168"
+        }
+      ],
+      "explanation": "La capa común solo se cuenta una vez. Resultado = 204."
+    },
+    {
+      "id": "docker-hard-23",
+      "type": "single_choice",
+      "statement": "¿Cuántas ejecuciones como máximo habrá en total si todas fallan tras 20 segundos y se aplica la política indicada?",
+      "code": "4 contenedores, cada uno con --restart=on-failure:26",
+      "options": [
+        {
+          "id": "0",
+          "text": "121"
+        },
+        {
+          "id": "1",
+          "text": "103"
+        },
+        {
+          "id": "2",
+          "text": "128"
+        },
+        {
+          "id": "3",
+          "text": "108"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "81"
+        },
+        {
+          "id": "5",
+          "text": "132"
+        },
+        {
+          "id": "6",
+          "text": "135"
+        },
+        {
+          "id": "7",
+          "text": "117"
+        }
+      ],
+      "explanation": "Cada contenedor tiene un arranque inicial y el número indicado de reintentos. Resultado = 108."
+    },
+    {
+      "id": "docker-hard-24",
+      "type": "single_choice",
+      "statement": "¿Cuántos milisegundos de CPU suman las cuotas durante un período común?",
+      "code": "5 contenedores con --cpu-period=100000 --cpu-quota=27000",
+      "options": [
+        {
+          "id": "0",
+          "text": "102"
+        },
+        {
+          "id": "1",
+          "text": "133"
+        },
+        {
+          "id": "2",
+          "text": "135"
+        },
+        {
+          "id": "3",
+          "text": "104"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "106"
+        },
+        {
+          "id": "5",
+          "text": "137"
+        },
+        {
+          "id": "6",
+          "text": "162"
+        },
+        {
+          "id": "7",
+          "text": "121"
+        }
+      ],
+      "explanation": "La cuota se expresa en microsegundos por período y contenedor. Resultado = 135."
+    },
+    {
+      "id": "docker-hard-25",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB ocupan las capas únicas si ambas imágenes comparten solo la base?",
+      "code": "Base 224 MiB, API añade 2 MiB, web añade 1 MiB",
+      "options": [
+        {
+          "id": "0",
+          "text": "185"
+        },
+        {
+          "id": "1",
+          "text": "231"
+        },
+        {
+          "id": "2",
+          "text": "227"
+        },
+        {
+          "id": "3",
+          "text": "235"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "202"
+        },
+        {
+          "id": "5",
+          "text": "217"
+        },
+        {
+          "id": "6",
+          "text": "186"
+        },
+        {
+          "id": "7",
+          "text": "174"
+        }
+      ],
+      "explanation": "La capa común solo se cuenta una vez. Resultado = 227."
+    },
+    {
+      "id": "docker-hard-26",
+      "type": "single_choice",
+      "statement": "¿Cuántas ejecuciones como máximo habrá en total si todas fallan tras 20 segundos y se aplica la política indicada?",
+      "code": "3 contenedores, cada uno con --restart=on-failure:29",
+      "options": [
+        {
+          "id": "0",
+          "text": "90"
+        },
+        {
+          "id": "1",
+          "text": "99"
+        },
+        {
+          "id": "2",
+          "text": "86"
+        },
+        {
+          "id": "3",
+          "text": "69"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "107"
+        },
+        {
+          "id": "5",
+          "text": "94"
+        },
+        {
+          "id": "6",
+          "text": "108"
+        },
+        {
+          "id": "7",
+          "text": "68"
+        }
+      ],
+      "explanation": "Cada contenedor tiene un arranque inicial y el número indicado de reintentos. Resultado = 90."
+    },
+    {
+      "id": "docker-hard-27",
+      "type": "single_choice",
+      "statement": "¿Cuántos milisegundos de CPU suman las cuotas durante un período común?",
+      "code": "4 contenedores con --cpu-period=100000 --cpu-quota=30000",
+      "options": [
+        {
+          "id": "0",
+          "text": "120"
+        },
+        {
+          "id": "1",
+          "text": "117"
+        },
+        {
+          "id": "2",
+          "text": "96"
+        },
+        {
+          "id": "3",
+          "text": "148"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "113"
+        },
+        {
+          "id": "5",
+          "text": "144"
+        },
+        {
+          "id": "6",
+          "text": "143"
+        },
+        {
+          "id": "7",
+          "text": "115"
+        }
+      ],
+      "explanation": "La cuota se expresa en microsegundos por período y contenedor. Resultado = 120."
+    },
+    {
+      "id": "docker-hard-28",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB ocupan las capas únicas si ambas imágenes comparten solo la base?",
+      "code": "Base 248 MiB, API añade 5 MiB, web añade 1 MiB",
+      "options": [
+        {
+          "id": "0",
+          "text": "243"
+        },
+        {
+          "id": "1",
+          "text": "212"
+        },
+        {
+          "id": "2",
+          "text": "294"
+        },
+        {
+          "id": "3",
+          "text": "254"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "200"
+        },
+        {
+          "id": "5",
+          "text": "240"
+        },
+        {
+          "id": "6",
+          "text": "274"
+        },
+        {
+          "id": "7",
+          "text": "248"
+        }
+      ],
+      "explanation": "La capa común solo se cuenta una vez. Resultado = 254."
+    },
+    {
+      "id": "docker-hard-29",
+      "type": "single_choice",
+      "statement": "¿Cuántas ejecuciones como máximo habrá en total si todas fallan tras 20 segundos y se aplica la política indicada?",
+      "code": "2 contenedores, cada uno con --restart=on-failure:32",
+      "options": [
+        {
+          "id": "0",
+          "text": "68"
+        },
+        {
+          "id": "1",
+          "text": "66"
+        },
+        {
+          "id": "2",
+          "text": "72"
+        },
+        {
+          "id": "3",
+          "text": "77"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "53"
+        },
+        {
+          "id": "5",
+          "text": "76"
+        },
+        {
+          "id": "6",
+          "text": "67"
+        },
+        {
+          "id": "7",
+          "text": "56"
+        }
+      ],
+      "explanation": "Cada contenedor tiene un arranque inicial y el número indicado de reintentos. Resultado = 66."
+    },
+    {
+      "id": "docker-hard-30",
+      "type": "single_choice",
+      "statement": "¿Cuántos milisegundos de CPU suman las cuotas durante un período común?",
+      "code": "3 contenedores con --cpu-period=100000 --cpu-quota=33000",
+      "options": [
+        {
+          "id": "0",
+          "text": "77"
+        },
+        {
+          "id": "1",
+          "text": "99"
+        },
+        {
+          "id": "2",
+          "text": "101"
+        },
+        {
+          "id": "3",
+          "text": "89"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "117"
+        },
+        {
+          "id": "5",
+          "text": "112"
+        },
+        {
+          "id": "6",
+          "text": "113"
+        },
+        {
+          "id": "7",
+          "text": "92"
+        }
+      ],
+      "explanation": "La cuota se expresa en microsegundos por período y contenedor. Resultado = 99."
+    }
+  ]
+}

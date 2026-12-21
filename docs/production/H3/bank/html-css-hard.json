@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "html-css",
+  "difficulty": "hard",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "html-css-hard-01",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 80px }\n.box { padding: 4px; border: 1px solid; width: calc(50% - 2px); max-width: 37px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "43"
+        },
+        {
+          "id": "1",
+          "text": "47"
+        },
+        {
+          "id": "2",
+          "text": "51"
+        },
+        {
+          "id": "3",
+          "text": "42"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "36"
+        },
+        {
+          "id": "5",
+          "text": "40"
+        },
+        {
+          "id": "6",
+          "text": "58"
+        },
+        {
+          "id": "7",
+          "text": "56"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 47."
+    },
+    {
+      "id": "html-css-hard-02",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 100px }\n.box { padding: 6px; border: 2px solid; width: calc(50% - 3px); max-width: 44px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "65"
+        },
+        {
+          "id": "1",
+          "text": "54"
+        },
+        {
+          "id": "2",
+          "text": "45"
+        },
+        {
+          "id": "3",
+          "text": "60"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "66"
+        },
+        {
+          "id": "5",
+          "text": "58"
+        },
+        {
+          "id": "6",
+          "text": "50"
+        },
+        {
+          "id": "7",
+          "text": "75"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 60."
+    },
+    {
+      "id": "html-css-hard-03",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 120px }\n.box { padding: 8px; border: 3px solid; width: calc(50% - 4px); max-width: 51px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "57"
+        },
+        {
+          "id": "1",
+          "text": "78"
+        },
+        {
+          "id": "2",
+          "text": "73"
+        },
+        {
+          "id": "3",
+          "text": "77"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "62"
+        },
+        {
+          "id": "5",
+          "text": "61"
+        },
+        {
+          "id": "6",
+          "text": "85"
+        },
+        {
+          "id": "7",
+          "text": "90"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 73."
+    },
+    {
+      "id": "html-css-hard-04",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 140px }\n.box { padding: 10px; border: 1px solid; width: calc(50% - 5px); max-width: 67px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "85"
+        },
+        {
+          "id": "1",
+          "text": "87"
+        },
+        {
+          "id": "2",
+          "text": "79"
+        },
+        {
+          "id": "3",
+          "text": "96"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "77"
+        },
+        {
+          "id": "5",
+          "text": "66"
+        },
+        {
+          "id": "6",
+          "text": "106"
+        },
+        {
+          "id": "7",
+          "text": "99"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 87."
+    },
+    {
+      "id": "html-css-hard-05",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 160px }\n.box { padding: 4px; border: 2px solid; width: calc(50% - 2px); max-width: 74px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "101"
+        },
+        {
+          "id": "1",
+          "text": "89"
+        },
+        {
+          "id": "2",
+          "text": "86"
+        },
+        {
+          "id": "3",
+          "text": "67"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "107"
+        },
+        {
+          "id": "5",
+          "text": "77"
+        },
+        {
+          "id": "6",
+          "text": "75"
+        },
+        {
+          "id": "7",
+          "text": "74"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 86."
+    },
+    {
+      "id": "html-css-hard-06",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 180px }\n.box { padding: 6px; border: 3px solid; width: calc(50% - 3px); max-width: 81px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "107"
+        },
+        {
+          "id": "1",
+          "text": "98"
+        },
+        {
+          "id": "2",
+          "text": "78"
+        },
+        {
+          "id": "3",
+          "text": "99"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "94"
+        },
+        {
+          "id": "5",
+          "text": "82"
+        },
+        {
+          "id": "6",
+          "text": "91"
+        },
+        {
+          "id": "7",
+          "text": "88"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 99."
+    },
+    {
+      "id": "html-css-hard-07",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 200px }\n.box { padding: 8px; border: 1px solid; width: calc(50% - 4px); max-width: 97px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "139"
+        },
+        {
+          "id": "1",
+          "text": "114"
+        },
+        {
+          "id": "2",
+          "text": "136"
+        },
+        {
+          "id": "3",
+          "text": "104"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "122"
+        },
+        {
+          "id": "5",
+          "text": "95"
+        },
+        {
+          "id": "6",
+          "text": "118"
+        },
+        {
+          "id": "7",
+          "text": "109"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 114."
+    },
+    {
+      "id": "html-css-hard-08",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 220px }\n.box { padding: 10px; border: 2px solid; width: calc(50% - 5px); max-width: 104px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "128"
+        },
+        {
+          "id": "1",
+          "text": "109"
+        },
+        {
+          "id": "2",
+          "text": "127"
+        },
+        {
+          "id": "3",
+          "text": "145"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "110"
+        },
+        {
+          "id": "5",
+          "text": "100"
+        },
+        {
+          "id": "6",
+          "text": "124"
+        },
+        {
+          "id": "7",
+          "text": "137"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 128."
+    },
+    {
+      "id": "html-css-hard-09",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 240px }\n.box { padding: 4px; border: 3px solid; width: calc(50% - 2px); max-width: 111px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "115"
+        },
+        {
+          "id": "1",
+          "text": "142"
+        },
+        {
+          "id": "2",
+          "text": "125"
+        },
+        {
+          "id": "3",
+          "text": "132"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "114"
+        },
+        {
+          "id": "5",
+          "text": "147"
+        },
+        {
+          "id": "6",
+          "text": "110"
+        },
+        {
+          "id": "7",
+          "text": "145"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 125."
+    },
+    {
+      "id": "html-css-hard-10",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 260px }\n.box { padding: 6px; border: 1px solid; width: calc(50% - 3px); max-width: 127px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "141"
+        },
+        {
+          "id": "1",
+          "text": "145"
+        },
+        {
+          "id": "2",
+          "text": "121"
+        },
+        {
+          "id": "3",
+          "text": "118"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "111"
+        },
+        {
+          "id": "5",
+          "text": "126"
+        },
+        {
+          "id": "6",
+          "text": "120"
+        },
+        {
+          "id": "7",
+          "text": "129"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 141."
+    },
+    {
+      "id": "html-css-hard-11",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 280px }\n.box { padding: 8px; border: 2px solid; width: calc(50% - 4px); max-width: 134px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "187"
+        },
+        {
+          "id": "1",
+          "text": "150"
+        },
+        {
+          "id": "2",
+          "text": "154"
+        },
+        {
+          "id": "3",
+          "text": "177"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "176"
+        },
+        {
+          "id": "5",
+          "text": "116"
+        },
+        {
+          "id": "6",
+          "text": "122"
+        },
+        {
+          "id": "7",
+          "text": "169"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 154."
+    },
+    {
+      "id": "html-css-hard-12",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 300px }\n.box { padding: 10px; border: 3px solid; width: calc(50% - 5px); max-width: 141px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "168"
+        },
+        {
+          "id": "1",
+          "text": "128"
+        },
+        {
+          "id": "2",
+          "text": "181"
+        },
+        {
+          "id": "3",
+          "text": "167"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "163"
+        },
+        {
+          "id": "5",
+          "text": "198"
+        },
+        {
+          "id": "6",
+          "text": "196"
+        },
+        {
+          "id": "7",
+          "text": "204"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 167."
+    },
+    {
+      "id": "html-css-hard-13",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 320px }\n.box { padding: 4px; border: 1px solid; width: calc(50% - 2px); max-width: 157px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "148"
+        },
+        {
+          "id": "1",
+          "text": "205"
+        },
+        {
+          "id": "2",
+          "text": "167"
+        },
+        {
+          "id": "3",
+          "text": "194"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "133"
+        },
+        {
+          "id": "5",
+          "text": "183"
+        },
+        {
+          "id": "6",
+          "text": "168"
+        },
+        {
+          "id": "7",
+          "text": "164"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 167."
+    },
+    {
+      "id": "html-css-hard-14",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 340px }\n.box { padding: 6px; border: 2px solid; width: calc(50% - 3px); max-width: 164px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "170"
+        },
+        {
+          "id": "1",
+          "text": "180"
+        },
+        {
+          "id": "2",
+          "text": "199"
+        },
+        {
+          "id": "3",
+          "text": "217"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "179"
+        },
+        {
+          "id": "5",
+          "text": "169"
+        },
+        {
+          "id": "6",
+          "text": "219"
+        },
+        {
+          "id": "7",
+          "text": "202"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 180."
+    },
+    {
+      "id": "html-css-hard-15",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 360px }\n.box { padding: 8px; border: 3px solid; width: calc(50% - 4px); max-width: 171px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "216"
+        },
+        {
+          "id": "1",
+          "text": "158"
+        },
+        {
+          "id": "2",
+          "text": "193"
+        },
+        {
+          "id": "3",
+          "text": "153"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "189"
+        },
+        {
+          "id": "5",
+          "text": "199"
+        },
+        {
+          "id": "6",
+          "text": "229"
+        },
+        {
+          "id": "7",
+          "text": "240"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 193."
+    },
+    {
+      "id": "html-css-hard-16",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 380px }\n.box { padding: 10px; border: 1px solid; width: calc(50% - 5px); max-width: 187px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "207"
+        },
+        {
+          "id": "1",
+          "text": "233"
+        },
+        {
+          "id": "2",
+          "text": "249"
+        },
+        {
+          "id": "3",
+          "text": "220"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "222"
+        },
+        {
+          "id": "5",
+          "text": "245"
+        },
+        {
+          "id": "6",
+          "text": "219"
+        },
+        {
+          "id": "7",
+          "text": "253"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 207."
+    },
+    {
+      "id": "html-css-hard-17",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 400px }\n.box { padding: 4px; border: 2px solid; width: calc(50% - 2px); max-width: 194px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "195"
+        },
+        {
+          "id": "1",
+          "text": "191"
+        },
+        {
+          "id": "2",
+          "text": "163"
+        },
+        {
+          "id": "3",
+          "text": "206"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "205"
+        },
+        {
+          "id": "5",
+          "text": "155"
+        },
+        {
+          "id": "6",
+          "text": "238"
+        },
+        {
+          "id": "7",
+          "text": "237"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 206."
+    },
+    {
+      "id": "html-css-hard-18",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 420px }\n.box { padding: 6px; border: 3px solid; width: calc(50% - 3px); max-width: 201px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "251"
+        },
+        {
+          "id": "1",
+          "text": "184"
+        },
+        {
+          "id": "2",
+          "text": "193"
+        },
+        {
+          "id": "3",
+          "text": "219"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "264"
+        },
+        {
+          "id": "5",
+          "text": "233"
+        },
+        {
+          "id": "6",
+          "text": "178"
+        },
+        {
+          "id": "7",
+          "text": "186"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 219."
+    },
+    {
+      "id": "html-css-hard-19",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 440px }\n.box { padding: 8px; border: 1px solid; width: calc(50% - 4px); max-width: 217px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "214"
+        },
+        {
+          "id": "1",
+          "text": "223"
+        },
+        {
+          "id": "2",
+          "text": "286"
+        },
+        {
+          "id": "3",
+          "text": "234"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "195"
+        },
+        {
+          "id": "5",
+          "text": "209"
+        },
+        {
+          "id": "6",
+          "text": "271"
+        },
+        {
+          "id": "7",
+          "text": "248"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 234."
+    },
+    {
+      "id": "html-css-hard-20",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 460px }\n.box { padding: 10px; border: 2px solid; width: calc(50% - 5px); max-width: 224px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "248"
+        },
+        {
+          "id": "1",
+          "text": "214"
+        },
+        {
+          "id": "2",
+          "text": "259"
+        },
+        {
+          "id": "3",
+          "text": "275"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "310"
+        },
+        {
+          "id": "5",
+          "text": "212"
+        },
+        {
+          "id": "6",
+          "text": "198"
+        },
+        {
+          "id": "7",
+          "text": "187"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 248."
+    },
+    {
+      "id": "html-css-hard-21",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 480px }\n.box { padding: 4px; border: 3px solid; width: calc(50% - 2px); max-width: 231px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "210"
+        },
+        {
+          "id": "1",
+          "text": "289"
+        },
+        {
+          "id": "2",
+          "text": "251"
+        },
+        {
+          "id": "3",
+          "text": "245"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "192"
+        },
+        {
+          "id": "5",
+          "text": "269"
+        },
+        {
+          "id": "6",
+          "text": "272"
+        },
+        {
+          "id": "7",
+          "text": "305"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 245."
+    },
+    {
+      "id": "html-css-hard-22",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 500px }\n.box { padding: 6px; border: 1px solid; width: calc(50% - 3px); max-width: 247px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "285"
+        },
+        {
+          "id": "1",
+          "text": "261"
+        },
+        {
+          "id": "2",
+          "text": "219"
+        },
+        {
+          "id": "3",
+          "text": "267"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "201"
+        },
+        {
+          "id": "5",
+          "text": "269"
+        },
+        {
+          "id": "6",
+          "text": "210"
+        },
+        {
+          "id": "7",
+          "text": "240"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 261."
+    },
+    {
+      "id": "html-css-hard-23",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 520px }\n.box { padding: 8px; border: 2px solid; width: calc(50% - 4px); max-width: 254px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "274"
+        },
+        {
+          "id": "1",
+          "text": "225"
+        },
+        {
+          "id": "2",
+          "text": "246"
+        },
+        {
+          "id": "3",
+          "text": "253"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "211"
+        },
+        {
+          "id": "5",
+          "text": "222"
+        },
+        {
+          "id": "6",
+          "text": "341"
+        },
+        {
+          "id": "7",
+          "text": "240"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 274."
+    },
+    {
+      "id": "html-css-hard-24",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 540px }\n.box { padding: 10px; border: 3px solid; width: calc(50% - 5px); max-width: 261px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "273"
+        },
+        {
+          "id": "1",
+          "text": "291"
+        },
+        {
+          "id": "2",
+          "text": "287"
+        },
+        {
+          "id": "3",
+          "text": "333"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "332"
+        },
+        {
+          "id": "5",
+          "text": "227"
+        },
+        {
+          "id": "6",
+          "text": "336"
+        },
+        {
+          "id": "7",
+          "text": "324"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 287."
+    },
+    {
+      "id": "html-css-hard-25",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 560px }\n.box { padding: 4px; border: 1px solid; width: calc(50% - 2px); max-width: 277px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "287"
+        },
+        {
+          "id": "1",
+          "text": "252"
+        },
+        {
+          "id": "2",
+          "text": "331"
+        },
+        {
+          "id": "3",
+          "text": "266"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "269"
+        },
+        {
+          "id": "5",
+          "text": "276"
+        },
+        {
+          "id": "6",
+          "text": "303"
+        },
+        {
+          "id": "7",
+          "text": "270"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 287."
+    },
+    {
+      "id": "html-css-hard-26",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 580px }\n.box { padding: 6px; border: 2px solid; width: calc(50% - 3px); max-width: 284px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "354"
+        },
+        {
+          "id": "1",
+          "text": "233"
+        },
+        {
+          "id": "2",
+          "text": "300"
+        },
+        {
+          "id": "3",
+          "text": "291"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "323"
+        },
+        {
+          "id": "5",
+          "text": "333"
+        },
+        {
+          "id": "6",
+          "text": "288"
+        },
+        {
+          "id": "7",
+          "text": "313"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 300."
+    },
+    {
+      "id": "html-css-hard-27",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 600px }\n.box { padding: 8px; border: 3px solid; width: calc(50% - 4px); max-width: 291px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "318"
+        },
+        {
+          "id": "1",
+          "text": "340"
+        },
+        {
+          "id": "2",
+          "text": "264"
+        },
+        {
+          "id": "3",
+          "text": "313"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "374"
+        },
+        {
+          "id": "5",
+          "text": "321"
+        },
+        {
+          "id": "6",
+          "text": "237"
+        },
+        {
+          "id": "7",
+          "text": "302"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 313."
+    },
+    {
+      "id": "html-css-hard-28",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 620px }\n.box { padding: 10px; border: 1px solid; width: calc(50% - 5px); max-width: 307px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "310"
+        },
+        {
+          "id": "1",
+          "text": "341"
+        },
+        {
+          "id": "2",
+          "text": "324"
+        },
+        {
+          "id": "3",
+          "text": "327"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "372"
+        },
+        {
+          "id": "5",
+          "text": "277"
+        },
+        {
+          "id": "6",
+          "text": "267"
+        },
+        {
+          "id": "7",
+          "text": "349"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 327."
+    },
+    {
+      "id": "html-css-hard-29",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 640px }\n.box { padding: 4px; border: 2px solid; width: calc(50% - 2px); max-width: 314px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "339"
+        },
+        {
+          "id": "1",
+          "text": "390"
+        },
+        {
+          "id": "2",
+          "text": "373"
+        },
+        {
+          "id": "3",
+          "text": "326"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "310"
+        },
+        {
+          "id": "5",
+          "text": "251"
+        },
+        {
+          "id": "6",
+          "text": "282"
+        },
+        {
+          "id": "7",
+          "text": "288"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 326."
+    },
+    {
+      "id": "html-css-hard-30",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 660px }\n.box { padding: 6px; border: 3px solid; width: calc(50% - 3px); max-width: 321px; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "339"
+        },
+        {
+          "id": "1",
+          "text": "257"
+        },
+        {
+          "id": "2",
+          "text": "373"
+        },
+        {
+          "id": "3",
+          "text": "272"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "296"
+        },
+        {
+          "id": "5",
+          "text": "261"
+        },
+        {
+          "id": "6",
+          "text": "414"
+        },
+        {
+          "id": "7",
+          "text": "383"
+        }
+      ],
+      "explanation": "Aplica primero el menor de calc y max-width y añade el relleno y el borde de cada lado. Resultado = 339."
+    }
+  ]
+}

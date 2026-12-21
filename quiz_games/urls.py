@@ -48,3 +48,24 @@ urlpatterns = [
     path('api/avatar/<str:code>/', update_player_avatar, name='update_player_avatar'),
     path('status/<str:code>/', game_lobby_status, name='game_status_check'),
 ]
+
+from . import p8_views
+urlpatterns += [
+    path('p8/', p8_views.home, name='p8_home'),
+    path('p8/command/', p8_views.command, name='p8_command'),
+    path('p8/state/<str:pin>/', p8_views.read_state, name='p8_state'),
+]
+
+# Disable old game mutations, including GET-based settlement, in the new lab.
+from django.conf import settings
+from django.shortcuts import redirect
+
+
+def legacy_lab_entry(request, **kwargs):
+    return redirect('quiz_games:p8_home')
+
+
+if settings.P8_ENABLED:
+    for pattern in urlpatterns:
+        if not pattern.name.startswith('p8_'):
+            pattern.callback = legacy_lab_entry

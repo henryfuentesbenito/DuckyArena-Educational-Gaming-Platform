@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "html-css",
+  "difficulty": "medium",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "html-css-medium-01",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 80px }\n.box { padding: 4px; border: 1px solid; width: 50%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "33"
+        },
+        {
+          "id": "1",
+          "text": "38"
+        },
+        {
+          "id": "2",
+          "text": "39"
+        },
+        {
+          "id": "3",
+          "text": "40"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "37"
+        },
+        {
+          "id": "5",
+          "text": "30"
+        },
+        {
+          "id": "6",
+          "text": "42"
+        },
+        {
+          "id": "7",
+          "text": "48"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 40."
+    },
+    {
+      "id": "html-css-medium-02",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 100px }\n.box { padding: 6px; border: 2px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "72"
+        },
+        {
+          "id": "1",
+          "text": "75"
+        },
+        {
+          "id": "2",
+          "text": "85"
+        },
+        {
+          "id": "3",
+          "text": "77"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "80"
+        },
+        {
+          "id": "5",
+          "text": "67"
+        },
+        {
+          "id": "6",
+          "text": "87"
+        },
+        {
+          "id": "7",
+          "text": "66"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 75."
+    },
+    {
+      "id": "html-css-medium-03",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 120px }\n.box { padding: 8px; border: 3px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "90"
+        },
+        {
+          "id": "1",
+          "text": "99"
+        },
+        {
+          "id": "2",
+          "text": "73"
+        },
+        {
+          "id": "3",
+          "text": "74"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "109"
+        },
+        {
+          "id": "5",
+          "text": "72"
+        },
+        {
+          "id": "6",
+          "text": "79"
+        },
+        {
+          "id": "7",
+          "text": "82"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 90."
+    },
+    {
+      "id": "html-css-medium-04",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 140px }\n.box { padding: 10px; border: 1px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "97"
+        },
+        {
+          "id": "1",
+          "text": "94"
+        },
+        {
+          "id": "2",
+          "text": "105"
+        },
+        {
+          "id": "3",
+          "text": "126"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "80"
+        },
+        {
+          "id": "5",
+          "text": "86"
+        },
+        {
+          "id": "6",
+          "text": "87"
+        },
+        {
+          "id": "7",
+          "text": "83"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 105."
+    },
+    {
+      "id": "html-css-medium-05",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 160px }\n.box { padding: 4px; border: 2px solid; width: 50%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "96"
+        },
+        {
+          "id": "1",
+          "text": "89"
+        },
+        {
+          "id": "2",
+          "text": "79"
+        },
+        {
+          "id": "3",
+          "text": "80"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "97"
+        },
+        {
+          "id": "5",
+          "text": "95"
+        },
+        {
+          "id": "6",
+          "text": "72"
+        },
+        {
+          "id": "7",
+          "text": "78"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 80."
+    },
+    {
+      "id": "html-css-medium-06",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 180px }\n.box { padding: 6px; border: 3px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "135"
+        },
+        {
+          "id": "1",
+          "text": "120"
+        },
+        {
+          "id": "2",
+          "text": "129"
+        },
+        {
+          "id": "3",
+          "text": "125"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "104"
+        },
+        {
+          "id": "5",
+          "text": "123"
+        },
+        {
+          "id": "6",
+          "text": "163"
+        },
+        {
+          "id": "7",
+          "text": "109"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 135."
+    },
+    {
+      "id": "html-css-medium-07",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 200px }\n.box { padding: 8px; border: 1px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "150"
+        },
+        {
+          "id": "1",
+          "text": "163"
+        },
+        {
+          "id": "2",
+          "text": "115"
+        },
+        {
+          "id": "3",
+          "text": "117"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "149"
+        },
+        {
+          "id": "5",
+          "text": "187"
+        },
+        {
+          "id": "6",
+          "text": "123"
+        },
+        {
+          "id": "7",
+          "text": "137"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 150."
+    },
+    {
+      "id": "html-css-medium-08",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 220px }\n.box { padding: 10px; border: 2px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "166"
+        },
+        {
+          "id": "1",
+          "text": "137"
+        },
+        {
+          "id": "2",
+          "text": "165"
+        },
+        {
+          "id": "3",
+          "text": "145"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "177"
+        },
+        {
+          "id": "5",
+          "text": "139"
+        },
+        {
+          "id": "6",
+          "text": "153"
+        },
+        {
+          "id": "7",
+          "text": "133"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 165."
+    },
+    {
+      "id": "html-css-medium-09",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 240px }\n.box { padding: 4px; border: 3px solid; width: 50%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "137"
+        },
+        {
+          "id": "1",
+          "text": "131"
+        },
+        {
+          "id": "2",
+          "text": "120"
+        },
+        {
+          "id": "3",
+          "text": "105"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "132"
+        },
+        {
+          "id": "5",
+          "text": "142"
+        },
+        {
+          "id": "6",
+          "text": "101"
+        },
+        {
+          "id": "7",
+          "text": "119"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 120."
+    },
+    {
+      "id": "html-css-medium-10",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 260px }\n.box { padding: 6px; border: 1px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "195"
+        },
+        {
+          "id": "1",
+          "text": "158"
+        },
+        {
+          "id": "2",
+          "text": "161"
+        },
+        {
+          "id": "3",
+          "text": "192"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "203"
+        },
+        {
+          "id": "5",
+          "text": "173"
+        },
+        {
+          "id": "6",
+          "text": "206"
+        },
+        {
+          "id": "7",
+          "text": "228"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 195."
+    },
+    {
+      "id": "html-css-medium-11",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 280px }\n.box { padding: 8px; border: 2px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "210"
+        },
+        {
+          "id": "1",
+          "text": "184"
+        },
+        {
+          "id": "2",
+          "text": "245"
+        },
+        {
+          "id": "3",
+          "text": "216"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "180"
+        },
+        {
+          "id": "5",
+          "text": "212"
+        },
+        {
+          "id": "6",
+          "text": "190"
+        },
+        {
+          "id": "7",
+          "text": "219"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 210."
+    },
+    {
+      "id": "html-css-medium-12",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 300px }\n.box { padding: 10px; border: 3px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "229"
+        },
+        {
+          "id": "1",
+          "text": "225"
+        },
+        {
+          "id": "2",
+          "text": "196"
+        },
+        {
+          "id": "3",
+          "text": "271"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "270"
+        },
+        {
+          "id": "5",
+          "text": "264"
+        },
+        {
+          "id": "6",
+          "text": "251"
+        },
+        {
+          "id": "7",
+          "text": "202"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 225."
+    },
+    {
+      "id": "html-css-medium-13",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 320px }\n.box { padding: 4px; border: 1px solid; width: 50%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "142"
+        },
+        {
+          "id": "1",
+          "text": "160"
+        },
+        {
+          "id": "2",
+          "text": "155"
+        },
+        {
+          "id": "3",
+          "text": "138"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "124"
+        },
+        {
+          "id": "5",
+          "text": "126"
+        },
+        {
+          "id": "6",
+          "text": "170"
+        },
+        {
+          "id": "7",
+          "text": "137"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 160."
+    },
+    {
+      "id": "html-css-medium-14",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 340px }\n.box { padding: 6px; border: 2px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "314"
+        },
+        {
+          "id": "1",
+          "text": "197"
+        },
+        {
+          "id": "2",
+          "text": "255"
+        },
+        {
+          "id": "3",
+          "text": "227"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "273"
+        },
+        {
+          "id": "5",
+          "text": "279"
+        },
+        {
+          "id": "6",
+          "text": "216"
+        },
+        {
+          "id": "7",
+          "text": "261"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 255."
+    },
+    {
+      "id": "html-css-medium-15",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 360px }\n.box { padding: 8px; border: 3px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "251"
+        },
+        {
+          "id": "1",
+          "text": "302"
+        },
+        {
+          "id": "2",
+          "text": "270"
+        },
+        {
+          "id": "3",
+          "text": "287"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "221"
+        },
+        {
+          "id": "5",
+          "text": "328"
+        },
+        {
+          "id": "6",
+          "text": "209"
+        },
+        {
+          "id": "7",
+          "text": "303"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 270."
+    },
+    {
+      "id": "html-css-medium-16",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 380px }\n.box { padding: 10px; border: 1px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "348"
+        },
+        {
+          "id": "1",
+          "text": "277"
+        },
+        {
+          "id": "2",
+          "text": "252"
+        },
+        {
+          "id": "3",
+          "text": "285"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "337"
+        },
+        {
+          "id": "5",
+          "text": "335"
+        },
+        {
+          "id": "6",
+          "text": "343"
+        },
+        {
+          "id": "7",
+          "text": "231"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 285."
+    },
+    {
+      "id": "html-css-medium-17",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 400px }\n.box { padding: 4px; border: 2px solid; width: 50%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "163"
+        },
+        {
+          "id": "1",
+          "text": "200"
+        },
+        {
+          "id": "2",
+          "text": "232"
+        },
+        {
+          "id": "3",
+          "text": "194"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "195"
+        },
+        {
+          "id": "5",
+          "text": "218"
+        },
+        {
+          "id": "6",
+          "text": "154"
+        },
+        {
+          "id": "7",
+          "text": "161"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 200."
+    },
+    {
+      "id": "html-css-medium-18",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 420px }\n.box { padding: 6px; border: 3px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "348"
+        },
+        {
+          "id": "1",
+          "text": "340"
+        },
+        {
+          "id": "2",
+          "text": "296"
+        },
+        {
+          "id": "3",
+          "text": "315"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "360"
+        },
+        {
+          "id": "5",
+          "text": "281"
+        },
+        {
+          "id": "6",
+          "text": "346"
+        },
+        {
+          "id": "7",
+          "text": "369"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 315."
+    },
+    {
+      "id": "html-css-medium-19",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 440px }\n.box { padding: 8px; border: 1px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "270"
+        },
+        {
+          "id": "1",
+          "text": "263"
+        },
+        {
+          "id": "2",
+          "text": "330"
+        },
+        {
+          "id": "3",
+          "text": "354"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "373"
+        },
+        {
+          "id": "5",
+          "text": "386"
+        },
+        {
+          "id": "6",
+          "text": "301"
+        },
+        {
+          "id": "7",
+          "text": "296"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 330."
+    },
+    {
+      "id": "html-css-medium-20",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 460px }\n.box { padding: 10px; border: 2px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "345"
+        },
+        {
+          "id": "1",
+          "text": "315"
+        },
+        {
+          "id": "2",
+          "text": "292"
+        },
+        {
+          "id": "3",
+          "text": "412"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "350"
+        },
+        {
+          "id": "5",
+          "text": "278"
+        },
+        {
+          "id": "6",
+          "text": "418"
+        },
+        {
+          "id": "7",
+          "text": "420"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 345."
+    },
+    {
+      "id": "html-css-medium-21",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 480px }\n.box { padding: 4px; border: 3px solid; width: 50%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "184"
+        },
+        {
+          "id": "1",
+          "text": "240"
+        },
+        {
+          "id": "2",
+          "text": "193"
+        },
+        {
+          "id": "3",
+          "text": "280"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "205"
+        },
+        {
+          "id": "5",
+          "text": "253"
+        },
+        {
+          "id": "6",
+          "text": "266"
+        },
+        {
+          "id": "7",
+          "text": "185"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 240."
+    },
+    {
+      "id": "html-css-medium-22",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 500px }\n.box { padding: 6px; border: 1px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "365"
+        },
+        {
+          "id": "1",
+          "text": "375"
+        },
+        {
+          "id": "2",
+          "text": "356"
+        },
+        {
+          "id": "3",
+          "text": "320"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "369"
+        },
+        {
+          "id": "5",
+          "text": "389"
+        },
+        {
+          "id": "6",
+          "text": "315"
+        },
+        {
+          "id": "7",
+          "text": "409"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 375."
+    },
+    {
+      "id": "html-css-medium-23",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 520px }\n.box { padding: 8px; border: 2px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "390"
+        },
+        {
+          "id": "1",
+          "text": "467"
+        },
+        {
+          "id": "2",
+          "text": "470"
+        },
+        {
+          "id": "3",
+          "text": "423"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "465"
+        },
+        {
+          "id": "5",
+          "text": "462"
+        },
+        {
+          "id": "6",
+          "text": "447"
+        },
+        {
+          "id": "7",
+          "text": "411"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 390."
+    },
+    {
+      "id": "html-css-medium-24",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 540px }\n.box { padding: 10px; border: 3px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "354"
+        },
+        {
+          "id": "1",
+          "text": "405"
+        },
+        {
+          "id": "2",
+          "text": "355"
+        },
+        {
+          "id": "3",
+          "text": "325"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "453"
+        },
+        {
+          "id": "5",
+          "text": "323"
+        },
+        {
+          "id": "6",
+          "text": "417"
+        },
+        {
+          "id": "7",
+          "text": "414"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 405."
+    },
+    {
+      "id": "html-css-medium-25",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 560px }\n.box { padding: 4px; border: 1px solid; width: 50%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "280"
+        },
+        {
+          "id": "1",
+          "text": "293"
+        },
+        {
+          "id": "2",
+          "text": "304"
+        },
+        {
+          "id": "3",
+          "text": "228"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "238"
+        },
+        {
+          "id": "5",
+          "text": "212"
+        },
+        {
+          "id": "6",
+          "text": "282"
+        },
+        {
+          "id": "7",
+          "text": "246"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 280."
+    },
+    {
+      "id": "html-css-medium-26",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 580px }\n.box { padding: 6px; border: 2px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "421"
+        },
+        {
+          "id": "1",
+          "text": "370"
+        },
+        {
+          "id": "2",
+          "text": "419"
+        },
+        {
+          "id": "3",
+          "text": "435"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "466"
+        },
+        {
+          "id": "5",
+          "text": "442"
+        },
+        {
+          "id": "6",
+          "text": "438"
+        },
+        {
+          "id": "7",
+          "text": "363"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 435."
+    },
+    {
+      "id": "html-css-medium-27",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 600px }\n.box { padding: 8px; border: 3px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "450"
+        },
+        {
+          "id": "1",
+          "text": "464"
+        },
+        {
+          "id": "2",
+          "text": "503"
+        },
+        {
+          "id": "3",
+          "text": "554"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "451"
+        },
+        {
+          "id": "5",
+          "text": "457"
+        },
+        {
+          "id": "6",
+          "text": "475"
+        },
+        {
+          "id": "7",
+          "text": "434"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 450."
+    },
+    {
+      "id": "html-css-medium-28",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 620px }\n.box { padding: 10px; border: 1px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "558"
+        },
+        {
+          "id": "1",
+          "text": "579"
+        },
+        {
+          "id": "2",
+          "text": "465"
+        },
+        {
+          "id": "3",
+          "text": "360"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "409"
+        },
+        {
+          "id": "5",
+          "text": "516"
+        },
+        {
+          "id": "6",
+          "text": "495"
+        },
+        {
+          "id": "7",
+          "text": "454"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 465."
+    },
+    {
+      "id": "html-css-medium-29",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 640px }\n.box { padding: 4px; border: 2px solid; width: 50%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "358"
+        },
+        {
+          "id": "1",
+          "text": "299"
+        },
+        {
+          "id": "2",
+          "text": "320"
+        },
+        {
+          "id": "3",
+          "text": "376"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "256"
+        },
+        {
+          "id": "5",
+          "text": "341"
+        },
+        {
+          "id": "6",
+          "text": "346"
+        },
+        {
+          "id": "7",
+          "text": "298"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 320."
+    },
+    {
+      "id": "html-css-medium-30",
+      "type": "single_choice",
+      "statement": "¿Cuál es el ancho exterior de .box en px, sin contar márgenes? Supón bloques normales sin otras reglas. .box es hija directa de .parent.",
+      "code": ".parent { width: 660px }\n.box { padding: 6px; border: 3px solid; width: 75%; box-sizing: border-box; }",
+      "options": [
+        {
+          "id": "0",
+          "text": "432"
+        },
+        {
+          "id": "1",
+          "text": "595"
+        },
+        {
+          "id": "2",
+          "text": "585"
+        },
+        {
+          "id": "3",
+          "text": "495"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "398"
+        },
+        {
+          "id": "5",
+          "text": "415"
+        },
+        {
+          "id": "6",
+          "text": "534"
+        },
+        {
+          "id": "7",
+          "text": "494"
+        }
+      ],
+      "explanation": "El porcentaje se aplica al ancho del padre e incluye borde y relleno. Resultado = 495."
+    }
+  ]
+}
