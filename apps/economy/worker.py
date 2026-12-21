@@ -7,7 +7,7 @@ from django.utils import timezone
 from apps.duckies.models import Item, ItemLevel, ItemGrant, Ducky
 from apps.duckies.services import grant_item
 from apps.integrations.duckybank_client import BankClient, BankError
-from .models import Outbox
+from .models import Outbox, CreditRetry
 from .queue import binding, client
 
 log = logging.getLogger(__name__)
@@ -19,14 +19,22 @@ NETWORK = {
 }
 
 
-def payload(row, kind):
+def active_retry(row):
+    return row.credit_retries.order_by("-created", "-pk").first()
+
+
+def payload(row, kind, retry="active"):
+    if kind == "credit" and retry == "active":
+        retry = active_retry(row)
+    if kind != "credit":
+        retry = None
     return dict(
         subject=row.subject,
         kind=kind,
         amount=row.amount,
         source=row.reward.source if row.reward_id else "shop",
         reference=row.receipt["operation_id"] if kind == "reversal" else str(row.pk),
-        idempotency_key=f"p7-{kind}-{row.pk}",
+        idempotency_key=f"p7-credit-retry-{retry.pk}" if retry else f"p7-{kind}-{row.pk}",
     )
 
 
@@ -35,12 +43,12 @@ def bound(row):
         raise ValueError("Binding changed")
 
 
-def remote(row, kind, audit=False):
+def remote(row, kind, audit=False, request=None):
     if connection.in_atomic_block or not connection.get_autocommit():
         raise RuntimeError("HTTP inside transaction")
     bound(row)
     api = client()
-    p = payload(row, kind)
+    p = request if request is not None else payload(row, kind)
     try:
         result = api.lookup(p["idempotency_key"])
     except BankError as e:
@@ -133,10 +141,13 @@ def step(pk):
     state = row.state
     if state in DONE:
         return state
-    result = remote(row, NETWORK[state]) if state in NETWORK else None
+    request = payload(row, NETWORK[state]) if state in NETWORK else None
+    result = remote(row, NETWORK[state], request=request) if request else None
     with transaction.atomic():
         current = Outbox.objects.select_for_update().get(pk=pk)
         if current.state != state:
+            return current.state
+        if request and request != payload(current, NETWORK[state]):
             return current.state
         bound(current)
         if state == "CREATED":
@@ -155,7 +166,12 @@ def step(pk):
                 current.reversal = result
                 move(current, "REVERSED")
             else:
-                current.receipt = result
+                retry = active_retry(current) if current.reward_id else None
+                if retry:
+                    retry.receipt = result
+                    retry.save(update_fields=["receipt"])
+                else:
+                    current.receipt = result
                 if current.reward_id:
                     move(current, "REVIEW" if rejected else "APPLIED")
                 else:
@@ -188,8 +204,16 @@ def audit(row):
     if row.state not in DONE:
         raise ValueError("Pending")
     kind = "credit" if row.reward_id else "debit"
-    receipt = remote(row, kind, audit=True)
-    if receipt != row.receipt or (receipt["status"] == "rejected") != (
+    retries = list(row.credit_retries.order_by("created", "pk"))
+    receipt = remote(row, kind, audit=True, request=payload(row, kind, None))
+    if retries:
+        if not row.reward_id or receipt != row.receipt or receipt["status"] != "rejected":
+            raise ValueError("Invalid retry chain")
+        for index, retry in enumerate(retries):
+            receipt = remote(row, kind, audit=True, request=payload(row, kind, retry))
+            if receipt != retry.receipt or (index < len(retries)-1 and receipt["status"] != "rejected"):
+                raise ValueError("Invalid retry receipt")
+    if receipt != (retries[-1].receipt if retries else row.receipt) or (receipt["status"] == "rejected") != (
         row.state in ("FAILED", "REVIEW")
     ):
         raise ValueError("Receipt mismatch")
@@ -216,3 +240,65 @@ def audit(row):
             and remote(row, "reversal", audit=True) != row.reversal
         ):
             raise ValueError("Reversal mismatch")
+
+
+def recover_credit(pk, operator, reason):
+    if not operator.strip() or len(operator) > 150 or not reason.strip() or len(reason) > 500:
+        raise ValueError("Operator and reason required")
+    row = Outbox.objects.get(pk=pk)
+    if not row.reward_id or row.state != "REVIEW":
+        raise ValueError("Requires rejected reward")
+    retry = active_retry(row)
+    request = payload(row, "credit", retry)
+    old = retry.receipt if retry else row.receipt
+    if not old or old["status"] != "rejected" or remote(row, "credit", audit=True, request=request) != old:
+        raise ValueError("Confirmed rejection required")
+    with transaction.atomic():
+        current = Outbox.objects.select_for_update().get(pk=pk)
+        if current.state != "REVIEW" or payload(current, "credit") != request:
+            raise ValueError("Concurrent recovery")
+        bound(current)
+        CreditRetry.objects.create(outbox=current, operator=operator, reason=reason)
+        move(current, "PENDING_BANK")
+
+
+def reverse_page(fetch):
+    """Match every applied P7 operation, including those absent after restore."""
+    cursor = None
+    while True:
+        page = fetch(cursor)
+        for receipt in page["items"]:
+            request = receipt["request"]
+            key = request["idempotency_key"]
+            if not key.startswith(("p7-debit-", "p7-credit-", "p7-reversal-")):
+                continue
+            if key.startswith("p7-credit-retry-"):
+                retry = CreditRetry.objects.select_related("outbox").get(pk=key.removeprefix("p7-credit-retry-"))
+                row, kind, expected = retry.outbox, "credit", retry.receipt
+                p = payload(row, kind, retry)
+            else:
+                kind, pk = key.split("-", 2)[1:]
+                row = Outbox.objects.get(pk=pk, subject=request["subject"])
+                expected = row.reversal if kind == "reversal" else row.receipt
+                p = payload(row, kind, None)
+            if (kind == "credit") != bool(row.reward_id):
+                raise ValueError("Wrong movement kind")
+            bound(row)
+            BankClient._receipt(receipt, p)
+            if receipt != expected:
+                raise ValueError("Unmatched bank operation")
+        nxt = page["next_cursor"]
+        if nxt is None:
+            return
+        if type(nxt) is not int or nxt <= 0 or (cursor is not None and nxt >= cursor):
+            raise ValueError("Invalid history cursor")
+        cursor = nxt
+
+
+def audit_subject(subject):
+    api = client()
+    reverse_page(lambda cursor: api.history(subject, cursor))
+
+
+def audit_bank():
+    reverse_page(client().issuer_history)

@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
+import json
 import sys
 from pathlib import Path
 
@@ -184,3 +185,4 @@ if P7_EXTERNAL:
     if not (P6_ENABLED and P6_BANK and os.getenv("P7_ISOLATED") == "1"):
         raise ValueError("P7 requires an isolated lab and P6 Bank")
 P7_ESCAPE_IDS = frozenset(int(x) for x in os.getenv("P7_ESCAPE_IDS", "").split(",") if x)
+P7_ESCAPE_APPROVALS = json.loads(os.getenv("P7_ESCAPE_APPROVALS", "{}"))

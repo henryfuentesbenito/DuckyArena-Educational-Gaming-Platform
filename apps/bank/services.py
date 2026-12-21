@@ -123,7 +123,8 @@ def _record_movement(
     description="",
 ):
     from django.conf import settings
-    if settings.P7_EXTERNAL:
+    from apps.economy.models import Authority
+    if settings.P7_EXTERNAL or Authority.objects.exists():
         raise BankError("Local ledger disabled for P7")
     _require_operation_key(operation_key)
     _require_text(source, "source", 100)

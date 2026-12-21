@@ -44,6 +44,9 @@ class Bank:
     def __init__(self):
         self.records = {}
 
+    def issuer_history(self, cursor=None):
+        return {"items": [r for r in self.records.values() if r["status"] == "applied"], "next_cursor": None}
+
     def lookup(self, key):
         if key not in self.records:
             raise BankError(404, b"")
@@ -257,8 +260,9 @@ class EconomicTests(TransactionTestCase):
             points=10,
             max_attempts=3,
         )
+        from .escape import digest
         for enabled in [False, True, True]:
-            with self.settings(P7_ESCAPE_IDS={game.pk} if enabled else set()):
+            with self.settings(P7_ESCAPE_IDS={game.pk} if enabled else set(), P7_ESCAPE_APPROVALS={str(game.pk): digest(game.pk)}):
                 session = start_session(user=self.user, escape_room=game)
                 register_attempt(session=session, puzzle=puzzle, answer="yes")
                 self.assertEqual(Outbox.objects.count(), int(enabled))
@@ -372,3 +376,113 @@ class EconomicTests(TransactionTestCase):
         with self.assertRaises(LocalError):
             credit_coins(self.user, 1, source="demo", operation_key="blocked")
         self.assertFalse(Transaction.objects.exists())
+
+    def test_outbox_immutable(self):
+        from django.db import IntegrityError, transaction
+        row = self.order()
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Outbox.objects.filter(pk=row.pk).update(amount=row.amount + 1)
+        row.refresh_from_db()
+        self.assertEqual(row.amount, row.snapshot['price'] * row.snapshot['packs'])
+        row = worker.process(row.pk)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Outbox.objects.filter(pk=row.pk).update(receipt=None)
+
+    def test_reverse_audit_orphan(self):
+        row = worker.process(self.order().pk)
+        receipt = row.receipt
+        with patch.object(self.bank, 'history', create=True, return_value={'items': [receipt], 'next_cursor': None}):
+            worker.audit_subject(row.subject)
+        orphan = dict(receipt, request=dict(receipt['request'], idempotency_key=f'p7-debit-{uuid4()}'))
+        with patch.object(self.bank, 'history', create=True, return_value={'items': [orphan], 'next_cursor': None}):
+            with self.assertRaises(Outbox.DoesNotExist):
+                worker.audit_subject(row.subject)
+
+    def test_persistent_authority(self):
+        from apps.bank.services import BankError as LocalError, credit_coins
+        from apps.bank.models import Wallet
+        from django.db import IntegrityError, transaction
+        self.order()
+        with self.settings(P7_EXTERNAL=False), self.assertRaises(LocalError):
+            credit_coins(self.user, 1, source="demo", operation_key="blocked")
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Wallet.objects.update(available_balance=4)
+        self.assertFalse(Transaction.objects.exists())
+
+    def test_retry_credit(self):
+        self.bank.reject = True
+        row = worker.process(self.reward().outbox.pk)
+        old = row.receipt
+        self.assertEqual(row.state, "REVIEW")
+        worker.recover_credit(row.pk, "operator", "approved laboratory recovery")
+        with self.assertRaises(ValueError):
+            worker.recover_credit(row.pk, "operator", "duplicate")
+        self.bank.reject = False
+        row = worker.process(row.pk)
+        self.assertEqual(row.state, "APPLIED")
+        self.assertEqual(row.receipt, old)
+        self.assertEqual(row.credit_retries.count(), 1)
+        worker.audit(row)
+        worker.audit_bank()
+        self.assertEqual(UserProfileEcomotor.objects.get().historical_xp_total, 5)
+        self.assertEqual(len([r for r in self.bank.records.values() if r["status"] == "applied"]), 1)
+
+    def test_reverse_audit_unknown_wallet(self):
+        self.bank.submit(subject="missing-after-restore", kind="credit", amount=1,
+                         source="QUIZ", reference=str(uuid4()), idempotency_key=f"p7-credit-{uuid4()}")
+        with self.assertRaises(Outbox.DoesNotExist):
+            worker.audit_bank()
+
+    def test_escape_immediate_and_content_change(self):
+        from apps.escape_arenas.models import EscapeRoom, Room, Stage, Puzzle
+        from apps.escape_arenas.services import start_session, register_attempt
+        from .escape import digest
+        game = EscapeRoom.objects.create(name="Immediate", slug="immediate", description="Lab",
+                                        estimated_duration=10, time_limit_seconds=600, final_solution_hash="")
+        room = Room.objects.create(escape_room=game, name="Lab", description="Lab", order=1,
+                                   door_solution_hash="", final_fragment="")
+        puzzles = []
+        for n in (1, 2):
+            stage = Stage.objects.create(room=room, name=str(n), description="Lab", order=n)
+            puzzles.append(Puzzle.objects.create(stage=stage, title=str(n), description="Lab",
+                               type="TEXT", solution_hash="yes", points=10, max_attempts=3))
+        with self.settings(P7_ESCAPE_IDS={game.pk}, P7_ESCAPE_APPROVALS={str(game.pk): digest(game.pk)}):
+            session = start_session(user=self.user, escape_room=game)
+            register_attempt(session=session, puzzle=puzzles[0], answer="yes")
+            self.assertEqual(UserProfileEcomotor.objects.get().historical_xp_total, 5)
+            self.assertFalse(Outbox.objects.exists())
+            Puzzle.objects.filter(pk=puzzles[1].pk).update(description="Tampered")
+            register_attempt(session=session, puzzle=puzzles[1], answer="yes")
+            self.assertEqual(UserProfileEcomotor.objects.get().historical_xp_total, 5)
+            self.assertFalse(Outbox.objects.exists())
+
+    @skipUnless(connection.vendor == "postgresql", "PostgreSQL row locks")
+    def test_parallel_recovery(self):
+        self.bank.reject = True
+        row = worker.process(self.reward().outbox.pk)
+        def run(_):
+            try:
+                worker.recover_credit(row.pk, "operator", "approved")
+                return True
+            except ValueError:
+                return False
+            finally:
+                connections.close_all()
+        with ThreadPoolExecutor(2) as pool:
+            self.assertEqual(sorted(pool.map(run, range(2))), [False, True])
+        self.bank.reject = False
+        worker.audit(worker.process(row.pk))
+        self.assertEqual(row.credit_retries.count(), 1)
+        self.assertEqual(UserProfileEcomotor.objects.get().historical_xp_total, 5)
+
+    def test_retry_lost_response(self):
+        self.bank.reject = True
+        row = worker.process(self.reward().outbox.pk)
+        worker.recover_credit(row.pk, "operator", "confirmed rejection")
+        self.bank.reject = False
+        # Simulate commit at Bank followed by crash before saving receipt.
+        worker.remote(row, "credit")
+        worker.audit(worker.process(row.pk))
+        self.assertEqual(row.credit_retries.count(), 1)
+        self.assertEqual(len(self.bank.records), 2)
+        self.assertEqual(UserProfileEcomotor.objects.get().historical_xp_total, 5)

@@ -78,6 +78,24 @@ paths:
         '409': {description: Clave reutilizada con otra petición o reversión inválida}
         '422': {description: Saldo insuficiente o límite excedido. Rechazo persistido}
         default: {$ref: '#/components/responses/Error'}
+  /v1/operations/history:
+    get:
+      description: Historial aplicado del emisor autenticado, todas sus carteras. Falla si algún titular de la página ya no está autorizado.
+      security: [{bank: [read]}]
+      parameters:
+        - {name: cursor, in: query, schema: {type: integer, format: int64, minimum: 1}}
+      responses:
+        '200':
+          description: Página de hasta 50 recibos, cursor descendente.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, next_cursor]
+                properties:
+                  items: {type: array, items: {$ref: '#/components/schemas/Receipt'}}
+                  next_cursor: {type: integer, format: int64, nullable: true}
+        default: {$ref: '#/components/responses/Error'}
   /v1/operations/{operation_id}:
     get:
       parameters:

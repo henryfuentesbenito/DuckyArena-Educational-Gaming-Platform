@@ -7,7 +7,7 @@ from django.db import transaction
 from django.db.models import Sum
 from django.utils import timezone
 from .models import (Stage, UserEscapeSession, UserRoomProgress, UserStageProgress,
-                     PuzzleAttempt, Hint, HintUsage, EscapeSettlement)
+                     Puzzle, PuzzleAttempt, Hint, HintUsage, EscapeSettlement)
 
 # Reglas versionadas, congeladas en el inicio de cada partida.
 PREHISTORY_RULES = {
@@ -214,6 +214,10 @@ def register_attempt(*,session,puzzle,answer,is_correct=None):
     if _expire(s) or s.status!='PLAYING':
         session.refresh_from_db()
         return {'is_correct':False,'completed':False,'failed':True}
+    from apps.economy.escape import eligible, challenge
+    if s.rules_snapshot.get("p7_digest"):
+        eligible(s)  # Acquire content locks before evaluating the answer.
+        puzzle = Puzzle.objects.get(pk=puzzle.pk)
     if puzzle.stage_id!=s.current_stage_id:
         raise ValueError('La fase ha cambiado. Revisa la prueba actual.')
     if not isinstance(answer, str) or not answer.strip() or len(answer) > 1000:
@@ -239,7 +243,9 @@ def register_attempt(*,session,puzzle,answer,is_correct=None):
         progress.time_spent_seconds=max(0,int((progress.completed_at-(progress.started_at or s.started_at)).total_seconds()))
         s.score+=puzzle.points
     progress.save()
-    if correct:_advance(s,puzzle.stage)
+    if correct:
+        challenge(s, puzzle)
+        _advance(s,puzzle.stage)
     elif puzzle.max_attempts and number>=puzzle.max_attempts:
         s.finished_at=timezone.now();s.active_elapsed_seconds=elapsed_seconds(s,s.finished_at);s.active_since=None;s.status='FAILED';s.save()
         progress.status='FAILED';progress.save(update_fields=['status'])

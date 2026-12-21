@@ -78,3 +78,33 @@ class PurchaseIntent(Outbox):
 
     class Meta:
         proxy = True
+
+
+class Authority(models.Model):
+    """Persistent, database-wide external authority latch."""
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1)
+    bank = models.CharField(max_length=512)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=models.Q(id=1), name="p7_single_authority")]
+
+
+class CreditRetry(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    outbox = models.ForeignKey(Outbox, on_delete=models.PROTECT, related_name="credit_retries")
+    operator = models.CharField(max_length=150)
+    reason = models.CharField(max_length=500)
+    created = models.DateTimeField(auto_now_add=True)
+    receipt = models.JSONField(null=True)
+
+
+from django.db.models.signals import pre_delete
+from django.dispatch import receiver
+
+
+@receiver(pre_delete, sender=Authority)
+@receiver(pre_delete, sender=Outbox)
+@receiver(pre_delete, sender=PurchaseIntent)
+@receiver(pre_delete, sender=CreditRetry)
+def protect_evidence(sender, instance, **kwargs):
+    raise ValueError("P7 evidence cannot be deleted")
