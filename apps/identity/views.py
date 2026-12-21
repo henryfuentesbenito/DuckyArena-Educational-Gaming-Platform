@@ -20,6 +20,7 @@ logger = logging.getLogger(__name__)
 
 def context(request):
     return {
+        "p7_external": settings.P7_EXTERNAL,
         "p6_login": settings.P6_ENABLED,
         "p6_signup": settings.P6_ENABLED and settings.P6_SIGNUP,
     }

@@ -7,7 +7,7 @@ from django.db import transaction
 from django.db.models import Sum
 from django.utils import timezone
 from .models import (Stage, UserEscapeSession, UserRoomProgress, UserStageProgress,
-                     PuzzleAttempt, Hint, HintUsage, EscapeSettlement)
+                     Puzzle, PuzzleAttempt, Hint, HintUsage, EscapeSettlement)
 
 # Reglas versionadas, congeladas en el inicio de cada partida.
 PREHISTORY_RULES = {
@@ -112,9 +112,10 @@ def start_session(*,user,escape_room):
         if puzzle.type=='OBJECT' and puzzle.solution_hash not in puzzle.config.get('objects',[]):
             raise ValueError('El objeto correcto debe pertenecer al inventario de opciones.')
     now=timezone.now()
+    from apps.economy.escape import capture
     s=UserEscapeSession.objects.create(user=user,escape_room=escape_room,status='PLAYING',started_at=now,
         expires_at=now+timedelta(seconds=escape_room.time_limit_seconds),active_since=now,current_room=stages[0].room,current_stage=stages[0],
-        rules_snapshot={**PREHISTORY_RULES, 'time_limit_seconds':escape_room.time_limit_seconds, 'difficulty':escape_room.difficulty,'version':escape_room.version})
+        rules_snapshot={**PREHISTORY_RULES, **capture(user, escape_room), 'time_limit_seconds':escape_room.time_limit_seconds, 'difficulty':escape_room.difficulty,'version':escape_room.version})
     for room in escape_room.rooms.all():
         first=room.pk==s.current_room_id
         UserRoomProgress.objects.create(session=s,room=room,status='AVAILABLE' if first else 'LOCKED',started_at=now if first else None)
@@ -188,6 +189,8 @@ def _advance(s, stage):
         s.room_progress.filter(room=stage.room).update(
             status='COMPLETED', completed_at=now,
             final_fragment_acquired=stage.room.final_fragment, coins_awarded=0)
+        from apps.economy.escape import complete
+        complete(s, stage.room)
         next_room = s.escape_room.rooms.filter(order__gt=stage.room.order).order_by('order').first()
         if next_room:
             next_stage = next_room.stages.order_by('order').first()
@@ -211,6 +214,10 @@ def register_attempt(*,session,puzzle,answer,is_correct=None):
     if _expire(s) or s.status!='PLAYING':
         session.refresh_from_db()
         return {'is_correct':False,'completed':False,'failed':True}
+    from apps.economy.escape import eligible, challenge
+    if s.rules_snapshot.get("p7_digest"):
+        eligible(s)  # Acquire content locks before evaluating the answer.
+        puzzle = Puzzle.objects.get(pk=puzzle.pk)
     if puzzle.stage_id!=s.current_stage_id:
         raise ValueError('La fase ha cambiado. Revisa la prueba actual.')
     if not isinstance(answer, str) or not answer.strip() or len(answer) > 1000:
@@ -236,7 +243,9 @@ def register_attempt(*,session,puzzle,answer,is_correct=None):
         progress.time_spent_seconds=max(0,int((progress.completed_at-(progress.started_at or s.started_at)).total_seconds()))
         s.score+=puzzle.points
     progress.save()
-    if correct:_advance(s,puzzle.stage)
+    if correct:
+        challenge(s, puzzle)
+        _advance(s,puzzle.stage)
     elif puzzle.max_attempts and number>=puzzle.max_attempts:
         s.finished_at=timezone.now();s.active_elapsed_seconds=elapsed_seconds(s,s.finished_at);s.active_since=None;s.status='FAILED';s.save()
         progress.status='FAILED';progress.save(update_fields=['status'])

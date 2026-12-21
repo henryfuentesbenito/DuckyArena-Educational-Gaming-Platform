@@ -32,3 +32,6 @@ SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
 X_FRAME_OPTIONS = "DENY"
 # TLS termination/proxy trust must be configured explicitly at H4.
+
+if P7_EXTERNAL:
+    raise ImproperlyConfigured("P7 external-lab is disabled in production")

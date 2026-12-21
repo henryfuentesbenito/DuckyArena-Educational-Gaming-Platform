@@ -173,6 +173,11 @@ def purchase_item(user, sku_code, *, operation_key, quantity=1):
         if existing is not None:
             return existing
 
+        from apps.economy.queue import existing as previous_intent
+        previous = previous_intent(user, operation_key, request_fingerprint)
+        if previous:
+            return previous
+
         shop_item = (
             ShopItem.objects.select_for_update()
             .filter(code=sku_code)
@@ -210,6 +215,11 @@ def purchase_item(user, sku_code, *, operation_key, quantity=1):
             raise InvalidProductConfiguration(
                 "The requested package quantity exceeds the supported range."
             )
+
+        from django.conf import settings
+        if settings.P7_EXTERNAL:
+            from apps.economy.queue import order
+            return order(user, operation_key, request_fingerprint, shop_item, quantity)
 
         debit_key = _derived_operation_key("shop-debit-v1", user.pk, operation_key)
         bank_reference = _derived_operation_key(

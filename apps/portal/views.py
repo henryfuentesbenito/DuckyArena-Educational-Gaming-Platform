@@ -84,6 +84,10 @@ def dashboard(request, section="dashboard"):
     No concede XP, monedas ni artículos artificialmente.
     """
 
+    from django.conf import settings as p7_settings
+    if p7_settings.P7_EXTERNAL and section == 'wallet':
+        from apps.economy.views import history
+        return history(request, shop=False)
     if section not in SECTIONS:
         raise Http404()
 

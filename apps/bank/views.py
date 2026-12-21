@@ -14,6 +14,10 @@ from .services import transaction_history, wallet_summary
 def wallet_view(request):
     """Show only the authenticated user's wallet and ledger movements."""
     try:
+        from django.conf import settings as p7_settings
+        if p7_settings.P7_EXTERNAL:
+            from apps.economy.views import history
+            return history(request, shop=False)
         wallet = Wallet.objects.filter(user=request.user).first()
         if wallet is None:
             context = {

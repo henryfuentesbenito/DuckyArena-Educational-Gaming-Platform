@@ -75,6 +75,16 @@ class BankTests(TransactionTestCase):
             403,
         )
 
+    def test_issuer_history(self):
+        first = self.send().json()
+        self.assertEqual(self.c.get("/v1/operations/history").json()["items"], [first])
+        other = self.login_client("other")
+        self.assertEqual(other.get("/v1/operations/history").json()["items"], [])
+        self.assertEqual(Client().get("/v1/operations/history").status_code, 401)
+        self.assertEqual(self.c.get("/v1/operations/history?cursor=0").status_code, 400)
+        with override_settings(CLIENTS={"arena": dict(cfg, subjects=["t"])}):
+            self.assertEqual(self.c.get("/v1/operations/history").status_code, 403)
+
     def test_reversal(self):
         self.send()
         oid = self.send("buy", "debit").json()["operation_id"]

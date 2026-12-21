@@ -48,7 +48,7 @@
 
         <p>
             Saldo disponible:
-            {{ wallet.available_balance|default:0 }} DC
+            {% if p7_external %}Ver Banco{% else %}{{ wallet.available_balance|default:0 }}{% endif %} DC
         </p>
 
         {% if error_message %}

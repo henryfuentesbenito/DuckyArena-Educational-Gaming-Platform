@@ -87,6 +87,10 @@ class BankClient:
             + ("" if cursor is None else "?cursor=" + str(int(cursor))),
         )
 
+    def issuer_history(self, cursor=None):
+        return self.call("GET", "operations/history" +
+                         ("" if cursor is None else "?cursor=" + str(int(cursor))))
+
     def lookup(self, key):
         return self.call("GET", "operations/by-key/" + segment(key))
 

@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
+import json
 import sys
 from pathlib import Path
 
@@ -173,3 +174,15 @@ P6 = {k: os.getenv("P6_" + k, "") for k in (
     "ISSUER", "AUTHORIZE", "TOKEN", "JWKS", "CALLBACK", "CLIENT", "SECRET",
     "BANK_URL", "BANK_ISSUER", "BANK_SECRET",
 )}
+
+INSTALLED_APPS.append("apps.economy")
+P7_EXTERNAL = os.getenv("P7_MODE", "local") == "external-lab"
+if os.getenv("P7_MODE", "local") not in {"local", "external-lab"}:
+    raise ValueError("Invalid P7_MODE")
+if P7_EXTERNAL:
+    if not os.getenv("DJANGO_SETTINGS_MODULE", "").endswith(".settings_p7_lab"):
+        raise ValueError("Use config.settings_p7_lab for P7")
+    if not (P6_ENABLED and P6_BANK and os.getenv("P7_ISOLATED") == "1"):
+        raise ValueError("P7 requires an isolated lab and P6 Bank")
+P7_ESCAPE_IDS = frozenset(int(x) for x in os.getenv("P7_ESCAPE_IDS", "").split(",") if x)
+P7_ESCAPE_APPROVALS = json.loads(os.getenv("P7_ESCAPE_APPROVALS", "{}"))

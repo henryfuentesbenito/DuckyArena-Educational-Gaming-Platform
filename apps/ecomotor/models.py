@@ -291,7 +291,7 @@ class RewardEvent(models.Model):
     fact_id = models.CharField(max_length=255)
     payload_fingerprint = models.CharField(max_length=64)
     rules_version = models.CharField(max_length=32)
-    status = models.CharField(max_length=16, choices=[('APPLIED','Applied'), ('NO_REWARD','No reward')])
+    status = models.CharField(max_length=16, choices=[('APPLIED','Applied'), ('NO_REWARD','No reward'), ('PENDING_BANK','Pending Bank'), ('REVIEW','Review')])
     result_snapshot = models.JSONField()
     created_at = models.DateTimeField(auto_now_add=True)
 

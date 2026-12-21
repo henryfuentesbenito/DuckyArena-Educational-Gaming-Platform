@@ -204,7 +204,7 @@
             <h3>⭐ Tu aventura</h3>
             <p>🏰 {{ stage.name|default:'Prehistoria' }}</p>
             <p>🦆 {{ ducky.get_sex_display }}</p>
-            <p>🪙 {{ wallet.available_balance|default:0 }} monedas</p>
+            <p>🪙 {% if p7_external %}Ver Banco{% else %}{{ wallet.available_balance|default:0 }}{% endif %} monedas</p>
         </div>
 
         <div class="dark-panel">
@@ -316,7 +316,7 @@
         <h3>🪙 Ducky Coins</h3>
 
         <div class="big-num">
-            {{ wallet.available_balance|default:0 }}
+            {% if p7_external %}Ver Banco{% else %}{{ wallet.available_balance|default:0 }}{% endif %}
         </div>
 
         <a class="btn navy" href="{% url 'team5_ui:wallet' %}">
@@ -838,7 +838,7 @@
         <h2>🛒 DuckyShop</h2>
 
         <span class="balance">
-            🪙 {{ wallet.available_balance|default:0 }} DC
+            🪙 {% if p7_external %}Ver Banco{% else %}{{ wallet.available_balance|default:0 }}{% endif %} DC
         </span>
     </div>
 
@@ -873,7 +873,7 @@
         <h2>Saldo actual</h2>
 
         <div class="coin-balance">
-            🪙 {{ wallet.available_balance|default:0 }}
+            🪙 {% if p7_external %}Ver Banco{% else %}{{ wallet.available_balance|default:0 }}{% endif %}
         </div>
 
         <p>

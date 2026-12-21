@@ -197,6 +197,15 @@ def route(r, action, subject=None, key=None, oid=None):
         )
         own(obj.wallet.global_subject)
         return receipt(obj)
+    if action == "issuer_history":
+        cursor = int(r.GET.get("cursor", 2**63 - 1))
+        require(0 < cursor < 2**63)
+        rows = list(Transaction.objects.filter(issuer=t.issuer, id__lt=cursor).order_by("-id")[:51])
+        # Do not silently hide historical movements when access was revoked.
+        for obj in rows[:50]:
+            own(obj.wallet.global_subject)
+        return dict(items=[receipt(i) for i in rows[:50]],
+                    next_cursor=rows[49].id if len(rows) > 50 else None)
     own(subject)
     if action == "create":
         Wallet.objects.get_or_create(global_subject=subject)
@@ -255,6 +264,7 @@ urlpatterns = [
         ("v1/wallets/<subject>/balance", "balance"),
         ("v1/wallets/<subject>/transactions", "history"),
         ("v1/operations", "write"),
+        ("v1/operations/history", "issuer_history"),
         ("v1/operations/by-key/<key>", "lookup"),
         ("v1/operations/<uuid:oid>", "lookup"),
     ]

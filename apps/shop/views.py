@@ -171,6 +171,10 @@ def purchase_view(request, sku_code):
 @require_GET
 def purchase_history_view(request):
     try:
+        from django.conf import settings as p7_settings
+        if p7_settings.P7_EXTERNAL:
+            from apps.economy.views import history
+            return history(request, shop=True)
         purchases = (
             Purchase.objects.filter(user=request.user)
             .select_related("shop_item", "bank_transaction")
