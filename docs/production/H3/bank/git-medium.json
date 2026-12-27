@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "git",
+  "difficulty": "medium",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "git-medium-01",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C4. Desde C1 parte una rama de 3 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C4",
+      "options": [
+        {
+          "id": "0",
+          "text": "2"
+        },
+        {
+          "id": "1",
+          "text": "1"
+        },
+        {
+          "id": "2",
+          "text": "6"
+        },
+        {
+          "id": "3",
+          "text": "10"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "14"
+        },
+        {
+          "id": "5",
+          "text": "8"
+        },
+        {
+          "id": "6",
+          "text": "11"
+        },
+        {
+          "id": "7",
+          "text": "0"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 6."
+    },
+    {
+      "id": "git-medium-02",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C5. Desde C2 parte una rama de 4 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C5",
+      "options": [
+        {
+          "id": "0",
+          "text": "7"
+        },
+        {
+          "id": "1",
+          "text": "8"
+        },
+        {
+          "id": "2",
+          "text": "5"
+        },
+        {
+          "id": "3",
+          "text": "2"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "4"
+        },
+        {
+          "id": "5",
+          "text": "11"
+        },
+        {
+          "id": "6",
+          "text": "3"
+        },
+        {
+          "id": "7",
+          "text": "6"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 7."
+    },
+    {
+      "id": "git-medium-03",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C6. Desde C3 parte una rama de 5 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C6",
+      "options": [
+        {
+          "id": "0",
+          "text": "5"
+        },
+        {
+          "id": "1",
+          "text": "7"
+        },
+        {
+          "id": "2",
+          "text": "11"
+        },
+        {
+          "id": "3",
+          "text": "8"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "4"
+        },
+        {
+          "id": "5",
+          "text": "10"
+        },
+        {
+          "id": "6",
+          "text": "16"
+        },
+        {
+          "id": "7",
+          "text": "14"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 8."
+    },
+    {
+      "id": "git-medium-04",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C7. Desde C4 parte una rama de 3 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C7",
+      "options": [
+        {
+          "id": "0",
+          "text": "9"
+        },
+        {
+          "id": "1",
+          "text": "13"
+        },
+        {
+          "id": "2",
+          "text": "11"
+        },
+        {
+          "id": "3",
+          "text": "6"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "0"
+        },
+        {
+          "id": "6",
+          "text": "3"
+        },
+        {
+          "id": "7",
+          "text": "7"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 6."
+    },
+    {
+      "id": "git-medium-05",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C8. Desde C1 parte una rama de 4 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C8",
+      "options": [
+        {
+          "id": "0",
+          "text": "20"
+        },
+        {
+          "id": "1",
+          "text": "7"
+        },
+        {
+          "id": "2",
+          "text": "12"
+        },
+        {
+          "id": "3",
+          "text": "11"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "15"
+        },
+        {
+          "id": "5",
+          "text": "5"
+        },
+        {
+          "id": "6",
+          "text": "19"
+        },
+        {
+          "id": "7",
+          "text": "14"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 11."
+    },
+    {
+      "id": "git-medium-06",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C9. Desde C2 parte una rama de 5 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C9",
+      "options": [
+        {
+          "id": "0",
+          "text": "6"
+        },
+        {
+          "id": "1",
+          "text": "18"
+        },
+        {
+          "id": "2",
+          "text": "12"
+        },
+        {
+          "id": "3",
+          "text": "7"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "20"
+        },
+        {
+          "id": "6",
+          "text": "9"
+        },
+        {
+          "id": "7",
+          "text": "13"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 12."
+    },
+    {
+      "id": "git-medium-07",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C10. Desde C3 parte una rama de 3 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C10",
+      "options": [
+        {
+          "id": "0",
+          "text": "17"
+        },
+        {
+          "id": "1",
+          "text": "10"
+        },
+        {
+          "id": "2",
+          "text": "14"
+        },
+        {
+          "id": "3",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "7"
+        },
+        {
+          "id": "5",
+          "text": "8"
+        },
+        {
+          "id": "6",
+          "text": "9"
+        },
+        {
+          "id": "7",
+          "text": "19"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 10."
+    },
+    {
+      "id": "git-medium-08",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C11. Desde C4 parte una rama de 4 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C11",
+      "options": [
+        {
+          "id": "0",
+          "text": "20"
+        },
+        {
+          "id": "1",
+          "text": "11"
+        },
+        {
+          "id": "2",
+          "text": "14"
+        },
+        {
+          "id": "3",
+          "text": "6"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "19"
+        },
+        {
+          "id": "5",
+          "text": "16"
+        },
+        {
+          "id": "6",
+          "text": "5"
+        },
+        {
+          "id": "7",
+          "text": "13"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 11."
+    },
+    {
+      "id": "git-medium-09",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C12. Desde C1 parte una rama de 5 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C12",
+      "options": [
+        {
+          "id": "0",
+          "text": "19"
+        },
+        {
+          "id": "1",
+          "text": "13"
+        },
+        {
+          "id": "2",
+          "text": "23"
+        },
+        {
+          "id": "3",
+          "text": "16"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "15"
+        },
+        {
+          "id": "5",
+          "text": "25"
+        },
+        {
+          "id": "6",
+          "text": "17"
+        },
+        {
+          "id": "7",
+          "text": "14"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 16."
+    },
+    {
+      "id": "git-medium-10",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C13. Desde C2 parte una rama de 3 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C13",
+      "options": [
+        {
+          "id": "0",
+          "text": "14"
+        },
+        {
+          "id": "1",
+          "text": "20"
+        },
+        {
+          "id": "2",
+          "text": "16"
+        },
+        {
+          "id": "3",
+          "text": "19"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "17"
+        },
+        {
+          "id": "5",
+          "text": "23"
+        },
+        {
+          "id": "6",
+          "text": "10"
+        },
+        {
+          "id": "7",
+          "text": "8"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 14."
+    },
+    {
+      "id": "git-medium-11",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C14. Desde C3 parte una rama de 4 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C14",
+      "options": [
+        {
+          "id": "0",
+          "text": "16"
+        },
+        {
+          "id": "1",
+          "text": "15"
+        },
+        {
+          "id": "2",
+          "text": "20"
+        },
+        {
+          "id": "3",
+          "text": "13"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "11"
+        },
+        {
+          "id": "6",
+          "text": "9"
+        },
+        {
+          "id": "7",
+          "text": "14"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 15."
+    },
+    {
+      "id": "git-medium-12",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C15. Desde C4 parte una rama de 5 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C15",
+      "options": [
+        {
+          "id": "0",
+          "text": "23"
+        },
+        {
+          "id": "1",
+          "text": "12"
+        },
+        {
+          "id": "2",
+          "text": "10"
+        },
+        {
+          "id": "3",
+          "text": "16"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "17"
+        },
+        {
+          "id": "5",
+          "text": "18"
+        },
+        {
+          "id": "6",
+          "text": "25"
+        },
+        {
+          "id": "7",
+          "text": "13"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 16."
+    },
+    {
+      "id": "git-medium-13",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C16. Desde C1 parte una rama de 3 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C16",
+      "options": [
+        {
+          "id": "0",
+          "text": "19"
+        },
+        {
+          "id": "1",
+          "text": "15"
+        },
+        {
+          "id": "2",
+          "text": "18"
+        },
+        {
+          "id": "3",
+          "text": "27"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "17"
+        },
+        {
+          "id": "5",
+          "text": "12"
+        },
+        {
+          "id": "6",
+          "text": "13"
+        },
+        {
+          "id": "7",
+          "text": "20"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 18."
+    },
+    {
+      "id": "git-medium-14",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C17. Desde C2 parte una rama de 4 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C17",
+      "options": [
+        {
+          "id": "0",
+          "text": "16"
+        },
+        {
+          "id": "1",
+          "text": "19"
+        },
+        {
+          "id": "2",
+          "text": "25"
+        },
+        {
+          "id": "3",
+          "text": "26"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "14"
+        },
+        {
+          "id": "5",
+          "text": "13"
+        },
+        {
+          "id": "6",
+          "text": "28"
+        },
+        {
+          "id": "7",
+          "text": "27"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 19."
+    },
+    {
+      "id": "git-medium-15",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C18. Desde C3 parte una rama de 5 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C18",
+      "options": [
+        {
+          "id": "0",
+          "text": "29"
+        },
+        {
+          "id": "1",
+          "text": "15"
+        },
+        {
+          "id": "2",
+          "text": "25"
+        },
+        {
+          "id": "3",
+          "text": "20"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "18"
+        },
+        {
+          "id": "6",
+          "text": "19"
+        },
+        {
+          "id": "7",
+          "text": "24"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 20."
+    },
+    {
+      "id": "git-medium-16",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C19. Desde C4 parte una rama de 3 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C19",
+      "options": [
+        {
+          "id": "0",
+          "text": "19"
+        },
+        {
+          "id": "1",
+          "text": "18"
+        },
+        {
+          "id": "2",
+          "text": "24"
+        },
+        {
+          "id": "3",
+          "text": "20"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "17"
+        },
+        {
+          "id": "6",
+          "text": "13"
+        },
+        {
+          "id": "7",
+          "text": "14"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 18."
+    },
+    {
+      "id": "git-medium-17",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C20. Desde C1 parte una rama de 4 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C20",
+      "options": [
+        {
+          "id": "0",
+          "text": "23"
+        },
+        {
+          "id": "1",
+          "text": "24"
+        },
+        {
+          "id": "2",
+          "text": "29"
+        },
+        {
+          "id": "3",
+          "text": "17"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "27"
+        },
+        {
+          "id": "6",
+          "text": "28"
+        },
+        {
+          "id": "7",
+          "text": "20"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 23."
+    },
+    {
+      "id": "git-medium-18",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C21. Desde C2 parte una rama de 5 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C21",
+      "options": [
+        {
+          "id": "0",
+          "text": "21"
+        },
+        {
+          "id": "1",
+          "text": "24"
+        },
+        {
+          "id": "2",
+          "text": "18"
+        },
+        {
+          "id": "3",
+          "text": "23"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "32"
+        },
+        {
+          "id": "5",
+          "text": "19"
+        },
+        {
+          "id": "6",
+          "text": "26"
+        },
+        {
+          "id": "7",
+          "text": "27"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 24."
+    },
+    {
+      "id": "git-medium-19",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C22. Desde C3 parte una rama de 3 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C22",
+      "options": [
+        {
+          "id": "0",
+          "text": "19"
+        },
+        {
+          "id": "1",
+          "text": "22"
+        },
+        {
+          "id": "2",
+          "text": "27"
+        },
+        {
+          "id": "3",
+          "text": "24"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "26"
+        },
+        {
+          "id": "6",
+          "text": "23"
+        },
+        {
+          "id": "7",
+          "text": "16"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 22."
+    },
+    {
+      "id": "git-medium-20",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C23. Desde C4 parte una rama de 4 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C23",
+      "options": [
+        {
+          "id": "0",
+          "text": "23"
+        },
+        {
+          "id": "1",
+          "text": "17"
+        },
+        {
+          "id": "2",
+          "text": "26"
+        },
+        {
+          "id": "3",
+          "text": "18"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "27"
+        },
+        {
+          "id": "5",
+          "text": "29"
+        },
+        {
+          "id": "6",
+          "text": "22"
+        },
+        {
+          "id": "7",
+          "text": "24"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 23."
+    },
+    {
+      "id": "git-medium-21",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C24. Desde C1 parte una rama de 5 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C24",
+      "options": [
+        {
+          "id": "0",
+          "text": "22"
+        },
+        {
+          "id": "1",
+          "text": "28"
+        },
+        {
+          "id": "2",
+          "text": "25"
+        },
+        {
+          "id": "3",
+          "text": "29"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "32"
+        },
+        {
+          "id": "6",
+          "text": "23"
+        },
+        {
+          "id": "7",
+          "text": "30"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 28."
+    },
+    {
+      "id": "git-medium-22",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C25. Desde C2 parte una rama de 3 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C25",
+      "options": [
+        {
+          "id": "0",
+          "text": "26"
+        },
+        {
+          "id": "1",
+          "text": "25"
+        },
+        {
+          "id": "2",
+          "text": "23"
+        },
+        {
+          "id": "3",
+          "text": "27"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "29"
+        },
+        {
+          "id": "6",
+          "text": "24"
+        },
+        {
+          "id": "7",
+          "text": "35"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 26."
+    },
+    {
+      "id": "git-medium-23",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C26. Desde C3 parte una rama de 4 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C26",
+      "options": [
+        {
+          "id": "0",
+          "text": "32"
+        },
+        {
+          "id": "1",
+          "text": "30"
+        },
+        {
+          "id": "2",
+          "text": "31"
+        },
+        {
+          "id": "3",
+          "text": "27"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "23"
+        },
+        {
+          "id": "5",
+          "text": "35"
+        },
+        {
+          "id": "6",
+          "text": "34"
+        },
+        {
+          "id": "7",
+          "text": "24"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 27."
+    },
+    {
+      "id": "git-medium-24",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C27. Desde C4 parte una rama de 5 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C27",
+      "options": [
+        {
+          "id": "0",
+          "text": "22"
+        },
+        {
+          "id": "1",
+          "text": "28"
+        },
+        {
+          "id": "2",
+          "text": "30"
+        },
+        {
+          "id": "3",
+          "text": "21"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "27"
+        },
+        {
+          "id": "5",
+          "text": "26"
+        },
+        {
+          "id": "6",
+          "text": "34"
+        },
+        {
+          "id": "7",
+          "text": "24"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 28."
+    },
+    {
+      "id": "git-medium-25",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C28. Desde C1 parte una rama de 3 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C28",
+      "options": [
+        {
+          "id": "0",
+          "text": "30"
+        },
+        {
+          "id": "1",
+          "text": "37"
+        },
+        {
+          "id": "2",
+          "text": "24"
+        },
+        {
+          "id": "3",
+          "text": "32"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "36"
+        },
+        {
+          "id": "5",
+          "text": "26"
+        },
+        {
+          "id": "6",
+          "text": "35"
+        },
+        {
+          "id": "7",
+          "text": "27"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 30."
+    },
+    {
+      "id": "git-medium-26",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C29. Desde C2 parte una rama de 4 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C29",
+      "options": [
+        {
+          "id": "0",
+          "text": "31"
+        },
+        {
+          "id": "1",
+          "text": "27"
+        },
+        {
+          "id": "2",
+          "text": "26"
+        },
+        {
+          "id": "3",
+          "text": "33"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "38"
+        },
+        {
+          "id": "5",
+          "text": "32"
+        },
+        {
+          "id": "6",
+          "text": "28"
+        },
+        {
+          "id": "7",
+          "text": "25"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 31."
+    },
+    {
+      "id": "git-medium-27",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C30. Desde C3 parte una rama de 5 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C30",
+      "options": [
+        {
+          "id": "0",
+          "text": "32"
+        },
+        {
+          "id": "1",
+          "text": "40"
+        },
+        {
+          "id": "2",
+          "text": "27"
+        },
+        {
+          "id": "3",
+          "text": "30"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "29"
+        },
+        {
+          "id": "5",
+          "text": "28"
+        },
+        {
+          "id": "6",
+          "text": "34"
+        },
+        {
+          "id": "7",
+          "text": "26"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 32."
+    },
+    {
+      "id": "git-medium-28",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C31. Desde C4 parte una rama de 3 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C31",
+      "options": [
+        {
+          "id": "0",
+          "text": "33"
+        },
+        {
+          "id": "1",
+          "text": "30"
+        },
+        {
+          "id": "2",
+          "text": "25"
+        },
+        {
+          "id": "3",
+          "text": "28"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "35"
+        },
+        {
+          "id": "5",
+          "text": "32"
+        },
+        {
+          "id": "6",
+          "text": "31"
+        },
+        {
+          "id": "7",
+          "text": "37"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 30."
+    },
+    {
+      "id": "git-medium-29",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C32. Desde C1 parte una rama de 4 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C32",
+      "options": [
+        {
+          "id": "0",
+          "text": "41"
+        },
+        {
+          "id": "1",
+          "text": "44"
+        },
+        {
+          "id": "2",
+          "text": "30"
+        },
+        {
+          "id": "3",
+          "text": "35"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "40"
+        },
+        {
+          "id": "5",
+          "text": "33"
+        },
+        {
+          "id": "6",
+          "text": "27"
+        },
+        {
+          "id": "7",
+          "text": "32"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 35."
+    },
+    {
+      "id": "git-medium-30",
+      "type": "single_choice",
+      "statement": "Historia lineal de C0 a C33. Desde C2 parte una rama de 5 commits adicionales que termina en B. ¿Qué número imprime Git?",
+      "code": "git rev-list --count B...C33",
+      "options": [
+        {
+          "id": "0",
+          "text": "33"
+        },
+        {
+          "id": "1",
+          "text": "40"
+        },
+        {
+          "id": "2",
+          "text": "36"
+        },
+        {
+          "id": "3",
+          "text": "31"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "45"
+        },
+        {
+          "id": "5",
+          "text": "41"
+        },
+        {
+          "id": "6",
+          "text": "39"
+        },
+        {
+          "id": "7",
+          "text": "42"
+        }
+      ],
+      "explanation": "La diferencia simétrica cuenta ambas ramas sin la historia común. Resultado = 36."
+    }
+  ]
+}

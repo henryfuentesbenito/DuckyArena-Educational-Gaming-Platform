@@ -1,4 +1,5 @@
 import secrets
+from django.utils import timezone
 from django.db import models
 from django.conf import settings
 
@@ -143,3 +144,86 @@ class PlayerAnswer(models.Model):
     def __str__(self):
         status_label = 'Correcta' if self.is_correct else 'Fallida'
         return f"{self.game_player.player.username} - P{self.question.id} ({status_label})"
+
+
+# P8 uses a separate versioned session model; historical Game rows are never
+# reinterpreted as validated P8 answers.
+class ArenaQuestionBank(models.Model):
+    technology = models.CharField(max_length=64)
+    difficulty = models.CharField(max_length=8)
+    digest = models.CharField(max_length=64)
+    reviewed_by = models.CharField(max_length=150)
+    questions = models.JSONField()
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['technology', 'difficulty'], name='p8_bank_category')]
+
+
+class ArenaSession(models.Model):
+    host = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    pin = models.CharField(max_length=6, unique=True)
+    state = models.CharField(max_length=16, default='LOBBY')
+    revision = models.PositiveIntegerField(default=0)
+    round_index = models.PositiveIntegerField(default=0)
+    questions = models.JSONField()
+    rules_version = models.CharField(max_length=16, default='P8-v1')
+    manifest = models.JSONField(default=dict)
+    authority = models.CharField(max_length=16, default='local')
+    started = models.DateTimeField(null=True)
+    touched = models.DateTimeField(default=timezone.now)
+    finished = models.DateTimeField(null=True)
+
+
+class ArenaParticipant(models.Model):
+    session = models.ForeignKey(ArenaSession, on_delete=models.PROTECT, related_name='participants')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    active = models.BooleanField(default=True)
+    joined = models.DateTimeField(auto_now_add=True)
+    destination = models.CharField(max_length=100, blank=True)
+    binding_hash = models.CharField(max_length=64, blank=True)
+    equipment = models.JSONField(default=list)
+    round_state = models.JSONField(default=dict)
+    score = models.PositiveIntegerField(default=0)
+    correct = models.PositiveIntegerField(default=0)
+    streak = models.PositiveIntegerField(default=0)
+    settlement = models.CharField(max_length=24, default='WAITING')
+    attempts = models.PositiveIntegerField(default=0)
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['session','user'], name='p8_one_member'),
+            models.UniqueConstraint(fields=['user'], condition=models.Q(active=True), name='p8_one_active'),
+        ]
+
+
+class ArenaResponse(models.Model):
+    participant = models.ForeignKey(ArenaParticipant, on_delete=models.PROTECT, related_name='responses')
+    round_index = models.PositiveIntegerField()
+    option = models.CharField(max_length=32)
+    correct = models.BooleanField()
+    points = models.PositiveIntegerField()
+    answered = models.DateTimeField()
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['participant','round_index'], name='p8_one_response')]
+
+
+class ArenaActivation(models.Model):
+    actor = models.ForeignKey(ArenaParticipant, on_delete=models.PROTECT)
+    round_index = models.PositiveIntegerField()
+    key = models.UUIDField()
+    fingerprint = models.CharField(max_length=64)
+    result = models.JSONField()
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['actor','key'], name='p8_action_key'),
+            models.UniqueConstraint(fields=['actor','round_index'], name='p8_one_activation'),
+        ]
+
+
+class ArenaReceipt(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    key = models.UUIDField()
+    fingerprint = models.CharField(max_length=64)
+    result = models.JSONField(default=dict)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['user','key'],name='p8_command_key')]

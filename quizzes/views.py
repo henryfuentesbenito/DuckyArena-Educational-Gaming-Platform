@@ -69,6 +69,8 @@ class QuizListView(LoginRequiredMixin, ListView):
         else:
             context['my_quizzes'] = []
             context['is_teacher'] = False
+        from django.conf import settings
+        context['p8_enabled'] = settings.P8_ENABLED
         return context
 
 

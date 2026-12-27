@@ -35,3 +35,6 @@ X_FRAME_OPTIONS = "DENY"
 
 if P7_EXTERNAL:
     raise ImproperlyConfigured("P7 external-lab is disabled in production")
+
+if P8_ENABLED:
+    raise ImproperlyConfigured('P8 laboratory mode is not approved for production')

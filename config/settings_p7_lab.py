@@ -13,3 +13,7 @@ ALLOWED_HOSTS = [os.environ["P7_LAB_HOST"]]
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
+
+if P8_ENABLED:
+    from .p8_redis import configure
+    configure(globals(), os.getenv("P8_REDIS_URL", ""))

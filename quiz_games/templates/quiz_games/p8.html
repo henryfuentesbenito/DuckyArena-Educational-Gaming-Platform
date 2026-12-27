@@ -1,0 +1,119 @@
+{% extends "team5_ui/base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'quiz_games/p8/game.css' %}?v=241">
+{{ p8_art|json_script:"artP8" }}
+<section id="qa" data-scenes="{% static 'team5_ui/img/ducky_backgrounds/' %}" data-audio="{% static 'quiz_games/p8/audio/' %}" data-command="{% url 'quiz_games:p8_command' %}" data-home="{% url 'quiz_games:p8_home' %}" data-art="{% static 'team5_ui/img/items/' %}">
+<div class="line"><strong id="network" role="status">QuizArenas · Hasta 30 jugadores</strong>
+<div class="preferences">
+<button id="audioP8" type="button" class="quiet" aria-pressed="false">Sonido apagado</button>
+<input id="volumeP8" aria-label="Volumen de efectos" type="range" min="0" max="100" value="55">
+<button id="motionP8" type="button" class="quiet" aria-pressed="false">Reducir movimiento</button>
+</div></div>
+{% csrf_token %}
+<p role="alert" id="notice"></p>
+<div id="setup">
+  <div class="launch">
+    <section class="arenaGate" aria-labelledby="gateTitle">
+      <div class="brandP8">
+        <small>Desafío multijugador</small>
+        <h1 id="gateTitle">Quiz<span>Arenas</span></h1>
+      </div>
+      <div class="duel" aria-hidden="true">
+        <img alt="" src="{% static 'quiz_games/p8/developer_male.webp' %}">
+        <span>VS</span>
+        <img alt="" src="{% static 'quiz_games/p8/gamer_female.webp' %}">
+      </div>
+      <form id="enterP8">
+        <div class="joinTitle">
+          <label for="pin">Unirme con PIN</label>
+          <button type="button" class="quiet" id="resume">Recuperar sala</button>
+        </div>
+        <div class="joinRow">
+          <input id="pin" inputmode="numeric" placeholder="000000" pattern="[0-9]{6}" required maxlength="6" autocomplete="off" aria-label="PIN de seis cifras" title="Introduce las seis cifras del PIN">
+          <button id="join" type="submit">Entrar como jugador</button>
+        </div>
+      </form>
+    </section>
+    <form id="hostP8" aria-labelledby="hostTitle">
+      <div class="hostTitle">
+        <svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 10 3 6l8 5 5-8 5 8 8-5-4 15H7L5 10ZM8 26h16"/>
+          <path d="m16 13 2 3-2 2-2-2Z" fill="currentColor"/>
+        </svg>
+        <div><small>Anfitrión</small><h2 id="hostTitle">Crear sala</h2></div>
+      </div>
+      <div id="catalogP8" hidden>
+        {% for b in banks %}<span data-tech="{{ b.technology }}" data-level="{{ b.difficulty }}"></span>{% endfor %}
+      </div>
+      <p id="noBanks" hidden>No hay categorías disponibles. Puedes unirte a una sala con su PIN.</p>
+      <div id="settingsP8">
+        <fieldset><legend>Tecnología</legend><div class="radioGrid" id="techP8"></div></fieldset>
+        <fieldset><legend>Dificultad</legend><div class="radioGrid" id="levelsP8"></div></fieldset>
+        <div class="countTitle">
+          <label for="quantity">Preguntas <span>5 a 30</span></label>
+          <input type="number" id="quantity" value="5" min="5" max="30" step="1" required>
+        </div>
+        <div id="presets" role="group" aria-label="Cantidades rápidas">
+          <button type="button" class="quiet">5</button>
+          <button type="button" class="quiet">10</button>
+          <button type="button" class="quiet">15</button>
+          <button type="button" class="quiet">20</button>
+          <button type="button" class="quiet">30</button>
+        </div>
+      </div>
+      <button id="create" type="submit">Crear sala <span aria-hidden="true">→</span></button>
+      <p>Puedes dirigir la partida y jugar también.</p>
+    </form>
+  </div>
+  <article class="matches">
+    <div class="line"><h2>Mis partidas</h2><a href="{% url 'quizzes:quiz_list' %}">Quizzes clásicos</a></div>
+    <div id="matchesP8">
+      {% for s in hosted %}
+      <button data-pin="{{ s.pin }}" data-state="{{ s.state }}" data-host="true">
+        <span>{{ s.manifest.technology }}</span><strong>{{ s.pin }}</strong><span>Dirigir</span>
+      </button>
+      {% endfor %}
+      {% for p in history %}
+      <button data-pin="{{ p.session.pin }}" data-state="{{ p.session.state }}">
+        <span>{{ p.session.manifest.technology }}</span><strong>{{ p.session.pin }}</strong>
+        <span>{% if p.session.state == "FINISHED" %}{{ p.score }} pts{% elif p.session.state == "CANCELLED" %}Ver sala{% else %}Volver{% endif %}</span>
+      </button>
+      {% endfor %}
+      {% if not hosted and not history %}<p>Aquí podrás volver a tus salas y consultar tus resultados.</p>{% endif %}
+    </div>
+  </article>
+</div>
+<div id="room" hidden>
+<div class="board">
+<article id="play">
+<div class="line"><div><small id="meta"></small><h2 id="heading" tabindex="-1"></h2></div><div id="clock" role="timer"></div></div>
+<div class="track"><div id="bar"></div></div>
+<div id="rounds" aria-hidden="true"></div>
+<div id="invite"></div>
+<div id="podium"></div>
+<div id="settlement" role="status"></div>
+<div id="statsP8"></div>
+<div id="recapP8" hidden>
+  <button type="button" class="quiet" id="reviewP8" aria-expanded="false" aria-controls="roundP8">Ver última pregunta</button>
+  <a href="{% url 'quiz_games:p8_home' %}">Jugar otra partida →</a>
+</div>
+<div id="roundP8">
+<h3 id="statement"></h3><pre id="code"></pre>
+<div id="effects"></div>
+<div id="options" class="tiles"></div>
+<div id="feedback" aria-live="polite"></div>
+<div id="logP8" role="status"></div>
+</div>
+<div id="tactical"></div>
+<div id="actions"></div>
+</article>
+<article id="crew"><small>QUIZARENAS</small><h2 id="ranking">Participantes</h2><ol id="players" tabindex="0" aria-labelledby="ranking"></ol></article>
+</div>
+<a href="{% url 'quiz_games:p8_home' %}">Salas e historial</a> · <a href="{% url 'team5_ui:arena' %}">Volver a Arena</a> · Salir de la pantalla no pausa la partida.
+</div>
+</section>
+<div id="fxP8" aria-hidden="true"></div>
+<script src="{% static 'quiz_games/p8/arena.js' %}?v=241"></script>
+<script src="{% static 'quiz_games/p8/game.js' %}?v=241"></script>
+{% endblock %}

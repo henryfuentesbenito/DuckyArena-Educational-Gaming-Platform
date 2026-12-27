@@ -576,6 +576,7 @@
 {% endblock %}
 
 {% block content %}
+{% if p8_enabled %}<p><a href="{% url 'quiz_games:p8_home' %}">QuizArenas P8 (laboratorio)</a></p>{% endif %}
 <!-- Hero Section -->
 <section class="hero-banner-container">
     <div class="hero-text-content">

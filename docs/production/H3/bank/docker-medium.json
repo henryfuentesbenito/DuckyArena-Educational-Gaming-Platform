@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "docker",
+  "difficulty": "medium",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "docker-medium-01",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB suman los límites de memoria de las instancias si 1m equivale a 1 MiB?",
+      "code": "2 contenedores con --memory=64m cada uno",
+      "options": [
+        {
+          "id": "0",
+          "text": "133"
+        },
+        {
+          "id": "1",
+          "text": "128"
+        },
+        {
+          "id": "2",
+          "text": "147"
+        },
+        {
+          "id": "3",
+          "text": "119"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "150"
+        },
+        {
+          "id": "5",
+          "text": "115"
+        },
+        {
+          "id": "6",
+          "text": "157"
+        },
+        {
+          "id": "7",
+          "text": "114"
+        }
+      ],
+      "explanation": "Multiplica el límite individual por el número de instancias. Resultado = 128."
+    },
+    {
+      "id": "docker-medium-02",
+      "type": "single_choice",
+      "statement": "¿Cuántos puertos TCP publica el intervalo inclusivo?",
+      "code": "docker run -p 7000-7005:8000-8005 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "15"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "4"
+        },
+        {
+          "id": "3",
+          "text": "5"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "10"
+        },
+        {
+          "id": "5",
+          "text": "2"
+        },
+        {
+          "id": "6",
+          "text": "7"
+        },
+        {
+          "id": "7",
+          "text": "14"
+        }
+      ],
+      "explanation": "Cuenta los dos extremos del intervalo. Resultado = 6."
+    },
+    {
+      "id": "docker-medium-03",
+      "type": "single_choice",
+      "statement": "¿Cuántos contenedores suman ambos servicios?",
+      "code": "docker compose up --scale web=6 --scale worker=4",
+      "options": [
+        {
+          "id": "0",
+          "text": "19"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "10"
+        },
+        {
+          "id": "3",
+          "text": "13"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "12"
+        },
+        {
+          "id": "5",
+          "text": "8"
+        },
+        {
+          "id": "6",
+          "text": "4"
+        },
+        {
+          "id": "7",
+          "text": "6"
+        }
+      ],
+      "explanation": "Suma las réplicas de los dos servicios. Resultado = 10."
+    },
+    {
+      "id": "docker-medium-04",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB suman los límites de memoria de las instancias si 1m equivale a 1 MiB?",
+      "code": "5 contenedores con --memory=112m cada uno",
+      "options": [
+        {
+          "id": "0",
+          "text": "640"
+        },
+        {
+          "id": "1",
+          "text": "638"
+        },
+        {
+          "id": "2",
+          "text": "560"
+        },
+        {
+          "id": "3",
+          "text": "610"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "669"
+        },
+        {
+          "id": "5",
+          "text": "426"
+        },
+        {
+          "id": "6",
+          "text": "645"
+        },
+        {
+          "id": "7",
+          "text": "672"
+        }
+      ],
+      "explanation": "Multiplica el límite individual por el número de instancias. Resultado = 560."
+    },
+    {
+      "id": "docker-medium-05",
+      "type": "single_choice",
+      "statement": "¿Cuántos puertos TCP publica el intervalo inclusivo?",
+      "code": "docker run -p 7000-7008:8000-8008 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "9"
+        },
+        {
+          "id": "1",
+          "text": "10"
+        },
+        {
+          "id": "2",
+          "text": "8"
+        },
+        {
+          "id": "3",
+          "text": "3"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "13"
+        },
+        {
+          "id": "5",
+          "text": "17"
+        },
+        {
+          "id": "6",
+          "text": "7"
+        },
+        {
+          "id": "7",
+          "text": "5"
+        }
+      ],
+      "explanation": "Cuenta los dos extremos del intervalo. Resultado = 9."
+    },
+    {
+      "id": "docker-medium-06",
+      "type": "single_choice",
+      "statement": "¿Cuántos contenedores suman ambos servicios?",
+      "code": "docker compose up --scale web=9 --scale worker=3",
+      "options": [
+        {
+          "id": "0",
+          "text": "12"
+        },
+        {
+          "id": "1",
+          "text": "14"
+        },
+        {
+          "id": "2",
+          "text": "13"
+        },
+        {
+          "id": "3",
+          "text": "8"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "16"
+        },
+        {
+          "id": "5",
+          "text": "18"
+        },
+        {
+          "id": "6",
+          "text": "7"
+        },
+        {
+          "id": "7",
+          "text": "19"
+        }
+      ],
+      "explanation": "Suma las réplicas de los dos servicios. Resultado = 12."
+    },
+    {
+      "id": "docker-medium-07",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB suman los límites de memoria de las instancias si 1m equivale a 1 MiB?",
+      "code": "4 contenedores con --memory=160m cada uno",
+      "options": [
+        {
+          "id": "0",
+          "text": "730"
+        },
+        {
+          "id": "1",
+          "text": "644"
+        },
+        {
+          "id": "2",
+          "text": "705"
+        },
+        {
+          "id": "3",
+          "text": "640"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "599"
+        },
+        {
+          "id": "5",
+          "text": "800"
+        },
+        {
+          "id": "6",
+          "text": "508"
+        },
+        {
+          "id": "7",
+          "text": "677"
+        }
+      ],
+      "explanation": "Multiplica el límite individual por el número de instancias. Resultado = 640."
+    },
+    {
+      "id": "docker-medium-08",
+      "type": "single_choice",
+      "statement": "¿Cuántos puertos TCP publica el intervalo inclusivo?",
+      "code": "docker run -p 7000-7011:8000-8011 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "21"
+        },
+        {
+          "id": "1",
+          "text": "20"
+        },
+        {
+          "id": "2",
+          "text": "11"
+        },
+        {
+          "id": "3",
+          "text": "12"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "13"
+        },
+        {
+          "id": "5",
+          "text": "16"
+        },
+        {
+          "id": "6",
+          "text": "18"
+        },
+        {
+          "id": "7",
+          "text": "7"
+        }
+      ],
+      "explanation": "Cuenta los dos extremos del intervalo. Resultado = 12."
+    },
+    {
+      "id": "docker-medium-09",
+      "type": "single_choice",
+      "statement": "¿Cuántos contenedores suman ambos servicios?",
+      "code": "docker compose up --scale web=12 --scale worker=2",
+      "options": [
+        {
+          "id": "0",
+          "text": "14"
+        },
+        {
+          "id": "1",
+          "text": "22"
+        },
+        {
+          "id": "2",
+          "text": "9"
+        },
+        {
+          "id": "3",
+          "text": "21"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "11"
+        },
+        {
+          "id": "5",
+          "text": "18"
+        },
+        {
+          "id": "6",
+          "text": "23"
+        },
+        {
+          "id": "7",
+          "text": "12"
+        }
+      ],
+      "explanation": "Suma las réplicas de los dos servicios. Resultado = 14."
+    },
+    {
+      "id": "docker-medium-10",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB suman los límites de memoria de las instancias si 1m equivale a 1 MiB?",
+      "code": "3 contenedores con --memory=208m cada uno",
+      "options": [
+        {
+          "id": "0",
+          "text": "494"
+        },
+        {
+          "id": "1",
+          "text": "654"
+        },
+        {
+          "id": "2",
+          "text": "624"
+        },
+        {
+          "id": "3",
+          "text": "505"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "582"
+        },
+        {
+          "id": "5",
+          "text": "685"
+        },
+        {
+          "id": "6",
+          "text": "737"
+        },
+        {
+          "id": "7",
+          "text": "510"
+        }
+      ],
+      "explanation": "Multiplica el límite individual por el número de instancias. Resultado = 624."
+    },
+    {
+      "id": "docker-medium-11",
+      "type": "single_choice",
+      "statement": "¿Cuántos puertos TCP publica el intervalo inclusivo?",
+      "code": "docker run -p 7000-7014:8000-8014 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "21"
+        },
+        {
+          "id": "1",
+          "text": "10"
+        },
+        {
+          "id": "2",
+          "text": "15"
+        },
+        {
+          "id": "3",
+          "text": "16"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "20"
+        },
+        {
+          "id": "5",
+          "text": "17"
+        },
+        {
+          "id": "6",
+          "text": "18"
+        },
+        {
+          "id": "7",
+          "text": "9"
+        }
+      ],
+      "explanation": "Cuenta los dos extremos del intervalo. Resultado = 15."
+    },
+    {
+      "id": "docker-medium-12",
+      "type": "single_choice",
+      "statement": "¿Cuántos contenedores suman ambos servicios?",
+      "code": "docker compose up --scale web=15 --scale worker=5",
+      "options": [
+        {
+          "id": "0",
+          "text": "24"
+        },
+        {
+          "id": "1",
+          "text": "20"
+        },
+        {
+          "id": "2",
+          "text": "22"
+        },
+        {
+          "id": "3",
+          "text": "28"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "25"
+        },
+        {
+          "id": "5",
+          "text": "19"
+        },
+        {
+          "id": "6",
+          "text": "18"
+        },
+        {
+          "id": "7",
+          "text": "14"
+        }
+      ],
+      "explanation": "Suma las réplicas de los dos servicios. Resultado = 20."
+    },
+    {
+      "id": "docker-medium-13",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB suman los límites de memoria de las instancias si 1m equivale a 1 MiB?",
+      "code": "2 contenedores con --memory=256m cada uno",
+      "options": [
+        {
+          "id": "0",
+          "text": "512"
+        },
+        {
+          "id": "1",
+          "text": "415"
+        },
+        {
+          "id": "2",
+          "text": "554"
+        },
+        {
+          "id": "3",
+          "text": "458"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "553"
+        },
+        {
+          "id": "5",
+          "text": "449"
+        },
+        {
+          "id": "6",
+          "text": "604"
+        },
+        {
+          "id": "7",
+          "text": "403"
+        }
+      ],
+      "explanation": "Multiplica el límite individual por el número de instancias. Resultado = 512."
+    },
+    {
+      "id": "docker-medium-14",
+      "type": "single_choice",
+      "statement": "¿Cuántos puertos TCP publica el intervalo inclusivo?",
+      "code": "docker run -p 7000-7017:8000-8017 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "13"
+        },
+        {
+          "id": "1",
+          "text": "18"
+        },
+        {
+          "id": "2",
+          "text": "21"
+        },
+        {
+          "id": "3",
+          "text": "17"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "24"
+        },
+        {
+          "id": "5",
+          "text": "16"
+        },
+        {
+          "id": "6",
+          "text": "26"
+        },
+        {
+          "id": "7",
+          "text": "12"
+        }
+      ],
+      "explanation": "Cuenta los dos extremos del intervalo. Resultado = 18."
+    },
+    {
+      "id": "docker-medium-15",
+      "type": "single_choice",
+      "statement": "¿Cuántos contenedores suman ambos servicios?",
+      "code": "docker compose up --scale web=18 --scale worker=4",
+      "options": [
+        {
+          "id": "0",
+          "text": "28"
+        },
+        {
+          "id": "1",
+          "text": "22"
+        },
+        {
+          "id": "2",
+          "text": "17"
+        },
+        {
+          "id": "3",
+          "text": "29"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "30"
+        },
+        {
+          "id": "5",
+          "text": "21"
+        },
+        {
+          "id": "6",
+          "text": "23"
+        },
+        {
+          "id": "7",
+          "text": "25"
+        }
+      ],
+      "explanation": "Suma las réplicas de los dos servicios. Resultado = 22."
+    },
+    {
+      "id": "docker-medium-16",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB suman los límites de memoria de las instancias si 1m equivale a 1 MiB?",
+      "code": "5 contenedores con --memory=304m cada uno",
+      "options": [
+        {
+          "id": "0",
+          "text": "1697"
+        },
+        {
+          "id": "1",
+          "text": "1327"
+        },
+        {
+          "id": "2",
+          "text": "1520"
+        },
+        {
+          "id": "3",
+          "text": "1855"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1644"
+        },
+        {
+          "id": "5",
+          "text": "1572"
+        },
+        {
+          "id": "6",
+          "text": "1586"
+        },
+        {
+          "id": "7",
+          "text": "1272"
+        }
+      ],
+      "explanation": "Multiplica el límite individual por el número de instancias. Resultado = 1520."
+    },
+    {
+      "id": "docker-medium-17",
+      "type": "single_choice",
+      "statement": "¿Cuántos puertos TCP publica el intervalo inclusivo?",
+      "code": "docker run -p 7000-7020:8000-8020 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "26"
+        },
+        {
+          "id": "1",
+          "text": "25"
+        },
+        {
+          "id": "2",
+          "text": "21"
+        },
+        {
+          "id": "3",
+          "text": "15"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "28"
+        },
+        {
+          "id": "5",
+          "text": "18"
+        },
+        {
+          "id": "6",
+          "text": "17"
+        },
+        {
+          "id": "7",
+          "text": "27"
+        }
+      ],
+      "explanation": "Cuenta los dos extremos del intervalo. Resultado = 21."
+    },
+    {
+      "id": "docker-medium-18",
+      "type": "single_choice",
+      "statement": "¿Cuántos contenedores suman ambos servicios?",
+      "code": "docker compose up --scale web=21 --scale worker=3",
+      "options": [
+        {
+          "id": "0",
+          "text": "19"
+        },
+        {
+          "id": "1",
+          "text": "22"
+        },
+        {
+          "id": "2",
+          "text": "32"
+        },
+        {
+          "id": "3",
+          "text": "24"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "18"
+        },
+        {
+          "id": "6",
+          "text": "25"
+        },
+        {
+          "id": "7",
+          "text": "28"
+        }
+      ],
+      "explanation": "Suma las réplicas de los dos servicios. Resultado = 24."
+    },
+    {
+      "id": "docker-medium-19",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB suman los límites de memoria de las instancias si 1m equivale a 1 MiB?",
+      "code": "4 contenedores con --memory=352m cada uno",
+      "options": [
+        {
+          "id": "0",
+          "text": "1287"
+        },
+        {
+          "id": "1",
+          "text": "1408"
+        },
+        {
+          "id": "2",
+          "text": "1403"
+        },
+        {
+          "id": "3",
+          "text": "1676"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1334"
+        },
+        {
+          "id": "5",
+          "text": "1171"
+        },
+        {
+          "id": "6",
+          "text": "1713"
+        },
+        {
+          "id": "7",
+          "text": "1359"
+        }
+      ],
+      "explanation": "Multiplica el límite individual por el número de instancias. Resultado = 1408."
+    },
+    {
+      "id": "docker-medium-20",
+      "type": "single_choice",
+      "statement": "¿Cuántos puertos TCP publica el intervalo inclusivo?",
+      "code": "docker run -p 7000-7023:8000-8023 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "20"
+        },
+        {
+          "id": "1",
+          "text": "19"
+        },
+        {
+          "id": "2",
+          "text": "24"
+        },
+        {
+          "id": "3",
+          "text": "22"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "26"
+        },
+        {
+          "id": "5",
+          "text": "33"
+        },
+        {
+          "id": "6",
+          "text": "23"
+        },
+        {
+          "id": "7",
+          "text": "30"
+        }
+      ],
+      "explanation": "Cuenta los dos extremos del intervalo. Resultado = 24."
+    },
+    {
+      "id": "docker-medium-21",
+      "type": "single_choice",
+      "statement": "¿Cuántos contenedores suman ambos servicios?",
+      "code": "docker compose up --scale web=24 --scale worker=2",
+      "options": [
+        {
+          "id": "0",
+          "text": "26"
+        },
+        {
+          "id": "1",
+          "text": "20"
+        },
+        {
+          "id": "2",
+          "text": "24"
+        },
+        {
+          "id": "3",
+          "text": "25"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "29"
+        },
+        {
+          "id": "5",
+          "text": "22"
+        },
+        {
+          "id": "6",
+          "text": "28"
+        },
+        {
+          "id": "7",
+          "text": "27"
+        }
+      ],
+      "explanation": "Suma las réplicas de los dos servicios. Resultado = 26."
+    },
+    {
+      "id": "docker-medium-22",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB suman los límites de memoria de las instancias si 1m equivale a 1 MiB?",
+      "code": "3 contenedores con --memory=400m cada uno",
+      "options": [
+        {
+          "id": "0",
+          "text": "1404"
+        },
+        {
+          "id": "1",
+          "text": "1333"
+        },
+        {
+          "id": "2",
+          "text": "1200"
+        },
+        {
+          "id": "3",
+          "text": "1097"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1132"
+        },
+        {
+          "id": "5",
+          "text": "1045"
+        },
+        {
+          "id": "6",
+          "text": "1038"
+        },
+        {
+          "id": "7",
+          "text": "925"
+        }
+      ],
+      "explanation": "Multiplica el límite individual por el número de instancias. Resultado = 1200."
+    },
+    {
+      "id": "docker-medium-23",
+      "type": "single_choice",
+      "statement": "¿Cuántos puertos TCP publica el intervalo inclusivo?",
+      "code": "docker run -p 7000-7026:8000-8026 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "27"
+        },
+        {
+          "id": "1",
+          "text": "29"
+        },
+        {
+          "id": "2",
+          "text": "28"
+        },
+        {
+          "id": "3",
+          "text": "34"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "24"
+        },
+        {
+          "id": "5",
+          "text": "25"
+        },
+        {
+          "id": "6",
+          "text": "33"
+        },
+        {
+          "id": "7",
+          "text": "23"
+        }
+      ],
+      "explanation": "Cuenta los dos extremos del intervalo. Resultado = 27."
+    },
+    {
+      "id": "docker-medium-24",
+      "type": "single_choice",
+      "statement": "¿Cuántos contenedores suman ambos servicios?",
+      "code": "docker compose up --scale web=27 --scale worker=5",
+      "options": [
+        {
+          "id": "0",
+          "text": "30"
+        },
+        {
+          "id": "1",
+          "text": "37"
+        },
+        {
+          "id": "2",
+          "text": "24"
+        },
+        {
+          "id": "3",
+          "text": "32"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "28"
+        },
+        {
+          "id": "5",
+          "text": "41"
+        },
+        {
+          "id": "6",
+          "text": "29"
+        },
+        {
+          "id": "7",
+          "text": "39"
+        }
+      ],
+      "explanation": "Suma las réplicas de los dos servicios. Resultado = 32."
+    },
+    {
+      "id": "docker-medium-25",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB suman los límites de memoria de las instancias si 1m equivale a 1 MiB?",
+      "code": "2 contenedores con --memory=448m cada uno",
+      "options": [
+        {
+          "id": "0",
+          "text": "785"
+        },
+        {
+          "id": "1",
+          "text": "1054"
+        },
+        {
+          "id": "2",
+          "text": "896"
+        },
+        {
+          "id": "3",
+          "text": "944"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "999"
+        },
+        {
+          "id": "5",
+          "text": "724"
+        },
+        {
+          "id": "6",
+          "text": "677"
+        },
+        {
+          "id": "7",
+          "text": "1119"
+        }
+      ],
+      "explanation": "Multiplica el límite individual por el número de instancias. Resultado = 896."
+    },
+    {
+      "id": "docker-medium-26",
+      "type": "single_choice",
+      "statement": "¿Cuántos puertos TCP publica el intervalo inclusivo?",
+      "code": "docker run -p 7000-7029:8000-8029 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "30"
+        },
+        {
+          "id": "1",
+          "text": "35"
+        },
+        {
+          "id": "2",
+          "text": "32"
+        },
+        {
+          "id": "3",
+          "text": "25"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "23"
+        },
+        {
+          "id": "5",
+          "text": "24"
+        },
+        {
+          "id": "6",
+          "text": "26"
+        },
+        {
+          "id": "7",
+          "text": "37"
+        }
+      ],
+      "explanation": "Cuenta los dos extremos del intervalo. Resultado = 30."
+    },
+    {
+      "id": "docker-medium-27",
+      "type": "single_choice",
+      "statement": "¿Cuántos contenedores suman ambos servicios?",
+      "code": "docker compose up --scale web=30 --scale worker=4",
+      "options": [
+        {
+          "id": "0",
+          "text": "41"
+        },
+        {
+          "id": "1",
+          "text": "34"
+        },
+        {
+          "id": "2",
+          "text": "31"
+        },
+        {
+          "id": "3",
+          "text": "32"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "27"
+        },
+        {
+          "id": "5",
+          "text": "38"
+        },
+        {
+          "id": "6",
+          "text": "33"
+        },
+        {
+          "id": "7",
+          "text": "43"
+        }
+      ],
+      "explanation": "Suma las réplicas de los dos servicios. Resultado = 34."
+    },
+    {
+      "id": "docker-medium-28",
+      "type": "single_choice",
+      "statement": "¿Cuántos MiB suman los límites de memoria de las instancias si 1m equivale a 1 MiB?",
+      "code": "5 contenedores con --memory=496m cada uno",
+      "options": [
+        {
+          "id": "0",
+          "text": "2497"
+        },
+        {
+          "id": "1",
+          "text": "2048"
+        },
+        {
+          "id": "2",
+          "text": "2480"
+        },
+        {
+          "id": "3",
+          "text": "2841"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "2936"
+        },
+        {
+          "id": "5",
+          "text": "1901"
+        },
+        {
+          "id": "6",
+          "text": "2501"
+        },
+        {
+          "id": "7",
+          "text": "2182"
+        }
+      ],
+      "explanation": "Multiplica el límite individual por el número de instancias. Resultado = 2480."
+    },
+    {
+      "id": "docker-medium-29",
+      "type": "single_choice",
+      "statement": "¿Cuántos puertos TCP publica el intervalo inclusivo?",
+      "code": "docker run -p 7000-7032:8000-8032 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "30"
+        },
+        {
+          "id": "1",
+          "text": "40"
+        },
+        {
+          "id": "2",
+          "text": "42"
+        },
+        {
+          "id": "3",
+          "text": "33"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "41"
+        },
+        {
+          "id": "5",
+          "text": "28"
+        },
+        {
+          "id": "6",
+          "text": "27"
+        },
+        {
+          "id": "7",
+          "text": "32"
+        }
+      ],
+      "explanation": "Cuenta los dos extremos del intervalo. Resultado = 33."
+    },
+    {
+      "id": "docker-medium-30",
+      "type": "single_choice",
+      "statement": "¿Cuántos contenedores suman ambos servicios?",
+      "code": "docker compose up --scale web=33 --scale worker=3",
+      "options": [
+        {
+          "id": "0",
+          "text": "28"
+        },
+        {
+          "id": "1",
+          "text": "36"
+        },
+        {
+          "id": "2",
+          "text": "32"
+        },
+        {
+          "id": "3",
+          "text": "31"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "41"
+        },
+        {
+          "id": "5",
+          "text": "34"
+        },
+        {
+          "id": "6",
+          "text": "38"
+        },
+        {
+          "id": "7",
+          "text": "29"
+        }
+      ],
+      "explanation": "Suma las réplicas de los dos servicios. Resultado = 36."
+    }
+  ]
+}

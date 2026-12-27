@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "javascript",
+  "difficulty": "easy",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "javascript-easy-01",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.max(4, 2) + 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "4"
+        },
+        {
+          "id": "1",
+          "text": "5"
+        },
+        {
+          "id": "2",
+          "text": "7"
+        },
+        {
+          "id": "3",
+          "text": "9"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "6"
+        },
+        {
+          "id": "6",
+          "text": "3"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "Selecciona el mayor antes de sumar. Resultado = 5."
+    },
+    {
+      "id": "javascript-easy-02",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Number(\"5\") % 5",
+      "options": [
+        {
+          "id": "0",
+          "text": "9"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "0"
+        },
+        {
+          "id": "3",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "2"
+        },
+        {
+          "id": "5",
+          "text": "3"
+        },
+        {
+          "id": "6",
+          "text": "1"
+        },
+        {
+          "id": "7",
+          "text": "7"
+        }
+      ],
+      "explanation": "Convierte el texto a número antes de calcular el resto. Resultado = 0."
+    },
+    {
+      "id": "javascript-easy-03",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[6, 4, 3][0] * 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "18"
+        },
+        {
+          "id": "1",
+          "text": "13"
+        },
+        {
+          "id": "2",
+          "text": "15"
+        },
+        {
+          "id": "3",
+          "text": "27"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "22"
+        },
+        {
+          "id": "5",
+          "text": "24"
+        },
+        {
+          "id": "6",
+          "text": "25"
+        },
+        {
+          "id": "7",
+          "text": "14"
+        }
+      ],
+      "explanation": "El índice cero selecciona el primer elemento. Resultado = 18."
+    },
+    {
+      "id": "javascript-easy-04",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.max(7, 5) + 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "7"
+        },
+        {
+          "id": "1",
+          "text": "8"
+        },
+        {
+          "id": "2",
+          "text": "14"
+        },
+        {
+          "id": "3",
+          "text": "9"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "13"
+        },
+        {
+          "id": "5",
+          "text": "16"
+        },
+        {
+          "id": "6",
+          "text": "15"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "Selecciona el mayor antes de sumar. Resultado = 8."
+    },
+    {
+      "id": "javascript-easy-05",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Number(\"8\") % 4",
+      "options": [
+        {
+          "id": "0",
+          "text": "5"
+        },
+        {
+          "id": "1",
+          "text": "0"
+        },
+        {
+          "id": "2",
+          "text": "2"
+        },
+        {
+          "id": "3",
+          "text": "9"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "3"
+        },
+        {
+          "id": "5",
+          "text": "1"
+        },
+        {
+          "id": "6",
+          "text": "7"
+        },
+        {
+          "id": "7",
+          "text": "6"
+        }
+      ],
+      "explanation": "Convierte el texto a número antes de calcular el resto. Resultado = 0."
+    },
+    {
+      "id": "javascript-easy-06",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[9, 3, 3][0] * 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "27"
+        },
+        {
+          "id": "1",
+          "text": "29"
+        },
+        {
+          "id": "2",
+          "text": "24"
+        },
+        {
+          "id": "3",
+          "text": "32"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "36"
+        },
+        {
+          "id": "5",
+          "text": "31"
+        },
+        {
+          "id": "6",
+          "text": "21"
+        },
+        {
+          "id": "7",
+          "text": "23"
+        }
+      ],
+      "explanation": "El índice cero selecciona el primer elemento. Resultado = 27."
+    },
+    {
+      "id": "javascript-easy-07",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.max(10, 4) + 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "17"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "11"
+        },
+        {
+          "id": "3",
+          "text": "15"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "18"
+        },
+        {
+          "id": "5",
+          "text": "19"
+        },
+        {
+          "id": "6",
+          "text": "6"
+        },
+        {
+          "id": "7",
+          "text": "7"
+        }
+      ],
+      "explanation": "Selecciona el mayor antes de sumar. Resultado = 11."
+    },
+    {
+      "id": "javascript-easy-08",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Number(\"11\") % 7",
+      "options": [
+        {
+          "id": "0",
+          "text": "6"
+        },
+        {
+          "id": "1",
+          "text": "4"
+        },
+        {
+          "id": "2",
+          "text": "9"
+        },
+        {
+          "id": "3",
+          "text": "3"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "5"
+        },
+        {
+          "id": "5",
+          "text": "8"
+        },
+        {
+          "id": "6",
+          "text": "11"
+        },
+        {
+          "id": "7",
+          "text": "2"
+        }
+      ],
+      "explanation": "Convierte el texto a número antes de calcular el resto. Resultado = 4."
+    },
+    {
+      "id": "javascript-easy-09",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[12, 2, 3][0] * 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "42"
+        },
+        {
+          "id": "1",
+          "text": "36"
+        },
+        {
+          "id": "2",
+          "text": "30"
+        },
+        {
+          "id": "3",
+          "text": "41"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "43"
+        },
+        {
+          "id": "5",
+          "text": "38"
+        },
+        {
+          "id": "6",
+          "text": "39"
+        },
+        {
+          "id": "7",
+          "text": "40"
+        }
+      ],
+      "explanation": "El índice cero selecciona el primer elemento. Resultado = 36."
+    },
+    {
+      "id": "javascript-easy-10",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.max(13, 3) + 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "20"
+        },
+        {
+          "id": "1",
+          "text": "14"
+        },
+        {
+          "id": "2",
+          "text": "19"
+        },
+        {
+          "id": "3",
+          "text": "18"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "16"
+        },
+        {
+          "id": "6",
+          "text": "17"
+        },
+        {
+          "id": "7",
+          "text": "9"
+        }
+      ],
+      "explanation": "Selecciona el mayor antes de sumar. Resultado = 14."
+    },
+    {
+      "id": "javascript-easy-11",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Number(\"14\") % 6",
+      "options": [
+        {
+          "id": "0",
+          "text": "3"
+        },
+        {
+          "id": "1",
+          "text": "4"
+        },
+        {
+          "id": "2",
+          "text": "2"
+        },
+        {
+          "id": "3",
+          "text": "6"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "11"
+        },
+        {
+          "id": "5",
+          "text": "9"
+        },
+        {
+          "id": "6",
+          "text": "0"
+        },
+        {
+          "id": "7",
+          "text": "5"
+        }
+      ],
+      "explanation": "Convierte el texto a número antes de calcular el resto. Resultado = 2."
+    },
+    {
+      "id": "javascript-easy-12",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[15, 5, 3][0] * 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "37"
+        },
+        {
+          "id": "1",
+          "text": "35"
+        },
+        {
+          "id": "2",
+          "text": "45"
+        },
+        {
+          "id": "3",
+          "text": "55"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "53"
+        },
+        {
+          "id": "5",
+          "text": "52"
+        },
+        {
+          "id": "6",
+          "text": "36"
+        },
+        {
+          "id": "7",
+          "text": "47"
+        }
+      ],
+      "explanation": "El índice cero selecciona el primer elemento. Resultado = 45."
+    },
+    {
+      "id": "javascript-easy-13",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.max(16, 2) + 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "12"
+        },
+        {
+          "id": "1",
+          "text": "11"
+        },
+        {
+          "id": "2",
+          "text": "17"
+        },
+        {
+          "id": "3",
+          "text": "21"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "24"
+        },
+        {
+          "id": "5",
+          "text": "15"
+        },
+        {
+          "id": "6",
+          "text": "14"
+        },
+        {
+          "id": "7",
+          "text": "18"
+        }
+      ],
+      "explanation": "Selecciona el mayor antes de sumar. Resultado = 17."
+    },
+    {
+      "id": "javascript-easy-14",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Number(\"17\") % 5",
+      "options": [
+        {
+          "id": "0",
+          "text": "8"
+        },
+        {
+          "id": "1",
+          "text": "0"
+        },
+        {
+          "id": "2",
+          "text": "9"
+        },
+        {
+          "id": "3",
+          "text": "2"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "11"
+        },
+        {
+          "id": "5",
+          "text": "10"
+        },
+        {
+          "id": "6",
+          "text": "6"
+        },
+        {
+          "id": "7",
+          "text": "3"
+        }
+      ],
+      "explanation": "Convierte el texto a número antes de calcular el resto. Resultado = 2."
+    },
+    {
+      "id": "javascript-easy-15",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[18, 4, 3][0] * 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "54"
+        },
+        {
+          "id": "1",
+          "text": "58"
+        },
+        {
+          "id": "2",
+          "text": "46"
+        },
+        {
+          "id": "3",
+          "text": "62"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "65"
+        },
+        {
+          "id": "5",
+          "text": "63"
+        },
+        {
+          "id": "6",
+          "text": "56"
+        },
+        {
+          "id": "7",
+          "text": "43"
+        }
+      ],
+      "explanation": "El índice cero selecciona el primer elemento. Resultado = 54."
+    },
+    {
+      "id": "javascript-easy-16",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.max(19, 5) + 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "24"
+        },
+        {
+          "id": "1",
+          "text": "26"
+        },
+        {
+          "id": "2",
+          "text": "28"
+        },
+        {
+          "id": "3",
+          "text": "20"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "17"
+        },
+        {
+          "id": "6",
+          "text": "16"
+        },
+        {
+          "id": "7",
+          "text": "15"
+        }
+      ],
+      "explanation": "Selecciona el mayor antes de sumar. Resultado = 20."
+    },
+    {
+      "id": "javascript-easy-17",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Number(\"20\") % 4",
+      "options": [
+        {
+          "id": "0",
+          "text": "2"
+        },
+        {
+          "id": "1",
+          "text": "1"
+        },
+        {
+          "id": "2",
+          "text": "5"
+        },
+        {
+          "id": "3",
+          "text": "0"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "4"
+        },
+        {
+          "id": "6",
+          "text": "7"
+        },
+        {
+          "id": "7",
+          "text": "9"
+        }
+      ],
+      "explanation": "Convierte el texto a número antes de calcular el resto. Resultado = 0."
+    },
+    {
+      "id": "javascript-easy-18",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[21, 3, 3][0] * 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "69"
+        },
+        {
+          "id": "1",
+          "text": "48"
+        },
+        {
+          "id": "2",
+          "text": "63"
+        },
+        {
+          "id": "3",
+          "text": "61"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "72"
+        },
+        {
+          "id": "5",
+          "text": "53"
+        },
+        {
+          "id": "6",
+          "text": "75"
+        },
+        {
+          "id": "7",
+          "text": "62"
+        }
+      ],
+      "explanation": "El índice cero selecciona el primer elemento. Resultado = 63."
+    },
+    {
+      "id": "javascript-easy-19",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.max(22, 4) + 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "20"
+        },
+        {
+          "id": "1",
+          "text": "21"
+        },
+        {
+          "id": "2",
+          "text": "30"
+        },
+        {
+          "id": "3",
+          "text": "23"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "26"
+        },
+        {
+          "id": "5",
+          "text": "29"
+        },
+        {
+          "id": "6",
+          "text": "25"
+        },
+        {
+          "id": "7",
+          "text": "24"
+        }
+      ],
+      "explanation": "Selecciona el mayor antes de sumar. Resultado = 23."
+    },
+    {
+      "id": "javascript-easy-20",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Number(\"23\") % 7",
+      "options": [
+        {
+          "id": "0",
+          "text": "2"
+        },
+        {
+          "id": "1",
+          "text": "3"
+        },
+        {
+          "id": "2",
+          "text": "7"
+        },
+        {
+          "id": "3",
+          "text": "10"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9"
+        },
+        {
+          "id": "5",
+          "text": "1"
+        },
+        {
+          "id": "6",
+          "text": "0"
+        },
+        {
+          "id": "7",
+          "text": "6"
+        }
+      ],
+      "explanation": "Convierte el texto a número antes de calcular el resto. Resultado = 2."
+    },
+    {
+      "id": "javascript-easy-21",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[24, 2, 3][0] * 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "67"
+        },
+        {
+          "id": "1",
+          "text": "71"
+        },
+        {
+          "id": "2",
+          "text": "72"
+        },
+        {
+          "id": "3",
+          "text": "66"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "80"
+        },
+        {
+          "id": "5",
+          "text": "54"
+        },
+        {
+          "id": "6",
+          "text": "83"
+        },
+        {
+          "id": "7",
+          "text": "88"
+        }
+      ],
+      "explanation": "El índice cero selecciona el primer elemento. Resultado = 72."
+    },
+    {
+      "id": "javascript-easy-22",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.max(25, 3) + 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "25"
+        },
+        {
+          "id": "1",
+          "text": "22"
+        },
+        {
+          "id": "2",
+          "text": "26"
+        },
+        {
+          "id": "3",
+          "text": "35"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "28"
+        },
+        {
+          "id": "5",
+          "text": "20"
+        },
+        {
+          "id": "6",
+          "text": "32"
+        },
+        {
+          "id": "7",
+          "text": "21"
+        }
+      ],
+      "explanation": "Selecciona el mayor antes de sumar. Resultado = 26."
+    },
+    {
+      "id": "javascript-easy-23",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Number(\"26\") % 6",
+      "options": [
+        {
+          "id": "0",
+          "text": "0"
+        },
+        {
+          "id": "1",
+          "text": "3"
+        },
+        {
+          "id": "2",
+          "text": "2"
+        },
+        {
+          "id": "3",
+          "text": "10"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "5"
+        },
+        {
+          "id": "5",
+          "text": "4"
+        },
+        {
+          "id": "6",
+          "text": "1"
+        },
+        {
+          "id": "7",
+          "text": "9"
+        }
+      ],
+      "explanation": "Convierte el texto a número antes de calcular el resto. Resultado = 2."
+    },
+    {
+      "id": "javascript-easy-24",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[27, 5, 3][0] * 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "81"
+        },
+        {
+          "id": "1",
+          "text": "91"
+        },
+        {
+          "id": "2",
+          "text": "69"
+        },
+        {
+          "id": "3",
+          "text": "64"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "77"
+        },
+        {
+          "id": "5",
+          "text": "71"
+        },
+        {
+          "id": "6",
+          "text": "95"
+        },
+        {
+          "id": "7",
+          "text": "66"
+        }
+      ],
+      "explanation": "El índice cero selecciona el primer elemento. Resultado = 81."
+    },
+    {
+      "id": "javascript-easy-25",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.max(28, 2) + 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "25"
+        },
+        {
+          "id": "1",
+          "text": "28"
+        },
+        {
+          "id": "2",
+          "text": "29"
+        },
+        {
+          "id": "3",
+          "text": "38"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "30"
+        },
+        {
+          "id": "5",
+          "text": "22"
+        },
+        {
+          "id": "6",
+          "text": "26"
+        },
+        {
+          "id": "7",
+          "text": "24"
+        }
+      ],
+      "explanation": "Selecciona el mayor antes de sumar. Resultado = 29."
+    },
+    {
+      "id": "javascript-easy-26",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Number(\"29\") % 5",
+      "options": [
+        {
+          "id": "0",
+          "text": "4"
+        },
+        {
+          "id": "1",
+          "text": "11"
+        },
+        {
+          "id": "2",
+          "text": "0"
+        },
+        {
+          "id": "3",
+          "text": "6"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9"
+        },
+        {
+          "id": "5",
+          "text": "1"
+        },
+        {
+          "id": "6",
+          "text": "13"
+        },
+        {
+          "id": "7",
+          "text": "7"
+        }
+      ],
+      "explanation": "Convierte el texto a número antes de calcular el resto. Resultado = 4."
+    },
+    {
+      "id": "javascript-easy-27",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[30, 4, 3][0] * 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "88"
+        },
+        {
+          "id": "1",
+          "text": "97"
+        },
+        {
+          "id": "2",
+          "text": "90"
+        },
+        {
+          "id": "3",
+          "text": "109"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "92"
+        },
+        {
+          "id": "5",
+          "text": "87"
+        },
+        {
+          "id": "6",
+          "text": "102"
+        },
+        {
+          "id": "7",
+          "text": "105"
+        }
+      ],
+      "explanation": "El índice cero selecciona el primer elemento. Resultado = 90."
+    },
+    {
+      "id": "javascript-easy-28",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.max(31, 5) + 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "40"
+        },
+        {
+          "id": "1",
+          "text": "41"
+        },
+        {
+          "id": "2",
+          "text": "32"
+        },
+        {
+          "id": "3",
+          "text": "26"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "35"
+        },
+        {
+          "id": "5",
+          "text": "36"
+        },
+        {
+          "id": "6",
+          "text": "25"
+        },
+        {
+          "id": "7",
+          "text": "24"
+        }
+      ],
+      "explanation": "Selecciona el mayor antes de sumar. Resultado = 32."
+    },
+    {
+      "id": "javascript-easy-29",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Number(\"32\") % 4",
+      "options": [
+        {
+          "id": "0",
+          "text": "2"
+        },
+        {
+          "id": "1",
+          "text": "0"
+        },
+        {
+          "id": "2",
+          "text": "5"
+        },
+        {
+          "id": "3",
+          "text": "9"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "4"
+        },
+        {
+          "id": "6",
+          "text": "7"
+        },
+        {
+          "id": "7",
+          "text": "3"
+        }
+      ],
+      "explanation": "Convierte el texto a número antes de calcular el resto. Resultado = 0."
+    },
+    {
+      "id": "javascript-easy-30",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[33, 3, 3][0] * 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "102"
+        },
+        {
+          "id": "1",
+          "text": "116"
+        },
+        {
+          "id": "2",
+          "text": "99"
+        },
+        {
+          "id": "3",
+          "text": "94"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "83"
+        },
+        {
+          "id": "5",
+          "text": "123"
+        },
+        {
+          "id": "6",
+          "text": "96"
+        },
+        {
+          "id": "7",
+          "text": "76"
+        }
+      ],
+      "explanation": "El índice cero selecciona el primer elemento. Resultado = 99."
+    }
+  ]
+}

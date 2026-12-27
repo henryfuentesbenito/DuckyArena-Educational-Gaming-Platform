@@ -950,7 +950,7 @@
       <p>Practica con ejercicios interactivos, supera desafíos y consigue recompensas para tu Ducky.</p>
       <span class="arena-card-action">Entrar a Training <span aria-hidden="true">→</span></span>
     </a>
-    <a class="arena-game-card quiz-card" href="{% url 'quizzes:quiz_list' %}" aria-label="Entrar al modo Quiz">
+    <a class="arena-game-card quiz-card" href="{% if p8_enabled %}{% url 'quiz_games:p8_home' %}{% else %}{% url 'quizzes:quiz_list' %}{% endif %}" aria-label="Entrar al modo Quiz">
       <span class="arena-card-tag ready">DISPONIBLE</span>
       <span class="arena-card-art" aria-hidden="true"><span class="arena-card-art-symbol">🧠</span><span class="arena-card-art-glow"></span></span>
       <span class="arena-card-category">CONOCIMIENTOS</span>

@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "javascript",
+  "difficulty": "medium",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "javascript-medium-01",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[4, 2, 1].reduce((x,y) => x*2+y, 0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "27"
+        },
+        {
+          "id": "1",
+          "text": "21"
+        },
+        {
+          "id": "2",
+          "text": "15"
+        },
+        {
+          "id": "3",
+          "text": "20"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "24"
+        },
+        {
+          "id": "5",
+          "text": "19"
+        },
+        {
+          "id": "6",
+          "text": "26"
+        },
+        {
+          "id": "7",
+          "text": "18"
+        }
+      ],
+      "explanation": "Duplica el acumulador antes de sumar cada elemento. Resultado = 21."
+    },
+    {
+      "id": "javascript-medium-02",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.floor(5 / 3) + Number(\"22\")",
+      "options": [
+        {
+          "id": "0",
+          "text": "30"
+        },
+        {
+          "id": "1",
+          "text": "25"
+        },
+        {
+          "id": "2",
+          "text": "23"
+        },
+        {
+          "id": "3",
+          "text": "31"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "17"
+        },
+        {
+          "id": "5",
+          "text": "21"
+        },
+        {
+          "id": "6",
+          "text": "18"
+        },
+        {
+          "id": "7",
+          "text": "28"
+        }
+      ],
+      "explanation": "Trunca el cociente positivo y convierte la cadena a número. Resultado = 23."
+    },
+    {
+      "id": "javascript-medium-03",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[6,4,3].map(n=>n*3).filter(n=>n>6).reduce((x,y)=>x+y,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "33"
+        },
+        {
+          "id": "1",
+          "text": "38"
+        },
+        {
+          "id": "2",
+          "text": "39"
+        },
+        {
+          "id": "3",
+          "text": "40"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "34"
+        },
+        {
+          "id": "5",
+          "text": "46"
+        },
+        {
+          "id": "6",
+          "text": "47"
+        },
+        {
+          "id": "7",
+          "text": "48"
+        }
+      ],
+      "explanation": "Triplica, descarta los valores menores o iguales a seis y suma. Resultado = 39."
+    },
+    {
+      "id": "javascript-medium-04",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[7, 5, 1].reduce((x,y) => x*2+y, 0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "41"
+        },
+        {
+          "id": "1",
+          "text": "39"
+        },
+        {
+          "id": "2",
+          "text": "42"
+        },
+        {
+          "id": "3",
+          "text": "40"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "38"
+        },
+        {
+          "id": "5",
+          "text": "46"
+        },
+        {
+          "id": "6",
+          "text": "30"
+        },
+        {
+          "id": "7",
+          "text": "37"
+        }
+      ],
+      "explanation": "Duplica el acumulador antes de sumar cada elemento. Resultado = 39."
+    },
+    {
+      "id": "javascript-medium-05",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.floor(8 / 2) + Number(\"22\")",
+      "options": [
+        {
+          "id": "0",
+          "text": "28"
+        },
+        {
+          "id": "1",
+          "text": "20"
+        },
+        {
+          "id": "2",
+          "text": "27"
+        },
+        {
+          "id": "3",
+          "text": "26"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "29"
+        },
+        {
+          "id": "5",
+          "text": "25"
+        },
+        {
+          "id": "6",
+          "text": "24"
+        },
+        {
+          "id": "7",
+          "text": "33"
+        }
+      ],
+      "explanation": "Trunca el cociente positivo y convierte la cadena a número. Resultado = 26."
+    },
+    {
+      "id": "javascript-medium-06",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[9,3,3].map(n=>n*3).filter(n=>n>6).reduce((x,y)=>x+y,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "44"
+        },
+        {
+          "id": "1",
+          "text": "46"
+        },
+        {
+          "id": "2",
+          "text": "45"
+        },
+        {
+          "id": "3",
+          "text": "55"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "38"
+        },
+        {
+          "id": "5",
+          "text": "51"
+        },
+        {
+          "id": "6",
+          "text": "52"
+        },
+        {
+          "id": "7",
+          "text": "34"
+        }
+      ],
+      "explanation": "Triplica, descarta los valores menores o iguales a seis y suma. Resultado = 45."
+    },
+    {
+      "id": "javascript-medium-07",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[10, 4, 1].reduce((x,y) => x*2+y, 0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "49"
+        },
+        {
+          "id": "1",
+          "text": "47"
+        },
+        {
+          "id": "2",
+          "text": "53"
+        },
+        {
+          "id": "3",
+          "text": "56"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "57"
+        },
+        {
+          "id": "5",
+          "text": "60"
+        },
+        {
+          "id": "6",
+          "text": "40"
+        },
+        {
+          "id": "7",
+          "text": "44"
+        }
+      ],
+      "explanation": "Duplica el acumulador antes de sumar cada elemento. Resultado = 49."
+    },
+    {
+      "id": "javascript-medium-08",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.floor(11 / 5) + Number(\"22\")",
+      "options": [
+        {
+          "id": "0",
+          "text": "18"
+        },
+        {
+          "id": "1",
+          "text": "24"
+        },
+        {
+          "id": "2",
+          "text": "23"
+        },
+        {
+          "id": "3",
+          "text": "21"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "27"
+        },
+        {
+          "id": "5",
+          "text": "32"
+        },
+        {
+          "id": "6",
+          "text": "33"
+        },
+        {
+          "id": "7",
+          "text": "22"
+        }
+      ],
+      "explanation": "Trunca el cociente positivo y convierte la cadena a número. Resultado = 24."
+    },
+    {
+      "id": "javascript-medium-09",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[12,2,3].map(n=>n*3).filter(n=>n>6).reduce((x,y)=>x+y,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "53"
+        },
+        {
+          "id": "1",
+          "text": "45"
+        },
+        {
+          "id": "2",
+          "text": "50"
+        },
+        {
+          "id": "3",
+          "text": "34"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "46"
+        },
+        {
+          "id": "5",
+          "text": "42"
+        },
+        {
+          "id": "6",
+          "text": "39"
+        },
+        {
+          "id": "7",
+          "text": "56"
+        }
+      ],
+      "explanation": "Triplica, descarta los valores menores o iguales a seis y suma. Resultado = 45."
+    },
+    {
+      "id": "javascript-medium-10",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[13, 3, 1].reduce((x,y) => x*2+y, 0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "58"
+        },
+        {
+          "id": "1",
+          "text": "72"
+        },
+        {
+          "id": "2",
+          "text": "55"
+        },
+        {
+          "id": "3",
+          "text": "59"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "73"
+        },
+        {
+          "id": "5",
+          "text": "64"
+        },
+        {
+          "id": "6",
+          "text": "71"
+        },
+        {
+          "id": "7",
+          "text": "60"
+        }
+      ],
+      "explanation": "Duplica el acumulador antes de sumar cada elemento. Resultado = 59."
+    },
+    {
+      "id": "javascript-medium-11",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.floor(14 / 4) + Number(\"22\")",
+      "options": [
+        {
+          "id": "0",
+          "text": "31"
+        },
+        {
+          "id": "1",
+          "text": "23"
+        },
+        {
+          "id": "2",
+          "text": "25"
+        },
+        {
+          "id": "3",
+          "text": "29"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "34"
+        },
+        {
+          "id": "5",
+          "text": "33"
+        },
+        {
+          "id": "6",
+          "text": "20"
+        },
+        {
+          "id": "7",
+          "text": "32"
+        }
+      ],
+      "explanation": "Trunca el cociente positivo y convierte la cadena a número. Resultado = 25."
+    },
+    {
+      "id": "javascript-medium-12",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[15,5,3].map(n=>n*3).filter(n=>n>6).reduce((x,y)=>x+y,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "52"
+        },
+        {
+          "id": "1",
+          "text": "67"
+        },
+        {
+          "id": "2",
+          "text": "69"
+        },
+        {
+          "id": "3",
+          "text": "76"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "68"
+        },
+        {
+          "id": "5",
+          "text": "77"
+        },
+        {
+          "id": "6",
+          "text": "53"
+        },
+        {
+          "id": "7",
+          "text": "58"
+        }
+      ],
+      "explanation": "Triplica, descarta los valores menores o iguales a seis y suma. Resultado = 69."
+    },
+    {
+      "id": "javascript-medium-13",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[16, 2, 1].reduce((x,y) => x*2+y, 0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "63"
+        },
+        {
+          "id": "1",
+          "text": "61"
+        },
+        {
+          "id": "2",
+          "text": "69"
+        },
+        {
+          "id": "3",
+          "text": "77"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "86"
+        },
+        {
+          "id": "5",
+          "text": "64"
+        },
+        {
+          "id": "6",
+          "text": "72"
+        },
+        {
+          "id": "7",
+          "text": "60"
+        }
+      ],
+      "explanation": "Duplica el acumulador antes de sumar cada elemento. Resultado = 69."
+    },
+    {
+      "id": "javascript-medium-14",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.floor(17 / 3) + Number(\"22\")",
+      "options": [
+        {
+          "id": "0",
+          "text": "27"
+        },
+        {
+          "id": "1",
+          "text": "36"
+        },
+        {
+          "id": "2",
+          "text": "21"
+        },
+        {
+          "id": "3",
+          "text": "24"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "22"
+        },
+        {
+          "id": "5",
+          "text": "34"
+        },
+        {
+          "id": "6",
+          "text": "33"
+        },
+        {
+          "id": "7",
+          "text": "25"
+        }
+      ],
+      "explanation": "Trunca el cociente positivo y convierte la cadena a número. Resultado = 27."
+    },
+    {
+      "id": "javascript-medium-15",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[18,4,3].map(n=>n*3).filter(n=>n>6).reduce((x,y)=>x+y,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "93"
+        },
+        {
+          "id": "1",
+          "text": "75"
+        },
+        {
+          "id": "2",
+          "text": "73"
+        },
+        {
+          "id": "3",
+          "text": "76"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "59"
+        },
+        {
+          "id": "5",
+          "text": "58"
+        },
+        {
+          "id": "6",
+          "text": "79"
+        },
+        {
+          "id": "7",
+          "text": "66"
+        }
+      ],
+      "explanation": "Triplica, descarta los valores menores o iguales a seis y suma. Resultado = 75."
+    },
+    {
+      "id": "javascript-medium-16",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[19, 5, 1].reduce((x,y) => x*2+y, 0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "84"
+        },
+        {
+          "id": "1",
+          "text": "101"
+        },
+        {
+          "id": "2",
+          "text": "87"
+        },
+        {
+          "id": "3",
+          "text": "79"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "82"
+        },
+        {
+          "id": "5",
+          "text": "71"
+        },
+        {
+          "id": "6",
+          "text": "105"
+        },
+        {
+          "id": "7",
+          "text": "99"
+        }
+      ],
+      "explanation": "Duplica el acumulador antes de sumar cada elemento. Resultado = 87."
+    },
+    {
+      "id": "javascript-medium-17",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.floor(20 / 2) + Number(\"22\")",
+      "options": [
+        {
+          "id": "0",
+          "text": "32"
+        },
+        {
+          "id": "1",
+          "text": "38"
+        },
+        {
+          "id": "2",
+          "text": "26"
+        },
+        {
+          "id": "3",
+          "text": "34"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "30"
+        },
+        {
+          "id": "5",
+          "text": "27"
+        },
+        {
+          "id": "6",
+          "text": "28"
+        },
+        {
+          "id": "7",
+          "text": "39"
+        }
+      ],
+      "explanation": "Trunca el cociente positivo y convierte la cadena a número. Resultado = 32."
+    },
+    {
+      "id": "javascript-medium-18",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[21,3,3].map(n=>n*3).filter(n=>n>6).reduce((x,y)=>x+y,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "68"
+        },
+        {
+          "id": "1",
+          "text": "96"
+        },
+        {
+          "id": "2",
+          "text": "81"
+        },
+        {
+          "id": "3",
+          "text": "99"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "82"
+        },
+        {
+          "id": "5",
+          "text": "70"
+        },
+        {
+          "id": "6",
+          "text": "74"
+        },
+        {
+          "id": "7",
+          "text": "71"
+        }
+      ],
+      "explanation": "Triplica, descarta los valores menores o iguales a seis y suma. Resultado = 81."
+    },
+    {
+      "id": "javascript-medium-19",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[22, 4, 1].reduce((x,y) => x*2+y, 0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "97"
+        },
+        {
+          "id": "1",
+          "text": "104"
+        },
+        {
+          "id": "2",
+          "text": "79"
+        },
+        {
+          "id": "3",
+          "text": "109"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "94"
+        },
+        {
+          "id": "5",
+          "text": "85"
+        },
+        {
+          "id": "6",
+          "text": "114"
+        },
+        {
+          "id": "7",
+          "text": "89"
+        }
+      ],
+      "explanation": "Duplica el acumulador antes de sumar cada elemento. Resultado = 97."
+    },
+    {
+      "id": "javascript-medium-20",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.floor(23 / 5) + Number(\"22\")",
+      "options": [
+        {
+          "id": "0",
+          "text": "22"
+        },
+        {
+          "id": "1",
+          "text": "26"
+        },
+        {
+          "id": "2",
+          "text": "33"
+        },
+        {
+          "id": "3",
+          "text": "27"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "34"
+        },
+        {
+          "id": "5",
+          "text": "32"
+        },
+        {
+          "id": "6",
+          "text": "24"
+        },
+        {
+          "id": "7",
+          "text": "25"
+        }
+      ],
+      "explanation": "Trunca el cociente positivo y convierte la cadena a número. Resultado = 26."
+    },
+    {
+      "id": "javascript-medium-21",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[24,2,3].map(n=>n*3).filter(n=>n>6).reduce((x,y)=>x+y,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "78"
+        },
+        {
+          "id": "1",
+          "text": "67"
+        },
+        {
+          "id": "2",
+          "text": "81"
+        },
+        {
+          "id": "3",
+          "text": "101"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "99"
+        },
+        {
+          "id": "5",
+          "text": "83"
+        },
+        {
+          "id": "6",
+          "text": "86"
+        },
+        {
+          "id": "7",
+          "text": "71"
+        }
+      ],
+      "explanation": "Triplica, descarta los valores menores o iguales a seis y suma. Resultado = 81."
+    },
+    {
+      "id": "javascript-medium-22",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[25, 3, 1].reduce((x,y) => x*2+y, 0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "122"
+        },
+        {
+          "id": "1",
+          "text": "131"
+        },
+        {
+          "id": "2",
+          "text": "107"
+        },
+        {
+          "id": "3",
+          "text": "116"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "128"
+        },
+        {
+          "id": "5",
+          "text": "114"
+        },
+        {
+          "id": "6",
+          "text": "100"
+        },
+        {
+          "id": "7",
+          "text": "106"
+        }
+      ],
+      "explanation": "Duplica el acumulador antes de sumar cada elemento. Resultado = 107."
+    },
+    {
+      "id": "javascript-medium-23",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.floor(26 / 4) + Number(\"22\")",
+      "options": [
+        {
+          "id": "0",
+          "text": "34"
+        },
+        {
+          "id": "1",
+          "text": "28"
+        },
+        {
+          "id": "2",
+          "text": "27"
+        },
+        {
+          "id": "3",
+          "text": "32"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "36"
+        },
+        {
+          "id": "5",
+          "text": "26"
+        },
+        {
+          "id": "6",
+          "text": "21"
+        },
+        {
+          "id": "7",
+          "text": "25"
+        }
+      ],
+      "explanation": "Trunca el cociente positivo y convierte la cadena a número. Resultado = 28."
+    },
+    {
+      "id": "javascript-medium-24",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[27,5,3].map(n=>n*3).filter(n=>n>6).reduce((x,y)=>x+y,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "105"
+        },
+        {
+          "id": "1",
+          "text": "94"
+        },
+        {
+          "id": "2",
+          "text": "128"
+        },
+        {
+          "id": "3",
+          "text": "102"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "88"
+        },
+        {
+          "id": "5",
+          "text": "120"
+        },
+        {
+          "id": "6",
+          "text": "103"
+        },
+        {
+          "id": "7",
+          "text": "98"
+        }
+      ],
+      "explanation": "Triplica, descarta los valores menores o iguales a seis y suma. Resultado = 105."
+    },
+    {
+      "id": "javascript-medium-25",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[28, 2, 1].reduce((x,y) => x*2+y, 0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "117"
+        },
+        {
+          "id": "1",
+          "text": "92"
+        },
+        {
+          "id": "2",
+          "text": "128"
+        },
+        {
+          "id": "3",
+          "text": "108"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "139"
+        },
+        {
+          "id": "5",
+          "text": "131"
+        },
+        {
+          "id": "6",
+          "text": "97"
+        },
+        {
+          "id": "7",
+          "text": "119"
+        }
+      ],
+      "explanation": "Duplica el acumulador antes de sumar cada elemento. Resultado = 117."
+    },
+    {
+      "id": "javascript-medium-26",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.floor(29 / 3) + Number(\"22\")",
+      "options": [
+        {
+          "id": "0",
+          "text": "31"
+        },
+        {
+          "id": "1",
+          "text": "26"
+        },
+        {
+          "id": "2",
+          "text": "40"
+        },
+        {
+          "id": "3",
+          "text": "36"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "29"
+        },
+        {
+          "id": "5",
+          "text": "24"
+        },
+        {
+          "id": "6",
+          "text": "27"
+        },
+        {
+          "id": "7",
+          "text": "37"
+        }
+      ],
+      "explanation": "Trunca el cociente positivo y convierte la cadena a número. Resultado = 31."
+    },
+    {
+      "id": "javascript-medium-27",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[30,4,3].map(n=>n*3).filter(n=>n>6).reduce((x,y)=>x+y,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "101"
+        },
+        {
+          "id": "1",
+          "text": "106"
+        },
+        {
+          "id": "2",
+          "text": "131"
+        },
+        {
+          "id": "3",
+          "text": "111"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "100"
+        },
+        {
+          "id": "5",
+          "text": "103"
+        },
+        {
+          "id": "6",
+          "text": "134"
+        },
+        {
+          "id": "7",
+          "text": "92"
+        }
+      ],
+      "explanation": "Triplica, descarta los valores menores o iguales a seis y suma. Resultado = 111."
+    },
+    {
+      "id": "javascript-medium-28",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[31, 5, 1].reduce((x,y) => x*2+y, 0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "159"
+        },
+        {
+          "id": "1",
+          "text": "160"
+        },
+        {
+          "id": "2",
+          "text": "135"
+        },
+        {
+          "id": "3",
+          "text": "157"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "141"
+        },
+        {
+          "id": "5",
+          "text": "138"
+        },
+        {
+          "id": "6",
+          "text": "114"
+        },
+        {
+          "id": "7",
+          "text": "151"
+        }
+      ],
+      "explanation": "Duplica el acumulador antes de sumar cada elemento. Resultado = 135."
+    },
+    {
+      "id": "javascript-medium-29",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "Math.floor(32 / 2) + Number(\"22\")",
+      "options": [
+        {
+          "id": "0",
+          "text": "39"
+        },
+        {
+          "id": "1",
+          "text": "45"
+        },
+        {
+          "id": "2",
+          "text": "38"
+        },
+        {
+          "id": "3",
+          "text": "40"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "31"
+        },
+        {
+          "id": "5",
+          "text": "41"
+        },
+        {
+          "id": "6",
+          "text": "30"
+        },
+        {
+          "id": "7",
+          "text": "32"
+        }
+      ],
+      "explanation": "Trunca el cociente positivo y convierte la cadena a número. Resultado = 38."
+    },
+    {
+      "id": "javascript-medium-30",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "[33,3,3].map(n=>n*3).filter(n=>n>6).reduce((x,y)=>x+y,0)",
+      "options": [
+        {
+          "id": "0",
+          "text": "117"
+        },
+        {
+          "id": "1",
+          "text": "131"
+        },
+        {
+          "id": "2",
+          "text": "126"
+        },
+        {
+          "id": "3",
+          "text": "94"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "145"
+        },
+        {
+          "id": "5",
+          "text": "112"
+        },
+        {
+          "id": "6",
+          "text": "102"
+        },
+        {
+          "id": "7",
+          "text": "105"
+        }
+      ],
+      "explanation": "Triplica, descarta los valores menores o iguales a seis y suma. Resultado = 117."
+    }
+  ]
+}

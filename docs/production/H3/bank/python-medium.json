@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "python",
+  "difficulty": "medium",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "python-medium-01",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(range(1, 4, 2))",
+      "options": [
+        {
+          "id": "0",
+          "text": "0"
+        },
+        {
+          "id": "1",
+          "text": "2"
+        },
+        {
+          "id": "2",
+          "text": "9"
+        },
+        {
+          "id": "3",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "10"
+        },
+        {
+          "id": "5",
+          "text": "12"
+        },
+        {
+          "id": "6",
+          "text": "6"
+        },
+        {
+          "id": "7",
+          "text": "3"
+        }
+      ],
+      "explanation": "range excluye el límite superior. Suma con el paso indicado. Resultado = 4."
+    },
+    {
+      "id": "python-medium-02",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len(\"abcabcabcabcabc\"[2::3])",
+      "options": [
+        {
+          "id": "0",
+          "text": "3"
+        },
+        {
+          "id": "1",
+          "text": "14"
+        },
+        {
+          "id": "2",
+          "text": "5"
+        },
+        {
+          "id": "3",
+          "text": "2"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9"
+        },
+        {
+          "id": "5",
+          "text": "10"
+        },
+        {
+          "id": "6",
+          "text": "1"
+        },
+        {
+          "id": "7",
+          "text": "4"
+        }
+      ],
+      "explanation": "Cuenta desde el índice inicial avanzando según el paso. Resultado = 5."
+    },
+    {
+      "id": "python-medium-03",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "(6 ** 2 // 4) % 17",
+      "options": [
+        {
+          "id": "0",
+          "text": "7"
+        },
+        {
+          "id": "1",
+          "text": "13"
+        },
+        {
+          "id": "2",
+          "text": "9"
+        },
+        {
+          "id": "3",
+          "text": "16"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "12"
+        },
+        {
+          "id": "5",
+          "text": "14"
+        },
+        {
+          "id": "6",
+          "text": "3"
+        },
+        {
+          "id": "7",
+          "text": "10"
+        }
+      ],
+      "explanation": "Eleva al cuadrado, divide descartando la fracción y calcula el resto. Resultado = 9."
+    },
+    {
+      "id": "python-medium-04",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(range(1, 7, 5))",
+      "options": [
+        {
+          "id": "0",
+          "text": "7"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "2"
+        },
+        {
+          "id": "3",
+          "text": "10"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "3"
+        },
+        {
+          "id": "5",
+          "text": "5"
+        },
+        {
+          "id": "6",
+          "text": "8"
+        },
+        {
+          "id": "7",
+          "text": "6"
+        }
+      ],
+      "explanation": "range excluye el límite superior. Suma con el paso indicado. Resultado = 7."
+    },
+    {
+      "id": "python-medium-05",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len(\"abcabcabcabcabcabcabcabc\"[2::2])",
+      "options": [
+        {
+          "id": "0",
+          "text": "16"
+        },
+        {
+          "id": "1",
+          "text": "10"
+        },
+        {
+          "id": "2",
+          "text": "15"
+        },
+        {
+          "id": "3",
+          "text": "11"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "5"
+        },
+        {
+          "id": "6",
+          "text": "6"
+        },
+        {
+          "id": "7",
+          "text": "9"
+        }
+      ],
+      "explanation": "Cuenta desde el índice inicial avanzando según el paso. Resultado = 11."
+    },
+    {
+      "id": "python-medium-06",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "(9 ** 2 // 3) % 17",
+      "options": [
+        {
+          "id": "0",
+          "text": "18"
+        },
+        {
+          "id": "1",
+          "text": "7"
+        },
+        {
+          "id": "2",
+          "text": "10"
+        },
+        {
+          "id": "3",
+          "text": "17"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "14"
+        },
+        {
+          "id": "5",
+          "text": "13"
+        },
+        {
+          "id": "6",
+          "text": "6"
+        },
+        {
+          "id": "7",
+          "text": "15"
+        }
+      ],
+      "explanation": "Eleva al cuadrado, divide descartando la fracción y calcula el resto. Resultado = 10."
+    },
+    {
+      "id": "python-medium-07",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(range(1, 10, 4))",
+      "options": [
+        {
+          "id": "0",
+          "text": "11"
+        },
+        {
+          "id": "1",
+          "text": "16"
+        },
+        {
+          "id": "2",
+          "text": "20"
+        },
+        {
+          "id": "3",
+          "text": "15"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "23"
+        },
+        {
+          "id": "6",
+          "text": "12"
+        },
+        {
+          "id": "7",
+          "text": "10"
+        }
+      ],
+      "explanation": "range excluye el límite superior. Suma con el paso indicado. Resultado = 15."
+    },
+    {
+      "id": "python-medium-08",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len(\"abcabcabcabcabcabcabcabcabcabcabc\"[2::5])",
+      "options": [
+        {
+          "id": "0",
+          "text": "11"
+        },
+        {
+          "id": "1",
+          "text": "12"
+        },
+        {
+          "id": "2",
+          "text": "7"
+        },
+        {
+          "id": "3",
+          "text": "5"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "13"
+        },
+        {
+          "id": "5",
+          "text": "15"
+        },
+        {
+          "id": "6",
+          "text": "8"
+        },
+        {
+          "id": "7",
+          "text": "4"
+        }
+      ],
+      "explanation": "Cuenta desde el índice inicial avanzando según el paso. Resultado = 7."
+    },
+    {
+      "id": "python-medium-09",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "(12 ** 2 // 2) % 17",
+      "options": [
+        {
+          "id": "0",
+          "text": "12"
+        },
+        {
+          "id": "1",
+          "text": "11"
+        },
+        {
+          "id": "2",
+          "text": "13"
+        },
+        {
+          "id": "3",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "6"
+        },
+        {
+          "id": "6",
+          "text": "1"
+        },
+        {
+          "id": "7",
+          "text": "0"
+        }
+      ],
+      "explanation": "Eleva al cuadrado, divide descartando la fracción y calcula el resto. Resultado = 4."
+    },
+    {
+      "id": "python-medium-10",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(range(1, 13, 3))",
+      "options": [
+        {
+          "id": "0",
+          "text": "31"
+        },
+        {
+          "id": "1",
+          "text": "19"
+        },
+        {
+          "id": "2",
+          "text": "21"
+        },
+        {
+          "id": "3",
+          "text": "22"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "28"
+        },
+        {
+          "id": "5",
+          "text": "20"
+        },
+        {
+          "id": "6",
+          "text": "24"
+        },
+        {
+          "id": "7",
+          "text": "23"
+        }
+      ],
+      "explanation": "range excluye el límite superior. Suma con el paso indicado. Resultado = 22."
+    },
+    {
+      "id": "python-medium-11",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len(\"abcabcabcabcabcabcabcabcabcabcabcabcabcabc\"[2::4])",
+      "options": [
+        {
+          "id": "0",
+          "text": "10"
+        },
+        {
+          "id": "1",
+          "text": "11"
+        },
+        {
+          "id": "2",
+          "text": "16"
+        },
+        {
+          "id": "3",
+          "text": "7"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "4"
+        },
+        {
+          "id": "6",
+          "text": "12"
+        },
+        {
+          "id": "7",
+          "text": "15"
+        }
+      ],
+      "explanation": "Cuenta desde el índice inicial avanzando según el paso. Resultado = 10."
+    },
+    {
+      "id": "python-medium-12",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "(15 ** 2 // 5) % 17",
+      "options": [
+        {
+          "id": "0",
+          "text": "10"
+        },
+        {
+          "id": "1",
+          "text": "5"
+        },
+        {
+          "id": "2",
+          "text": "20"
+        },
+        {
+          "id": "3",
+          "text": "11"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "14"
+        },
+        {
+          "id": "5",
+          "text": "15"
+        },
+        {
+          "id": "6",
+          "text": "6"
+        },
+        {
+          "id": "7",
+          "text": "17"
+        }
+      ],
+      "explanation": "Eleva al cuadrado, divide descartando la fracción y calcula el resto. Resultado = 11."
+    },
+    {
+      "id": "python-medium-13",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(range(1, 16, 2))",
+      "options": [
+        {
+          "id": "0",
+          "text": "77"
+        },
+        {
+          "id": "1",
+          "text": "64"
+        },
+        {
+          "id": "2",
+          "text": "62"
+        },
+        {
+          "id": "3",
+          "text": "71"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "74"
+        },
+        {
+          "id": "5",
+          "text": "55"
+        },
+        {
+          "id": "6",
+          "text": "76"
+        },
+        {
+          "id": "7",
+          "text": "63"
+        }
+      ],
+      "explanation": "range excluye el límite superior. Suma con el paso indicado. Resultado = 64."
+    },
+    {
+      "id": "python-medium-14",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len(\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"[2::3])",
+      "options": [
+        {
+          "id": "0",
+          "text": "25"
+        },
+        {
+          "id": "1",
+          "text": "13"
+        },
+        {
+          "id": "2",
+          "text": "15"
+        },
+        {
+          "id": "3",
+          "text": "17"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "20"
+        },
+        {
+          "id": "5",
+          "text": "23"
+        },
+        {
+          "id": "6",
+          "text": "22"
+        },
+        {
+          "id": "7",
+          "text": "16"
+        }
+      ],
+      "explanation": "Cuenta desde el índice inicial avanzando según el paso. Resultado = 17."
+    },
+    {
+      "id": "python-medium-15",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "(18 ** 2 // 4) % 17",
+      "options": [
+        {
+          "id": "0",
+          "text": "10"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "12"
+        },
+        {
+          "id": "3",
+          "text": "13"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "20"
+        },
+        {
+          "id": "5",
+          "text": "8"
+        },
+        {
+          "id": "6",
+          "text": "18"
+        },
+        {
+          "id": "7",
+          "text": "16"
+        }
+      ],
+      "explanation": "Eleva al cuadrado, divide descartando la fracción y calcula el resto. Resultado = 13."
+    },
+    {
+      "id": "python-medium-16",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(range(1, 19, 5))",
+      "options": [
+        {
+          "id": "0",
+          "text": "34"
+        },
+        {
+          "id": "1",
+          "text": "28"
+        },
+        {
+          "id": "2",
+          "text": "35"
+        },
+        {
+          "id": "3",
+          "text": "38"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "33"
+        },
+        {
+          "id": "5",
+          "text": "41"
+        },
+        {
+          "id": "6",
+          "text": "39"
+        },
+        {
+          "id": "7",
+          "text": "29"
+        }
+      ],
+      "explanation": "range excluye el límite superior. Suma con el paso indicado. Resultado = 34."
+    },
+    {
+      "id": "python-medium-17",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len(\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"[2::2])",
+      "options": [
+        {
+          "id": "0",
+          "text": "29"
+        },
+        {
+          "id": "1",
+          "text": "36"
+        },
+        {
+          "id": "2",
+          "text": "35"
+        },
+        {
+          "id": "3",
+          "text": "25"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "31"
+        },
+        {
+          "id": "5",
+          "text": "22"
+        },
+        {
+          "id": "6",
+          "text": "24"
+        },
+        {
+          "id": "7",
+          "text": "32"
+        }
+      ],
+      "explanation": "Cuenta desde el índice inicial avanzando según el paso. Resultado = 29."
+    },
+    {
+      "id": "python-medium-18",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "(21 ** 2 // 3) % 17",
+      "options": [
+        {
+          "id": "0",
+          "text": "7"
+        },
+        {
+          "id": "1",
+          "text": "11"
+        },
+        {
+          "id": "2",
+          "text": "6"
+        },
+        {
+          "id": "3",
+          "text": "13"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "14"
+        },
+        {
+          "id": "5",
+          "text": "9"
+        },
+        {
+          "id": "6",
+          "text": "18"
+        },
+        {
+          "id": "7",
+          "text": "19"
+        }
+      ],
+      "explanation": "Eleva al cuadrado, divide descartando la fracción y calcula el resto. Resultado = 11."
+    },
+    {
+      "id": "python-medium-19",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(range(1, 22, 4))",
+      "options": [
+        {
+          "id": "0",
+          "text": "62"
+        },
+        {
+          "id": "1",
+          "text": "80"
+        },
+        {
+          "id": "2",
+          "text": "63"
+        },
+        {
+          "id": "3",
+          "text": "66"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "53"
+        },
+        {
+          "id": "5",
+          "text": "73"
+        },
+        {
+          "id": "6",
+          "text": "59"
+        },
+        {
+          "id": "7",
+          "text": "67"
+        }
+      ],
+      "explanation": "range excluye el límite superior. Suma con el paso indicado. Resultado = 66."
+    },
+    {
+      "id": "python-medium-20",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len(\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"[2::5])",
+      "options": [
+        {
+          "id": "0",
+          "text": "14"
+        },
+        {
+          "id": "1",
+          "text": "16"
+        },
+        {
+          "id": "2",
+          "text": "15"
+        },
+        {
+          "id": "3",
+          "text": "12"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "21"
+        },
+        {
+          "id": "5",
+          "text": "9"
+        },
+        {
+          "id": "6",
+          "text": "10"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "Cuenta desde el índice inicial avanzando según el paso. Resultado = 14."
+    },
+    {
+      "id": "python-medium-21",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "(24 ** 2 // 2) % 17",
+      "options": [
+        {
+          "id": "0",
+          "text": "20"
+        },
+        {
+          "id": "1",
+          "text": "15"
+        },
+        {
+          "id": "2",
+          "text": "25"
+        },
+        {
+          "id": "3",
+          "text": "16"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "11"
+        },
+        {
+          "id": "5",
+          "text": "19"
+        },
+        {
+          "id": "6",
+          "text": "13"
+        },
+        {
+          "id": "7",
+          "text": "12"
+        }
+      ],
+      "explanation": "Eleva al cuadrado, divide descartando la fracción y calcula el resto. Resultado = 16."
+    },
+    {
+      "id": "python-medium-22",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(range(1, 25, 3))",
+      "options": [
+        {
+          "id": "0",
+          "text": "94"
+        },
+        {
+          "id": "1",
+          "text": "92"
+        },
+        {
+          "id": "2",
+          "text": "76"
+        },
+        {
+          "id": "3",
+          "text": "71"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "112"
+        },
+        {
+          "id": "5",
+          "text": "107"
+        },
+        {
+          "id": "6",
+          "text": "70"
+        },
+        {
+          "id": "7",
+          "text": "80"
+        }
+      ],
+      "explanation": "range excluye el límite superior. Suma con el paso indicado. Resultado = 92."
+    },
+    {
+      "id": "python-medium-23",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len(\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"[2::4])",
+      "options": [
+        {
+          "id": "0",
+          "text": "18"
+        },
+        {
+          "id": "1",
+          "text": "19"
+        },
+        {
+          "id": "2",
+          "text": "15"
+        },
+        {
+          "id": "3",
+          "text": "26"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "27"
+        },
+        {
+          "id": "5",
+          "text": "17"
+        },
+        {
+          "id": "6",
+          "text": "21"
+        },
+        {
+          "id": "7",
+          "text": "28"
+        }
+      ],
+      "explanation": "Cuenta desde el índice inicial avanzando según el paso. Resultado = 19."
+    },
+    {
+      "id": "python-medium-24",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "(27 ** 2 // 5) % 17",
+      "options": [
+        {
+          "id": "0",
+          "text": "3"
+        },
+        {
+          "id": "1",
+          "text": "15"
+        },
+        {
+          "id": "2",
+          "text": "9"
+        },
+        {
+          "id": "3",
+          "text": "8"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "7"
+        },
+        {
+          "id": "5",
+          "text": "11"
+        },
+        {
+          "id": "6",
+          "text": "14"
+        },
+        {
+          "id": "7",
+          "text": "13"
+        }
+      ],
+      "explanation": "Eleva al cuadrado, divide descartando la fracción y calcula el resto. Resultado = 9."
+    },
+    {
+      "id": "python-medium-25",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(range(1, 28, 2))",
+      "options": [
+        {
+          "id": "0",
+          "text": "148"
+        },
+        {
+          "id": "1",
+          "text": "151"
+        },
+        {
+          "id": "2",
+          "text": "155"
+        },
+        {
+          "id": "3",
+          "text": "196"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "214"
+        },
+        {
+          "id": "5",
+          "text": "229"
+        },
+        {
+          "id": "6",
+          "text": "200"
+        },
+        {
+          "id": "7",
+          "text": "153"
+        }
+      ],
+      "explanation": "range excluye el límite superior. Suma con el paso indicado. Resultado = 196."
+    },
+    {
+      "id": "python-medium-26",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len(\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"[2::3])",
+      "options": [
+        {
+          "id": "0",
+          "text": "27"
+        },
+        {
+          "id": "1",
+          "text": "29"
+        },
+        {
+          "id": "2",
+          "text": "25"
+        },
+        {
+          "id": "3",
+          "text": "28"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "36"
+        },
+        {
+          "id": "5",
+          "text": "32"
+        },
+        {
+          "id": "6",
+          "text": "35"
+        },
+        {
+          "id": "7",
+          "text": "24"
+        }
+      ],
+      "explanation": "Cuenta desde el índice inicial avanzando según el paso. Resultado = 29."
+    },
+    {
+      "id": "python-medium-27",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "(30 ** 2 // 4) % 17",
+      "options": [
+        {
+          "id": "0",
+          "text": "4"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "0"
+        },
+        {
+          "id": "3",
+          "text": "1"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9"
+        },
+        {
+          "id": "5",
+          "text": "7"
+        },
+        {
+          "id": "6",
+          "text": "10"
+        },
+        {
+          "id": "7",
+          "text": "2"
+        }
+      ],
+      "explanation": "Eleva al cuadrado, divide descartando la fracción y calcula el resto. Resultado = 4."
+    },
+    {
+      "id": "python-medium-28",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "sum(range(1, 31, 5))",
+      "options": [
+        {
+          "id": "0",
+          "text": "89"
+        },
+        {
+          "id": "1",
+          "text": "68"
+        },
+        {
+          "id": "2",
+          "text": "81"
+        },
+        {
+          "id": "3",
+          "text": "97"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "78"
+        },
+        {
+          "id": "5",
+          "text": "71"
+        },
+        {
+          "id": "6",
+          "text": "72"
+        },
+        {
+          "id": "7",
+          "text": "96"
+        }
+      ],
+      "explanation": "range excluye el límite superior. Suma con el paso indicado. Resultado = 81."
+    },
+    {
+      "id": "python-medium-29",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "len(\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"[2::2])",
+      "options": [
+        {
+          "id": "0",
+          "text": "50"
+        },
+        {
+          "id": "1",
+          "text": "53"
+        },
+        {
+          "id": "2",
+          "text": "39"
+        },
+        {
+          "id": "3",
+          "text": "47"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "52"
+        },
+        {
+          "id": "5",
+          "text": "43"
+        },
+        {
+          "id": "6",
+          "text": "36"
+        },
+        {
+          "id": "7",
+          "text": "58"
+        }
+      ],
+      "explanation": "Cuenta desde el índice inicial avanzando según el paso. Resultado = 47."
+    },
+    {
+      "id": "python-medium-30",
+      "type": "single_choice",
+      "statement": "¿Qué número devuelve la expresión?",
+      "code": "(33 ** 2 // 3) % 17",
+      "options": [
+        {
+          "id": "0",
+          "text": "13"
+        },
+        {
+          "id": "1",
+          "text": "15"
+        },
+        {
+          "id": "2",
+          "text": "6"
+        },
+        {
+          "id": "3",
+          "text": "3"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1"
+        },
+        {
+          "id": "5",
+          "text": "9"
+        },
+        {
+          "id": "6",
+          "text": "14"
+        },
+        {
+          "id": "7",
+          "text": "5"
+        }
+      ],
+      "explanation": "Eleva al cuadrado, divide descartando la fracción y calcula el resto. Resultado = 6."
+    }
+  ]
+}

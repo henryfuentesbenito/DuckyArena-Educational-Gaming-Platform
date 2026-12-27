@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "sql",
+  "difficulty": "easy",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "sql-easy-01",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (4),(2),(1),(4),(6)) SELECT COUNT(*) FROM t WHERE x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "4"
+        },
+        {
+          "id": "1",
+          "text": "13"
+        },
+        {
+          "id": "2",
+          "text": "8"
+        },
+        {
+          "id": "3",
+          "text": "3"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "10"
+        },
+        {
+          "id": "5",
+          "text": "0"
+        },
+        {
+          "id": "6",
+          "text": "1"
+        },
+        {
+          "id": "7",
+          "text": "7"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 4."
+    },
+    {
+      "id": "sql-easy-02",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (5),(3),(2),(5),(7)) SELECT SUM(x) FROM t WHERE x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "20"
+        },
+        {
+          "id": "1",
+          "text": "22"
+        },
+        {
+          "id": "2",
+          "text": "16"
+        },
+        {
+          "id": "3",
+          "text": "25"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "26"
+        },
+        {
+          "id": "5",
+          "text": "27"
+        },
+        {
+          "id": "6",
+          "text": "24"
+        },
+        {
+          "id": "7",
+          "text": "18"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 20."
+    },
+    {
+      "id": "sql-easy-03",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (6),(4),(3),(6),(8)) SELECT MAX(x) FROM t WHERE x >= 4",
+      "options": [
+        {
+          "id": "0",
+          "text": "8"
+        },
+        {
+          "id": "1",
+          "text": "5"
+        },
+        {
+          "id": "2",
+          "text": "3"
+        },
+        {
+          "id": "3",
+          "text": "16"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "7"
+        },
+        {
+          "id": "5",
+          "text": "4"
+        },
+        {
+          "id": "6",
+          "text": "13"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 8."
+    },
+    {
+      "id": "sql-easy-04",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (7),(5),(1),(7),(9)) SELECT COUNT(*) FROM t WHERE x >= 5",
+      "options": [
+        {
+          "id": "0",
+          "text": "11"
+        },
+        {
+          "id": "1",
+          "text": "4"
+        },
+        {
+          "id": "2",
+          "text": "12"
+        },
+        {
+          "id": "3",
+          "text": "3"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1"
+        },
+        {
+          "id": "5",
+          "text": "5"
+        },
+        {
+          "id": "6",
+          "text": "0"
+        },
+        {
+          "id": "7",
+          "text": "10"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 4."
+    },
+    {
+      "id": "sql-easy-05",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (8),(2),(2),(8),(10)) SELECT SUM(x) FROM t WHERE x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "35"
+        },
+        {
+          "id": "1",
+          "text": "31"
+        },
+        {
+          "id": "2",
+          "text": "30"
+        },
+        {
+          "id": "3",
+          "text": "27"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "32"
+        },
+        {
+          "id": "5",
+          "text": "38"
+        },
+        {
+          "id": "6",
+          "text": "29"
+        },
+        {
+          "id": "7",
+          "text": "25"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 30."
+    },
+    {
+      "id": "sql-easy-06",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (9),(3),(3),(9),(11)) SELECT MAX(x) FROM t WHERE x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "13"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "17"
+        },
+        {
+          "id": "3",
+          "text": "11"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "15"
+        },
+        {
+          "id": "5",
+          "text": "9"
+        },
+        {
+          "id": "6",
+          "text": "14"
+        },
+        {
+          "id": "7",
+          "text": "12"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 11."
+    },
+    {
+      "id": "sql-easy-07",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (10),(4),(1),(10),(12)) SELECT COUNT(*) FROM t WHERE x >= 4",
+      "options": [
+        {
+          "id": "0",
+          "text": "2"
+        },
+        {
+          "id": "1",
+          "text": "4"
+        },
+        {
+          "id": "2",
+          "text": "7"
+        },
+        {
+          "id": "3",
+          "text": "1"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "11"
+        },
+        {
+          "id": "5",
+          "text": "9"
+        },
+        {
+          "id": "6",
+          "text": "3"
+        },
+        {
+          "id": "7",
+          "text": "13"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 4."
+    },
+    {
+      "id": "sql-easy-08",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (11),(5),(2),(11),(13)) SELECT SUM(x) FROM t WHERE x >= 5",
+      "options": [
+        {
+          "id": "0",
+          "text": "48"
+        },
+        {
+          "id": "1",
+          "text": "40"
+        },
+        {
+          "id": "2",
+          "text": "49"
+        },
+        {
+          "id": "3",
+          "text": "32"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "45"
+        },
+        {
+          "id": "5",
+          "text": "47"
+        },
+        {
+          "id": "6",
+          "text": "42"
+        },
+        {
+          "id": "7",
+          "text": "31"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 40."
+    },
+    {
+      "id": "sql-easy-09",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (12),(2),(3),(12),(14)) SELECT MAX(x) FROM t WHERE x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "21"
+        },
+        {
+          "id": "1",
+          "text": "13"
+        },
+        {
+          "id": "2",
+          "text": "17"
+        },
+        {
+          "id": "3",
+          "text": "14"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "22"
+        },
+        {
+          "id": "5",
+          "text": "11"
+        },
+        {
+          "id": "6",
+          "text": "10"
+        },
+        {
+          "id": "7",
+          "text": "23"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 14."
+    },
+    {
+      "id": "sql-easy-10",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (13),(3),(1),(13),(15)) SELECT COUNT(*) FROM t WHERE x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "4"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "0"
+        },
+        {
+          "id": "3",
+          "text": "1"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "13"
+        },
+        {
+          "id": "5",
+          "text": "2"
+        },
+        {
+          "id": "6",
+          "text": "10"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 4."
+    },
+    {
+      "id": "sql-easy-11",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (14),(4),(2),(14),(16)) SELECT SUM(x) FROM t WHERE x >= 4",
+      "options": [
+        {
+          "id": "0",
+          "text": "51"
+        },
+        {
+          "id": "1",
+          "text": "55"
+        },
+        {
+          "id": "2",
+          "text": "48"
+        },
+        {
+          "id": "3",
+          "text": "52"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "57"
+        },
+        {
+          "id": "5",
+          "text": "40"
+        },
+        {
+          "id": "6",
+          "text": "50"
+        },
+        {
+          "id": "7",
+          "text": "42"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 48."
+    },
+    {
+      "id": "sql-easy-12",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (15),(5),(3),(15),(17)) SELECT MAX(x) FROM t WHERE x >= 5",
+      "options": [
+        {
+          "id": "0",
+          "text": "23"
+        },
+        {
+          "id": "1",
+          "text": "17"
+        },
+        {
+          "id": "2",
+          "text": "20"
+        },
+        {
+          "id": "3",
+          "text": "11"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "16"
+        },
+        {
+          "id": "5",
+          "text": "21"
+        },
+        {
+          "id": "6",
+          "text": "14"
+        },
+        {
+          "id": "7",
+          "text": "15"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 17."
+    },
+    {
+      "id": "sql-easy-13",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (16),(2),(1),(16),(18)) SELECT COUNT(*) FROM t WHERE x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "7"
+        },
+        {
+          "id": "1",
+          "text": "12"
+        },
+        {
+          "id": "2",
+          "text": "4"
+        },
+        {
+          "id": "3",
+          "text": "11"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "2"
+        },
+        {
+          "id": "5",
+          "text": "0"
+        },
+        {
+          "id": "6",
+          "text": "3"
+        },
+        {
+          "id": "7",
+          "text": "9"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 4."
+    },
+    {
+      "id": "sql-easy-14",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (17),(3),(2),(17),(19)) SELECT SUM(x) FROM t WHERE x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "68"
+        },
+        {
+          "id": "1",
+          "text": "65"
+        },
+        {
+          "id": "2",
+          "text": "63"
+        },
+        {
+          "id": "3",
+          "text": "56"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "66"
+        },
+        {
+          "id": "5",
+          "text": "57"
+        },
+        {
+          "id": "6",
+          "text": "43"
+        },
+        {
+          "id": "7",
+          "text": "59"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 56."
+    },
+    {
+      "id": "sql-easy-15",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (18),(4),(3),(18),(20)) SELECT MAX(x) FROM t WHERE x >= 4",
+      "options": [
+        {
+          "id": "0",
+          "text": "21"
+        },
+        {
+          "id": "1",
+          "text": "26"
+        },
+        {
+          "id": "2",
+          "text": "24"
+        },
+        {
+          "id": "3",
+          "text": "20"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "28"
+        },
+        {
+          "id": "5",
+          "text": "15"
+        },
+        {
+          "id": "6",
+          "text": "25"
+        },
+        {
+          "id": "7",
+          "text": "19"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 20."
+    },
+    {
+      "id": "sql-easy-16",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (19),(5),(1),(19),(21)) SELECT COUNT(*) FROM t WHERE x >= 5",
+      "options": [
+        {
+          "id": "0",
+          "text": "1"
+        },
+        {
+          "id": "1",
+          "text": "0"
+        },
+        {
+          "id": "2",
+          "text": "13"
+        },
+        {
+          "id": "3",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "2"
+        },
+        {
+          "id": "5",
+          "text": "9"
+        },
+        {
+          "id": "6",
+          "text": "8"
+        },
+        {
+          "id": "7",
+          "text": "3"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 4."
+    },
+    {
+      "id": "sql-easy-17",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (20),(2),(2),(20),(22)) SELECT SUM(x) FROM t WHERE x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "72"
+        },
+        {
+          "id": "1",
+          "text": "66"
+        },
+        {
+          "id": "2",
+          "text": "57"
+        },
+        {
+          "id": "3",
+          "text": "58"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "69"
+        },
+        {
+          "id": "5",
+          "text": "59"
+        },
+        {
+          "id": "6",
+          "text": "53"
+        },
+        {
+          "id": "7",
+          "text": "75"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 66."
+    },
+    {
+      "id": "sql-easy-18",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (21),(3),(3),(21),(23)) SELECT MAX(x) FROM t WHERE x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "26"
+        },
+        {
+          "id": "1",
+          "text": "28"
+        },
+        {
+          "id": "2",
+          "text": "19"
+        },
+        {
+          "id": "3",
+          "text": "23"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "25"
+        },
+        {
+          "id": "5",
+          "text": "24"
+        },
+        {
+          "id": "6",
+          "text": "30"
+        },
+        {
+          "id": "7",
+          "text": "21"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 23."
+    },
+    {
+      "id": "sql-easy-19",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (22),(4),(1),(22),(24)) SELECT COUNT(*) FROM t WHERE x >= 4",
+      "options": [
+        {
+          "id": "0",
+          "text": "13"
+        },
+        {
+          "id": "1",
+          "text": "4"
+        },
+        {
+          "id": "2",
+          "text": "12"
+        },
+        {
+          "id": "3",
+          "text": "6"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "1"
+        },
+        {
+          "id": "5",
+          "text": "11"
+        },
+        {
+          "id": "6",
+          "text": "5"
+        },
+        {
+          "id": "7",
+          "text": "7"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 4."
+    },
+    {
+      "id": "sql-easy-20",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (23),(5),(2),(23),(25)) SELECT SUM(x) FROM t WHERE x >= 5",
+      "options": [
+        {
+          "id": "0",
+          "text": "81"
+        },
+        {
+          "id": "1",
+          "text": "76"
+        },
+        {
+          "id": "2",
+          "text": "57"
+        },
+        {
+          "id": "3",
+          "text": "84"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "94"
+        },
+        {
+          "id": "5",
+          "text": "86"
+        },
+        {
+          "id": "6",
+          "text": "65"
+        },
+        {
+          "id": "7",
+          "text": "67"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 76."
+    },
+    {
+      "id": "sql-easy-21",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (24),(2),(3),(24),(26)) SELECT MAX(x) FROM t WHERE x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "22"
+        },
+        {
+          "id": "1",
+          "text": "33"
+        },
+        {
+          "id": "2",
+          "text": "30"
+        },
+        {
+          "id": "3",
+          "text": "26"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "29"
+        },
+        {
+          "id": "5",
+          "text": "24"
+        },
+        {
+          "id": "6",
+          "text": "21"
+        },
+        {
+          "id": "7",
+          "text": "20"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 26."
+    },
+    {
+      "id": "sql-easy-22",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (25),(3),(1),(25),(27)) SELECT COUNT(*) FROM t WHERE x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "9"
+        },
+        {
+          "id": "1",
+          "text": "4"
+        },
+        {
+          "id": "2",
+          "text": "2"
+        },
+        {
+          "id": "3",
+          "text": "11"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "10"
+        },
+        {
+          "id": "5",
+          "text": "0"
+        },
+        {
+          "id": "6",
+          "text": "3"
+        },
+        {
+          "id": "7",
+          "text": "1"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 4."
+    },
+    {
+      "id": "sql-easy-23",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (26),(4),(2),(26),(28)) SELECT SUM(x) FROM t WHERE x >= 4",
+      "options": [
+        {
+          "id": "0",
+          "text": "67"
+        },
+        {
+          "id": "1",
+          "text": "95"
+        },
+        {
+          "id": "2",
+          "text": "84"
+        },
+        {
+          "id": "3",
+          "text": "74"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "63"
+        },
+        {
+          "id": "5",
+          "text": "94"
+        },
+        {
+          "id": "6",
+          "text": "93"
+        },
+        {
+          "id": "7",
+          "text": "105"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 84."
+    },
+    {
+      "id": "sql-easy-24",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (27),(5),(3),(27),(29)) SELECT MAX(x) FROM t WHERE x >= 5",
+      "options": [
+        {
+          "id": "0",
+          "text": "25"
+        },
+        {
+          "id": "1",
+          "text": "38"
+        },
+        {
+          "id": "2",
+          "text": "31"
+        },
+        {
+          "id": "3",
+          "text": "29"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "35"
+        },
+        {
+          "id": "5",
+          "text": "22"
+        },
+        {
+          "id": "6",
+          "text": "32"
+        },
+        {
+          "id": "7",
+          "text": "27"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 29."
+    },
+    {
+      "id": "sql-easy-25",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (28),(2),(1),(28),(30)) SELECT COUNT(*) FROM t WHERE x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "4"
+        },
+        {
+          "id": "1",
+          "text": "1"
+        },
+        {
+          "id": "2",
+          "text": "12"
+        },
+        {
+          "id": "3",
+          "text": "6"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9"
+        },
+        {
+          "id": "5",
+          "text": "8"
+        },
+        {
+          "id": "6",
+          "text": "2"
+        },
+        {
+          "id": "7",
+          "text": "5"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 4."
+    },
+    {
+      "id": "sql-easy-26",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (29),(3),(2),(29),(31)) SELECT SUM(x) FROM t WHERE x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "102"
+        },
+        {
+          "id": "1",
+          "text": "112"
+        },
+        {
+          "id": "2",
+          "text": "92"
+        },
+        {
+          "id": "3",
+          "text": "94"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "95"
+        },
+        {
+          "id": "5",
+          "text": "71"
+        },
+        {
+          "id": "6",
+          "text": "83"
+        },
+        {
+          "id": "7",
+          "text": "78"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 92."
+    },
+    {
+      "id": "sql-easy-27",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (30),(4),(3),(30),(32)) SELECT MAX(x) FROM t WHERE x >= 4",
+      "options": [
+        {
+          "id": "0",
+          "text": "34"
+        },
+        {
+          "id": "1",
+          "text": "38"
+        },
+        {
+          "id": "2",
+          "text": "30"
+        },
+        {
+          "id": "3",
+          "text": "32"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "24"
+        },
+        {
+          "id": "5",
+          "text": "25"
+        },
+        {
+          "id": "6",
+          "text": "28"
+        },
+        {
+          "id": "7",
+          "text": "26"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 32."
+    },
+    {
+      "id": "sql-easy-28",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (31),(5),(1),(31),(33)) SELECT COUNT(*) FROM t WHERE x >= 5",
+      "options": [
+        {
+          "id": "0",
+          "text": "0"
+        },
+        {
+          "id": "1",
+          "text": "3"
+        },
+        {
+          "id": "2",
+          "text": "13"
+        },
+        {
+          "id": "3",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "11"
+        },
+        {
+          "id": "5",
+          "text": "2"
+        },
+        {
+          "id": "6",
+          "text": "10"
+        },
+        {
+          "id": "7",
+          "text": "9"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 4."
+    },
+    {
+      "id": "sql-easy-29",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (32),(2),(2),(32),(34)) SELECT SUM(x) FROM t WHERE x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "100"
+        },
+        {
+          "id": "1",
+          "text": "105"
+        },
+        {
+          "id": "2",
+          "text": "107"
+        },
+        {
+          "id": "3",
+          "text": "102"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "104"
+        },
+        {
+          "id": "5",
+          "text": "109"
+        },
+        {
+          "id": "6",
+          "text": "90"
+        },
+        {
+          "id": "7",
+          "text": "79"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 102."
+    },
+    {
+      "id": "sql-easy-30",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (33),(3),(3),(33),(35)) SELECT MAX(x) FROM t WHERE x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "28"
+        },
+        {
+          "id": "1",
+          "text": "33"
+        },
+        {
+          "id": "2",
+          "text": "35"
+        },
+        {
+          "id": "3",
+          "text": "30"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "36"
+        },
+        {
+          "id": "5",
+          "text": "38"
+        },
+        {
+          "id": "6",
+          "text": "27"
+        },
+        {
+          "id": "7",
+          "text": "39"
+        }
+      ],
+      "explanation": "Filtra antes de agregar y conserva las repeticiones. Resultado = 35."
+    }
+  ]
+}

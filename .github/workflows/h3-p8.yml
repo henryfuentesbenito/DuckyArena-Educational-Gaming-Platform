@@ -1,0 +1,55 @@
+name: H3 P8 distributed lab
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'quiz_games/**'
+      - 'config/**'
+      - 'apps/portal/**'
+      - 'docs/production/H3/**'
+      - '.github/workflows/h3-p8.yml'
+      - 'requirements*.txt'
+permissions:
+  contents: read
+jobs:
+  distributed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: p8_lab_ci
+          POSTGRES_USER: p8_ci
+          POSTGRES_PASSWORD: p8_ephemeral
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U p8_ci -d p8_lab_ci" --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      POSTGRES_DB: p8_lab_ci
+      POSTGRES_USER: p8_ci
+      POSTGRES_PASSWORD: p8_ephemeral
+      POSTGRES_HOST: 127.0.0.1
+      P8_ENABLED: '1'
+      P8_REDIS_URL: redis://127.0.0.1:6379/0
+      DJANGO_SETTINGS_MODULE: config.settings_p8_distributed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-production.txt -r requirements-p8-test.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check quiz_games/static/quiz_games/p8/game.js
+      - run: node --check quiz_games/static/quiz_games/p8/arena.js
+      - run: node --test quiz_games/test_p8_v24.cjs
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py migrate --noinput
+      - run: python manage.py test quiz_games.test_p8_v2 quiz_games.test_p8 quiz_games.test_p8_distributed quiz_games.test_p8_v21 quiz_games.test_p8_v22 quiz_games.test_p8_v23 quiz_games.test_p8_v24 -v 2 --noinput
+      - run: python manage.py test quiz_games.p8_load -v 1 --noinput

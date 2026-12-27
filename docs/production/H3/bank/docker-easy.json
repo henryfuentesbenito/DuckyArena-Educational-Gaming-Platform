@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "docker",
+  "difficulty": "easy",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "docker-easy-01",
+      "type": "single_choice",
+      "statement": "¿Qué puerto se usa en el host?",
+      "code": "docker run -p 127.0.0.1:8004:80 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "8004"
+        },
+        {
+          "id": "1",
+          "text": "6572"
+        },
+        {
+          "id": "2",
+          "text": "7203"
+        },
+        {
+          "id": "3",
+          "text": "8803"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8954"
+        },
+        {
+          "id": "5",
+          "text": "8077"
+        },
+        {
+          "id": "6",
+          "text": "7395"
+        },
+        {
+          "id": "7",
+          "text": "9131"
+        }
+      ],
+      "explanation": "El puerto del host precede al del contenedor. Resultado = 8004."
+    },
+    {
+      "id": "docker-easy-02",
+      "type": "single_choice",
+      "statement": "¿Qué puerto recibe la conexión dentro del contenedor?",
+      "code": "docker run -p 9000:5005 api",
+      "options": [
+        {
+          "id": "0",
+          "text": "4030"
+        },
+        {
+          "id": "1",
+          "text": "3883"
+        },
+        {
+          "id": "2",
+          "text": "5005"
+        },
+        {
+          "id": "3",
+          "text": "5350"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "3826"
+        },
+        {
+          "id": "5",
+          "text": "5103"
+        },
+        {
+          "id": "6",
+          "text": "4626"
+        },
+        {
+          "id": "7",
+          "text": "6125"
+        }
+      ],
+      "explanation": "El último número es el puerto interno. Resultado = 5005."
+    },
+    {
+      "id": "docker-easy-03",
+      "type": "single_choice",
+      "statement": "¿Cuántas instancias de web solicita el comando?",
+      "code": "docker compose up --scale web=6",
+      "options": [
+        {
+          "id": "0",
+          "text": "3"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "2"
+        },
+        {
+          "id": "3",
+          "text": "15"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "14"
+        },
+        {
+          "id": "5",
+          "text": "5"
+        },
+        {
+          "id": "6",
+          "text": "12"
+        },
+        {
+          "id": "7",
+          "text": "0"
+        }
+      ],
+      "explanation": "El valor tras web= fija las réplicas. Resultado = 6."
+    },
+    {
+      "id": "docker-easy-04",
+      "type": "single_choice",
+      "statement": "¿Qué puerto se usa en el host?",
+      "code": "docker run -p 127.0.0.1:8007:80 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "8468"
+        },
+        {
+          "id": "1",
+          "text": "9594"
+        },
+        {
+          "id": "2",
+          "text": "8007"
+        },
+        {
+          "id": "3",
+          "text": "9518"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9552"
+        },
+        {
+          "id": "5",
+          "text": "8549"
+        },
+        {
+          "id": "6",
+          "text": "8563"
+        },
+        {
+          "id": "7",
+          "text": "9491"
+        }
+      ],
+      "explanation": "El puerto del host precede al del contenedor. Resultado = 8007."
+    },
+    {
+      "id": "docker-easy-05",
+      "type": "single_choice",
+      "statement": "¿Qué puerto recibe la conexión dentro del contenedor?",
+      "code": "docker run -p 9000:5008 api",
+      "options": [
+        {
+          "id": "0",
+          "text": "5888"
+        },
+        {
+          "id": "1",
+          "text": "5008"
+        },
+        {
+          "id": "2",
+          "text": "5924"
+        },
+        {
+          "id": "3",
+          "text": "4955"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "5473"
+        },
+        {
+          "id": "5",
+          "text": "4057"
+        },
+        {
+          "id": "6",
+          "text": "4722"
+        },
+        {
+          "id": "7",
+          "text": "3973"
+        }
+      ],
+      "explanation": "El último número es el puerto interno. Resultado = 5008."
+    },
+    {
+      "id": "docker-easy-06",
+      "type": "single_choice",
+      "statement": "¿Cuántas instancias de web solicita el comando?",
+      "code": "docker compose up --scale web=9",
+      "options": [
+        {
+          "id": "0",
+          "text": "14"
+        },
+        {
+          "id": "1",
+          "text": "7"
+        },
+        {
+          "id": "2",
+          "text": "15"
+        },
+        {
+          "id": "3",
+          "text": "9"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8"
+        },
+        {
+          "id": "5",
+          "text": "5"
+        },
+        {
+          "id": "6",
+          "text": "11"
+        },
+        {
+          "id": "7",
+          "text": "12"
+        }
+      ],
+      "explanation": "El valor tras web= fija las réplicas. Resultado = 9."
+    },
+    {
+      "id": "docker-easy-07",
+      "type": "single_choice",
+      "statement": "¿Qué puerto se usa en el host?",
+      "code": "docker run -p 127.0.0.1:8010:80 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "9017"
+        },
+        {
+          "id": "1",
+          "text": "7963"
+        },
+        {
+          "id": "2",
+          "text": "8010"
+        },
+        {
+          "id": "3",
+          "text": "8381"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9553"
+        },
+        {
+          "id": "5",
+          "text": "8255"
+        },
+        {
+          "id": "6",
+          "text": "9284"
+        },
+        {
+          "id": "7",
+          "text": "9863"
+        }
+      ],
+      "explanation": "El puerto del host precede al del contenedor. Resultado = 8010."
+    },
+    {
+      "id": "docker-easy-08",
+      "type": "single_choice",
+      "statement": "¿Qué puerto recibe la conexión dentro del contenedor?",
+      "code": "docker run -p 9000:5011 api",
+      "options": [
+        {
+          "id": "0",
+          "text": "5011"
+        },
+        {
+          "id": "1",
+          "text": "5865"
+        },
+        {
+          "id": "2",
+          "text": "6137"
+        },
+        {
+          "id": "3",
+          "text": "3945"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "4871"
+        },
+        {
+          "id": "5",
+          "text": "4673"
+        },
+        {
+          "id": "6",
+          "text": "4278"
+        },
+        {
+          "id": "7",
+          "text": "5687"
+        }
+      ],
+      "explanation": "El último número es el puerto interno. Resultado = 5011."
+    },
+    {
+      "id": "docker-easy-09",
+      "type": "single_choice",
+      "statement": "¿Cuántas instancias de web solicita el comando?",
+      "code": "docker compose up --scale web=12",
+      "options": [
+        {
+          "id": "0",
+          "text": "18"
+        },
+        {
+          "id": "1",
+          "text": "17"
+        },
+        {
+          "id": "2",
+          "text": "12"
+        },
+        {
+          "id": "3",
+          "text": "21"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "19"
+        },
+        {
+          "id": "5",
+          "text": "11"
+        },
+        {
+          "id": "6",
+          "text": "8"
+        },
+        {
+          "id": "7",
+          "text": "20"
+        }
+      ],
+      "explanation": "El valor tras web= fija las réplicas. Resultado = 12."
+    },
+    {
+      "id": "docker-easy-10",
+      "type": "single_choice",
+      "statement": "¿Qué puerto se usa en el host?",
+      "code": "docker run -p 127.0.0.1:8013:80 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "8638"
+        },
+        {
+          "id": "1",
+          "text": "6699"
+        },
+        {
+          "id": "2",
+          "text": "9885"
+        },
+        {
+          "id": "3",
+          "text": "8013"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9148"
+        },
+        {
+          "id": "5",
+          "text": "9006"
+        },
+        {
+          "id": "6",
+          "text": "7452"
+        },
+        {
+          "id": "7",
+          "text": "9970"
+        }
+      ],
+      "explanation": "El puerto del host precede al del contenedor. Resultado = 8013."
+    },
+    {
+      "id": "docker-easy-11",
+      "type": "single_choice",
+      "statement": "¿Qué puerto recibe la conexión dentro del contenedor?",
+      "code": "docker run -p 9000:5014 api",
+      "options": [
+        {
+          "id": "0",
+          "text": "5075"
+        },
+        {
+          "id": "1",
+          "text": "4363"
+        },
+        {
+          "id": "2",
+          "text": "4266"
+        },
+        {
+          "id": "3",
+          "text": "5014"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "5696"
+        },
+        {
+          "id": "5",
+          "text": "5820"
+        },
+        {
+          "id": "6",
+          "text": "4471"
+        },
+        {
+          "id": "7",
+          "text": "4464"
+        }
+      ],
+      "explanation": "El último número es el puerto interno. Resultado = 5014."
+    },
+    {
+      "id": "docker-easy-12",
+      "type": "single_choice",
+      "statement": "¿Cuántas instancias de web solicita el comando?",
+      "code": "docker compose up --scale web=15",
+      "options": [
+        {
+          "id": "0",
+          "text": "15"
+        },
+        {
+          "id": "1",
+          "text": "22"
+        },
+        {
+          "id": "2",
+          "text": "10"
+        },
+        {
+          "id": "3",
+          "text": "12"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "24"
+        },
+        {
+          "id": "5",
+          "text": "17"
+        },
+        {
+          "id": "6",
+          "text": "20"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "El valor tras web= fija las réplicas. Resultado = 15."
+    },
+    {
+      "id": "docker-easy-13",
+      "type": "single_choice",
+      "statement": "¿Qué puerto se usa en el host?",
+      "code": "docker run -p 127.0.0.1:8016:80 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "8417"
+        },
+        {
+          "id": "1",
+          "text": "9096"
+        },
+        {
+          "id": "2",
+          "text": "8016"
+        },
+        {
+          "id": "3",
+          "text": "7192"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "6919"
+        },
+        {
+          "id": "5",
+          "text": "6273"
+        },
+        {
+          "id": "6",
+          "text": "8622"
+        },
+        {
+          "id": "7",
+          "text": "9342"
+        }
+      ],
+      "explanation": "El puerto del host precede al del contenedor. Resultado = 8016."
+    },
+    {
+      "id": "docker-easy-14",
+      "type": "single_choice",
+      "statement": "¿Qué puerto recibe la conexión dentro del contenedor?",
+      "code": "docker run -p 9000:5017 api",
+      "options": [
+        {
+          "id": "0",
+          "text": "6220"
+        },
+        {
+          "id": "1",
+          "text": "5017"
+        },
+        {
+          "id": "2",
+          "text": "5208"
+        },
+        {
+          "id": "3",
+          "text": "5255"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "4689"
+        },
+        {
+          "id": "5",
+          "text": "5721"
+        },
+        {
+          "id": "6",
+          "text": "5785"
+        },
+        {
+          "id": "7",
+          "text": "5338"
+        }
+      ],
+      "explanation": "El último número es el puerto interno. Resultado = 5017."
+    },
+    {
+      "id": "docker-easy-15",
+      "type": "single_choice",
+      "statement": "¿Cuántas instancias de web solicita el comando?",
+      "code": "docker compose up --scale web=18",
+      "options": [
+        {
+          "id": "0",
+          "text": "16"
+        },
+        {
+          "id": "1",
+          "text": "23"
+        },
+        {
+          "id": "2",
+          "text": "18"
+        },
+        {
+          "id": "3",
+          "text": "19"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "24"
+        },
+        {
+          "id": "5",
+          "text": "26"
+        },
+        {
+          "id": "6",
+          "text": "21"
+        },
+        {
+          "id": "7",
+          "text": "20"
+        }
+      ],
+      "explanation": "El valor tras web= fija las réplicas. Resultado = 18."
+    },
+    {
+      "id": "docker-easy-16",
+      "type": "single_choice",
+      "statement": "¿Qué puerto se usa en el host?",
+      "code": "docker run -p 127.0.0.1:8019:80 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "8833"
+        },
+        {
+          "id": "1",
+          "text": "8019"
+        },
+        {
+          "id": "2",
+          "text": "7910"
+        },
+        {
+          "id": "3",
+          "text": "6540"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "7518"
+        },
+        {
+          "id": "5",
+          "text": "7902"
+        },
+        {
+          "id": "6",
+          "text": "6211"
+        },
+        {
+          "id": "7",
+          "text": "6119"
+        }
+      ],
+      "explanation": "El puerto del host precede al del contenedor. Resultado = 8019."
+    },
+    {
+      "id": "docker-easy-17",
+      "type": "single_choice",
+      "statement": "¿Qué puerto recibe la conexión dentro del contenedor?",
+      "code": "docker run -p 9000:5020 api",
+      "options": [
+        {
+          "id": "0",
+          "text": "4778"
+        },
+        {
+          "id": "1",
+          "text": "5020"
+        },
+        {
+          "id": "2",
+          "text": "3815"
+        },
+        {
+          "id": "3",
+          "text": "4689"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "4714"
+        },
+        {
+          "id": "5",
+          "text": "5694"
+        },
+        {
+          "id": "6",
+          "text": "5826"
+        },
+        {
+          "id": "7",
+          "text": "6152"
+        }
+      ],
+      "explanation": "El último número es el puerto interno. Resultado = 5020."
+    },
+    {
+      "id": "docker-easy-18",
+      "type": "single_choice",
+      "statement": "¿Cuántas instancias de web solicita el comando?",
+      "code": "docker compose up --scale web=21",
+      "options": [
+        {
+          "id": "0",
+          "text": "17"
+        },
+        {
+          "id": "1",
+          "text": "26"
+        },
+        {
+          "id": "2",
+          "text": "21"
+        },
+        {
+          "id": "3",
+          "text": "19"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "27"
+        },
+        {
+          "id": "5",
+          "text": "28"
+        },
+        {
+          "id": "6",
+          "text": "24"
+        },
+        {
+          "id": "7",
+          "text": "18"
+        }
+      ],
+      "explanation": "El valor tras web= fija las réplicas. Resultado = 21."
+    },
+    {
+      "id": "docker-easy-19",
+      "type": "single_choice",
+      "statement": "¿Qué puerto se usa en el host?",
+      "code": "docker run -p 127.0.0.1:8022:80 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "8148"
+        },
+        {
+          "id": "1",
+          "text": "9707"
+        },
+        {
+          "id": "2",
+          "text": "9117"
+        },
+        {
+          "id": "3",
+          "text": "8022"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "6194"
+        },
+        {
+          "id": "5",
+          "text": "7705"
+        },
+        {
+          "id": "6",
+          "text": "9051"
+        },
+        {
+          "id": "7",
+          "text": "9533"
+        }
+      ],
+      "explanation": "El puerto del host precede al del contenedor. Resultado = 8022."
+    },
+    {
+      "id": "docker-easy-20",
+      "type": "single_choice",
+      "statement": "¿Qué puerto recibe la conexión dentro del contenedor?",
+      "code": "docker run -p 9000:5023 api",
+      "options": [
+        {
+          "id": "0",
+          "text": "6177"
+        },
+        {
+          "id": "1",
+          "text": "4309"
+        },
+        {
+          "id": "2",
+          "text": "5023"
+        },
+        {
+          "id": "3",
+          "text": "5853"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "5239"
+        },
+        {
+          "id": "5",
+          "text": "5818"
+        },
+        {
+          "id": "6",
+          "text": "4007"
+        },
+        {
+          "id": "7",
+          "text": "5699"
+        }
+      ],
+      "explanation": "El último número es el puerto interno. Resultado = 5023."
+    },
+    {
+      "id": "docker-easy-21",
+      "type": "single_choice",
+      "statement": "¿Cuántas instancias de web solicita el comando?",
+      "code": "docker compose up --scale web=24",
+      "options": [
+        {
+          "id": "0",
+          "text": "28"
+        },
+        {
+          "id": "1",
+          "text": "22"
+        },
+        {
+          "id": "2",
+          "text": "24"
+        },
+        {
+          "id": "3",
+          "text": "19"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "23"
+        },
+        {
+          "id": "5",
+          "text": "32"
+        },
+        {
+          "id": "6",
+          "text": "33"
+        },
+        {
+          "id": "7",
+          "text": "29"
+        }
+      ],
+      "explanation": "El valor tras web= fija las réplicas. Resultado = 24."
+    },
+    {
+      "id": "docker-easy-22",
+      "type": "single_choice",
+      "statement": "¿Qué puerto se usa en el host?",
+      "code": "docker run -p 127.0.0.1:8025:80 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "8905"
+        },
+        {
+          "id": "1",
+          "text": "6409"
+        },
+        {
+          "id": "2",
+          "text": "9400"
+        },
+        {
+          "id": "3",
+          "text": "8025"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9635"
+        },
+        {
+          "id": "5",
+          "text": "9480"
+        },
+        {
+          "id": "6",
+          "text": "7951"
+        },
+        {
+          "id": "7",
+          "text": "7640"
+        }
+      ],
+      "explanation": "El puerto del host precede al del contenedor. Resultado = 8025."
+    },
+    {
+      "id": "docker-easy-23",
+      "type": "single_choice",
+      "statement": "¿Qué puerto recibe la conexión dentro del contenedor?",
+      "code": "docker run -p 9000:5026 api",
+      "options": [
+        {
+          "id": "0",
+          "text": "4008"
+        },
+        {
+          "id": "1",
+          "text": "4236"
+        },
+        {
+          "id": "2",
+          "text": "5026"
+        },
+        {
+          "id": "3",
+          "text": "4397"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "5376"
+        },
+        {
+          "id": "5",
+          "text": "4814"
+        },
+        {
+          "id": "6",
+          "text": "6234"
+        },
+        {
+          "id": "7",
+          "text": "5179"
+        }
+      ],
+      "explanation": "El último número es el puerto interno. Resultado = 5026."
+    },
+    {
+      "id": "docker-easy-24",
+      "type": "single_choice",
+      "statement": "¿Cuántas instancias de web solicita el comando?",
+      "code": "docker compose up --scale web=27",
+      "options": [
+        {
+          "id": "0",
+          "text": "21"
+        },
+        {
+          "id": "1",
+          "text": "27"
+        },
+        {
+          "id": "2",
+          "text": "23"
+        },
+        {
+          "id": "3",
+          "text": "35"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "31"
+        },
+        {
+          "id": "5",
+          "text": "36"
+        },
+        {
+          "id": "6",
+          "text": "25"
+        },
+        {
+          "id": "7",
+          "text": "29"
+        }
+      ],
+      "explanation": "El valor tras web= fija las réplicas. Resultado = 27."
+    },
+    {
+      "id": "docker-easy-25",
+      "type": "single_choice",
+      "statement": "¿Qué puerto se usa en el host?",
+      "code": "docker run -p 127.0.0.1:8028:80 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "9618"
+        },
+        {
+          "id": "1",
+          "text": "8028"
+        },
+        {
+          "id": "2",
+          "text": "9738"
+        },
+        {
+          "id": "3",
+          "text": "7843"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "9704"
+        },
+        {
+          "id": "5",
+          "text": "7277"
+        },
+        {
+          "id": "6",
+          "text": "10025"
+        },
+        {
+          "id": "7",
+          "text": "8022"
+        }
+      ],
+      "explanation": "El puerto del host precede al del contenedor. Resultado = 8028."
+    },
+    {
+      "id": "docker-easy-26",
+      "type": "single_choice",
+      "statement": "¿Qué puerto recibe la conexión dentro del contenedor?",
+      "code": "docker run -p 9000:5029 api",
+      "options": [
+        {
+          "id": "0",
+          "text": "5029"
+        },
+        {
+          "id": "1",
+          "text": "6170"
+        },
+        {
+          "id": "2",
+          "text": "4766"
+        },
+        {
+          "id": "3",
+          "text": "5543"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "5468"
+        },
+        {
+          "id": "5",
+          "text": "4241"
+        },
+        {
+          "id": "6",
+          "text": "4190"
+        },
+        {
+          "id": "7",
+          "text": "5857"
+        }
+      ],
+      "explanation": "El último número es el puerto interno. Resultado = 5029."
+    },
+    {
+      "id": "docker-easy-27",
+      "type": "single_choice",
+      "statement": "¿Cuántas instancias de web solicita el comando?",
+      "code": "docker compose up --scale web=30",
+      "options": [
+        {
+          "id": "0",
+          "text": "37"
+        },
+        {
+          "id": "1",
+          "text": "33"
+        },
+        {
+          "id": "2",
+          "text": "30"
+        },
+        {
+          "id": "3",
+          "text": "26"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "31"
+        },
+        {
+          "id": "5",
+          "text": "35"
+        },
+        {
+          "id": "6",
+          "text": "39"
+        },
+        {
+          "id": "7",
+          "text": "34"
+        }
+      ],
+      "explanation": "El valor tras web= fija las réplicas. Resultado = 30."
+    },
+    {
+      "id": "docker-easy-28",
+      "type": "single_choice",
+      "statement": "¿Qué puerto se usa en el host?",
+      "code": "docker run -p 127.0.0.1:8031:80 web",
+      "options": [
+        {
+          "id": "0",
+          "text": "6176"
+        },
+        {
+          "id": "1",
+          "text": "7894"
+        },
+        {
+          "id": "2",
+          "text": "8927"
+        },
+        {
+          "id": "3",
+          "text": "8031"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "8893"
+        },
+        {
+          "id": "5",
+          "text": "7171"
+        },
+        {
+          "id": "6",
+          "text": "8238"
+        },
+        {
+          "id": "7",
+          "text": "7095"
+        }
+      ],
+      "explanation": "El puerto del host precede al del contenedor. Resultado = 8031."
+    },
+    {
+      "id": "docker-easy-29",
+      "type": "single_choice",
+      "statement": "¿Qué puerto recibe la conexión dentro del contenedor?",
+      "code": "docker run -p 9000:5032 api",
+      "options": [
+        {
+          "id": "0",
+          "text": "5032"
+        },
+        {
+          "id": "1",
+          "text": "4295"
+        },
+        {
+          "id": "2",
+          "text": "5109"
+        },
+        {
+          "id": "3",
+          "text": "4800"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "4354"
+        },
+        {
+          "id": "5",
+          "text": "4530"
+        },
+        {
+          "id": "6",
+          "text": "4320"
+        },
+        {
+          "id": "7",
+          "text": "4169"
+        }
+      ],
+      "explanation": "El último número es el puerto interno. Resultado = 5032."
+    },
+    {
+      "id": "docker-easy-30",
+      "type": "single_choice",
+      "statement": "¿Cuántas instancias de web solicita el comando?",
+      "code": "docker compose up --scale web=33",
+      "options": [
+        {
+          "id": "0",
+          "text": "36"
+        },
+        {
+          "id": "1",
+          "text": "26"
+        },
+        {
+          "id": "2",
+          "text": "32"
+        },
+        {
+          "id": "3",
+          "text": "33"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "27"
+        },
+        {
+          "id": "5",
+          "text": "40"
+        },
+        {
+          "id": "6",
+          "text": "30"
+        },
+        {
+          "id": "7",
+          "text": "25"
+        }
+      ],
+      "explanation": "El valor tras web= fija las réplicas. Resultado = 33."
+    }
+  ]
+}

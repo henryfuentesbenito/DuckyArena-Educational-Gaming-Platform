@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "technology": "sql",
+  "difficulty": "hard",
+  "question_count": 30,
+  "questions": [
+    {
+      "id": "sql-hard-01",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (4),(2),(1),(4),(6)) SELECT COUNT(*) FROM t JOIN t u ON t.x > u.x AND u.x >= 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "11"
+        },
+        {
+          "id": "1",
+          "text": "7"
+        },
+        {
+          "id": "2",
+          "text": "9"
+        },
+        {
+          "id": "3",
+          "text": "17"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "14"
+        },
+        {
+          "id": "5",
+          "text": "18"
+        },
+        {
+          "id": "6",
+          "text": "3"
+        },
+        {
+          "id": "7",
+          "text": "6"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 9."
+    },
+    {
+      "id": "sql-hard-02",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (5),(3),(2),(5),(7)) SELECT SUM(t.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "43"
+        },
+        {
+          "id": "1",
+          "text": "59"
+        },
+        {
+          "id": "2",
+          "text": "51"
+        },
+        {
+          "id": "3",
+          "text": "55"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "52"
+        },
+        {
+          "id": "5",
+          "text": "57"
+        },
+        {
+          "id": "6",
+          "text": "44"
+        },
+        {
+          "id": "7",
+          "text": "41"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 51."
+    },
+    {
+      "id": "sql-hard-03",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (6),(4),(3),(6),(8)) SELECT MAX(t.x+u.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "23"
+        },
+        {
+          "id": "1",
+          "text": "11"
+        },
+        {
+          "id": "2",
+          "text": "14"
+        },
+        {
+          "id": "3",
+          "text": "18"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "17"
+        },
+        {
+          "id": "5",
+          "text": "12"
+        },
+        {
+          "id": "6",
+          "text": "13"
+        },
+        {
+          "id": "7",
+          "text": "21"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 14."
+    },
+    {
+      "id": "sql-hard-04",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (7),(5),(1),(7),(9)) SELECT COUNT(*) FROM t JOIN t u ON t.x > u.x AND u.x >= 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "13"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "17"
+        },
+        {
+          "id": "3",
+          "text": "14"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "16"
+        },
+        {
+          "id": "5",
+          "text": "18"
+        },
+        {
+          "id": "6",
+          "text": "6"
+        },
+        {
+          "id": "7",
+          "text": "8"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 9."
+    },
+    {
+      "id": "sql-hard-05",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (8),(2),(2),(8),(10)) SELECT SUM(t.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "72"
+        },
+        {
+          "id": "1",
+          "text": "62"
+        },
+        {
+          "id": "2",
+          "text": "87"
+        },
+        {
+          "id": "3",
+          "text": "61"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "73"
+        },
+        {
+          "id": "5",
+          "text": "80"
+        },
+        {
+          "id": "6",
+          "text": "65"
+        },
+        {
+          "id": "7",
+          "text": "81"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 72."
+    },
+    {
+      "id": "sql-hard-06",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (9),(3),(3),(9),(11)) SELECT MAX(t.x+u.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "20"
+        },
+        {
+          "id": "1",
+          "text": "15"
+        },
+        {
+          "id": "2",
+          "text": "26"
+        },
+        {
+          "id": "3",
+          "text": "17"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "19"
+        },
+        {
+          "id": "5",
+          "text": "21"
+        },
+        {
+          "id": "6",
+          "text": "28"
+        },
+        {
+          "id": "7",
+          "text": "27"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 20."
+    },
+    {
+      "id": "sql-hard-07",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (10),(4),(1),(10),(12)) SELECT COUNT(*) FROM t JOIN t u ON t.x > u.x AND u.x >= 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "5"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "8"
+        },
+        {
+          "id": "3",
+          "text": "14"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "7"
+        },
+        {
+          "id": "5",
+          "text": "13"
+        },
+        {
+          "id": "6",
+          "text": "17"
+        },
+        {
+          "id": "7",
+          "text": "16"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 9."
+    },
+    {
+      "id": "sql-hard-08",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (11),(5),(2),(11),(13)) SELECT SUM(t.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "101"
+        },
+        {
+          "id": "1",
+          "text": "102"
+        },
+        {
+          "id": "2",
+          "text": "80"
+        },
+        {
+          "id": "3",
+          "text": "97"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "119"
+        },
+        {
+          "id": "5",
+          "text": "100"
+        },
+        {
+          "id": "6",
+          "text": "116"
+        },
+        {
+          "id": "7",
+          "text": "83"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 101."
+    },
+    {
+      "id": "sql-hard-09",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (12),(2),(3),(12),(14)) SELECT MAX(t.x+u.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "26"
+        },
+        {
+          "id": "1",
+          "text": "25"
+        },
+        {
+          "id": "2",
+          "text": "29"
+        },
+        {
+          "id": "3",
+          "text": "35"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "33"
+        },
+        {
+          "id": "5",
+          "text": "30"
+        },
+        {
+          "id": "6",
+          "text": "32"
+        },
+        {
+          "id": "7",
+          "text": "23"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 26."
+    },
+    {
+      "id": "sql-hard-10",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (13),(3),(1),(13),(15)) SELECT COUNT(*) FROM t JOIN t u ON t.x > u.x AND u.x >= 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "17"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "18"
+        },
+        {
+          "id": "3",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "14"
+        },
+        {
+          "id": "5",
+          "text": "8"
+        },
+        {
+          "id": "6",
+          "text": "10"
+        },
+        {
+          "id": "7",
+          "text": "15"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 9."
+    },
+    {
+      "id": "sql-hard-11",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (14),(4),(2),(14),(16)) SELECT SUM(t.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "108"
+        },
+        {
+          "id": "1",
+          "text": "135"
+        },
+        {
+          "id": "2",
+          "text": "124"
+        },
+        {
+          "id": "3",
+          "text": "143"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "152"
+        },
+        {
+          "id": "5",
+          "text": "127"
+        },
+        {
+          "id": "6",
+          "text": "133"
+        },
+        {
+          "id": "7",
+          "text": "150"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 124."
+    },
+    {
+      "id": "sql-hard-12",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (15),(5),(3),(15),(17)) SELECT MAX(t.x+u.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "25"
+        },
+        {
+          "id": "1",
+          "text": "33"
+        },
+        {
+          "id": "2",
+          "text": "32"
+        },
+        {
+          "id": "3",
+          "text": "35"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "24"
+        },
+        {
+          "id": "5",
+          "text": "36"
+        },
+        {
+          "id": "6",
+          "text": "30"
+        },
+        {
+          "id": "7",
+          "text": "28"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 32."
+    },
+    {
+      "id": "sql-hard-13",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (16),(2),(1),(16),(18)) SELECT COUNT(*) FROM t JOIN t u ON t.x > u.x AND u.x >= 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "8"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "6"
+        },
+        {
+          "id": "3",
+          "text": "7"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "10"
+        },
+        {
+          "id": "5",
+          "text": "3"
+        },
+        {
+          "id": "6",
+          "text": "15"
+        },
+        {
+          "id": "7",
+          "text": "13"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 9."
+    },
+    {
+      "id": "sql-hard-14",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (17),(3),(2),(17),(19)) SELECT SUM(t.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "182"
+        },
+        {
+          "id": "1",
+          "text": "147"
+        },
+        {
+          "id": "2",
+          "text": "120"
+        },
+        {
+          "id": "3",
+          "text": "162"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "123"
+        },
+        {
+          "id": "5",
+          "text": "114"
+        },
+        {
+          "id": "6",
+          "text": "131"
+        },
+        {
+          "id": "7",
+          "text": "138"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 147."
+    },
+    {
+      "id": "sql-hard-15",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (18),(4),(3),(18),(20)) SELECT MAX(t.x+u.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "34"
+        },
+        {
+          "id": "1",
+          "text": "42"
+        },
+        {
+          "id": "2",
+          "text": "38"
+        },
+        {
+          "id": "3",
+          "text": "47"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "39"
+        },
+        {
+          "id": "5",
+          "text": "35"
+        },
+        {
+          "id": "6",
+          "text": "32"
+        },
+        {
+          "id": "7",
+          "text": "37"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 38."
+    },
+    {
+      "id": "sql-hard-16",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (19),(5),(1),(19),(21)) SELECT COUNT(*) FROM t JOIN t u ON t.x > u.x AND u.x >= 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "4"
+        },
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "9"
+        },
+        {
+          "id": "3",
+          "text": "16"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "10"
+        },
+        {
+          "id": "5",
+          "text": "12"
+        },
+        {
+          "id": "6",
+          "text": "5"
+        },
+        {
+          "id": "7",
+          "text": "15"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 9."
+    },
+    {
+      "id": "sql-hard-17",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (20),(2),(2),(20),(22)) SELECT SUM(t.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "135"
+        },
+        {
+          "id": "1",
+          "text": "184"
+        },
+        {
+          "id": "2",
+          "text": "168"
+        },
+        {
+          "id": "3",
+          "text": "178"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "198"
+        },
+        {
+          "id": "5",
+          "text": "157"
+        },
+        {
+          "id": "6",
+          "text": "146"
+        },
+        {
+          "id": "7",
+          "text": "160"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 168."
+    },
+    {
+      "id": "sql-hard-18",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (21),(3),(3),(21),(23)) SELECT MAX(t.x+u.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "44"
+        },
+        {
+          "id": "1",
+          "text": "39"
+        },
+        {
+          "id": "2",
+          "text": "34"
+        },
+        {
+          "id": "3",
+          "text": "37"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "52"
+        },
+        {
+          "id": "5",
+          "text": "46"
+        },
+        {
+          "id": "6",
+          "text": "53"
+        },
+        {
+          "id": "7",
+          "text": "33"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 44."
+    },
+    {
+      "id": "sql-hard-19",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (22),(4),(1),(22),(24)) SELECT COUNT(*) FROM t JOIN t u ON t.x > u.x AND u.x >= 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "16"
+        },
+        {
+          "id": "1",
+          "text": "7"
+        },
+        {
+          "id": "2",
+          "text": "9"
+        },
+        {
+          "id": "3",
+          "text": "8"
+        }
+      ],
+      "correct_option_id": "2",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "10"
+        },
+        {
+          "id": "5",
+          "text": "4"
+        },
+        {
+          "id": "6",
+          "text": "12"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 9."
+    },
+    {
+      "id": "sql-hard-20",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (23),(5),(2),(23),(25)) SELECT SUM(t.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "213"
+        },
+        {
+          "id": "1",
+          "text": "203"
+        },
+        {
+          "id": "2",
+          "text": "166"
+        },
+        {
+          "id": "3",
+          "text": "197"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "164"
+        },
+        {
+          "id": "5",
+          "text": "177"
+        },
+        {
+          "id": "6",
+          "text": "214"
+        },
+        {
+          "id": "7",
+          "text": "173"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 197."
+    },
+    {
+      "id": "sql-hard-21",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (24),(2),(3),(24),(26)) SELECT MAX(t.x+u.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "51"
+        },
+        {
+          "id": "1",
+          "text": "50"
+        },
+        {
+          "id": "2",
+          "text": "38"
+        },
+        {
+          "id": "3",
+          "text": "53"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "54"
+        },
+        {
+          "id": "5",
+          "text": "39"
+        },
+        {
+          "id": "6",
+          "text": "59"
+        },
+        {
+          "id": "7",
+          "text": "41"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 50."
+    },
+    {
+      "id": "sql-hard-22",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (25),(3),(1),(25),(27)) SELECT COUNT(*) FROM t JOIN t u ON t.x > u.x AND u.x >= 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "9"
+        },
+        {
+          "id": "1",
+          "text": "17"
+        },
+        {
+          "id": "2",
+          "text": "6"
+        },
+        {
+          "id": "3",
+          "text": "13"
+        }
+      ],
+      "correct_option_id": "0",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "12"
+        },
+        {
+          "id": "5",
+          "text": "16"
+        },
+        {
+          "id": "6",
+          "text": "10"
+        },
+        {
+          "id": "7",
+          "text": "11"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 9."
+    },
+    {
+      "id": "sql-hard-23",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (26),(4),(2),(26),(28)) SELECT SUM(t.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "178"
+        },
+        {
+          "id": "1",
+          "text": "166"
+        },
+        {
+          "id": "2",
+          "text": "189"
+        },
+        {
+          "id": "3",
+          "text": "220"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "202"
+        },
+        {
+          "id": "5",
+          "text": "263"
+        },
+        {
+          "id": "6",
+          "text": "196"
+        },
+        {
+          "id": "7",
+          "text": "242"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 220."
+    },
+    {
+      "id": "sql-hard-24",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (27),(5),(3),(27),(29)) SELECT MAX(t.x+u.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "68"
+        },
+        {
+          "id": "1",
+          "text": "43"
+        },
+        {
+          "id": "2",
+          "text": "55"
+        },
+        {
+          "id": "3",
+          "text": "56"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "53"
+        },
+        {
+          "id": "5",
+          "text": "49"
+        },
+        {
+          "id": "6",
+          "text": "50"
+        },
+        {
+          "id": "7",
+          "text": "67"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 56."
+    },
+    {
+      "id": "sql-hard-25",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (28),(2),(1),(28),(30)) SELECT COUNT(*) FROM t JOIN t u ON t.x > u.x AND u.x >= 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "14"
+        },
+        {
+          "id": "1",
+          "text": "13"
+        },
+        {
+          "id": "2",
+          "text": "12"
+        },
+        {
+          "id": "3",
+          "text": "9"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "7"
+        },
+        {
+          "id": "5",
+          "text": "5"
+        },
+        {
+          "id": "6",
+          "text": "17"
+        },
+        {
+          "id": "7",
+          "text": "3"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 9."
+    },
+    {
+      "id": "sql-hard-26",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (29),(3),(2),(29),(31)) SELECT SUM(t.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "271"
+        },
+        {
+          "id": "1",
+          "text": "244"
+        },
+        {
+          "id": "2",
+          "text": "264"
+        },
+        {
+          "id": "3",
+          "text": "243"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "214"
+        },
+        {
+          "id": "5",
+          "text": "200"
+        },
+        {
+          "id": "6",
+          "text": "280"
+        },
+        {
+          "id": "7",
+          "text": "213"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 243."
+    },
+    {
+      "id": "sql-hard-27",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (30),(4),(3),(30),(32)) SELECT MAX(t.x+u.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "74"
+        },
+        {
+          "id": "1",
+          "text": "62"
+        },
+        {
+          "id": "2",
+          "text": "65"
+        },
+        {
+          "id": "3",
+          "text": "56"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "49"
+        },
+        {
+          "id": "5",
+          "text": "58"
+        },
+        {
+          "id": "6",
+          "text": "60"
+        },
+        {
+          "id": "7",
+          "text": "73"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 62."
+    },
+    {
+      "id": "sql-hard-28",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (31),(5),(1),(31),(33)) SELECT COUNT(*) FROM t JOIN t u ON t.x > u.x AND u.x >= 1",
+      "options": [
+        {
+          "id": "0",
+          "text": "8"
+        },
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "3"
+        },
+        {
+          "id": "3",
+          "text": "12"
+        }
+      ],
+      "correct_option_id": "1",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "16"
+        },
+        {
+          "id": "5",
+          "text": "14"
+        },
+        {
+          "id": "6",
+          "text": "11"
+        },
+        {
+          "id": "7",
+          "text": "15"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 9."
+    },
+    {
+      "id": "sql-hard-29",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (32),(2),(2),(32),(34)) SELECT SUM(t.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 2",
+      "options": [
+        {
+          "id": "0",
+          "text": "260"
+        },
+        {
+          "id": "1",
+          "text": "329"
+        },
+        {
+          "id": "2",
+          "text": "311"
+        },
+        {
+          "id": "3",
+          "text": "264"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "317"
+        },
+        {
+          "id": "5",
+          "text": "314"
+        },
+        {
+          "id": "6",
+          "text": "228"
+        },
+        {
+          "id": "7",
+          "text": "202"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 264."
+    },
+    {
+      "id": "sql-hard-30",
+      "type": "single_choice",
+      "statement": "¿Qué valor devuelve esta consulta en SQLite?",
+      "code": "WITH t(x) AS (VALUES (33),(3),(3),(33),(35)) SELECT MAX(t.x+u.x) FROM t JOIN t u ON t.x > u.x AND u.x >= 3",
+      "options": [
+        {
+          "id": "0",
+          "text": "58"
+        },
+        {
+          "id": "1",
+          "text": "75"
+        },
+        {
+          "id": "2",
+          "text": "53"
+        },
+        {
+          "id": "3",
+          "text": "68"
+        }
+      ],
+      "correct_option_id": "3",
+      "extra_distractors": [
+        {
+          "id": "4",
+          "text": "59"
+        },
+        {
+          "id": "5",
+          "text": "71"
+        },
+        {
+          "id": "6",
+          "text": "56"
+        },
+        {
+          "id": "7",
+          "text": "62"
+        }
+      ],
+      "explanation": "Cada coincidencia del JOIN aporta una fila, incluso con valores repetidos. Resultado = 68."
+    }
+  ]
+}

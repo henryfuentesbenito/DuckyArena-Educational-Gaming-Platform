@@ -282,6 +282,7 @@ def dashboard(request, section="dashboard"):
 
     ctx = {
         "section": section,
+        "p8_enabled": p7_settings.P8_ENABLED,
         "section_title": SECTIONS[section],
         "sections": SECTIONS,
 
