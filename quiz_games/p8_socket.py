@@ -20,6 +20,7 @@ class ArenaSocket(AsyncWebsocketConsumer):
         user = get_user(request)
         require(
             settings.P8_ENABLED
+            and user.is_active
             and user.is_authenticated
             and user.pk == self.scope["user"].pk,
             "NOT_MEMBER",
@@ -31,7 +32,7 @@ class ArenaSocket(AsyncWebsocketConsumer):
             return state(user, self.pin)
         require(
             command.get("action")
-            in ("start", "advance", "cancel", "activate", "answer", "equip", "tick"),
+            in ("leave", "start", "advance", "cancel", "activate", "answer", "equip", "tick"),
             "UNKNOWN_COMMAND",
         )
         require(command.get("pin", self.pin) == self.pin, "INVALID_PIN")
@@ -48,6 +49,11 @@ class ArenaSocket(AsyncWebsocketConsumer):
         except (ValueError, ObjectDoesNotExist):
             return await self.close(code=4403)
         await self.channel_layer.group_add(self.group, self.channel_name)
+        # Read again after subscription to close the join/snapshot race.
+        try:
+            snapshot = await self.resolve()
+        except (ValueError, ObjectDoesNotExist):
+            return await self.close(code=4403)
         await self.accept()
         await self.send(json.dumps(dict(type="state_snapshot", data=snapshot)))
 
@@ -69,6 +75,10 @@ class ArenaSocket(AsyncWebsocketConsumer):
                 "state_snapshot" if command.get("action") == "request_state" else "ack"
             )
             await self.send(json.dumps(dict(type=kind, data=data)))
+            if command.get("action") == "answer":
+                # Early answers no longer invalidate everyone else's snapshot.
+                # Deliver the author's private state immediately after the ack.
+                await self.room_changed({})
         except (ValueError, ObjectDoesNotExist, TypeError, RecursionError):
             await self.send(json.dumps(dict(type="error", code="COMMAND_REJECTED")))
 

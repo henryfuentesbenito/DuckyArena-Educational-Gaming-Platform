@@ -4,11 +4,12 @@ import secrets
 import uuid
 from datetime import timedelta
 from django.conf import settings
+from django.db.models import Q
 from django.db import IntegrityError, transaction
 from django.utils import timezone
-from apps.duckies.models import InventoryItem, EquippedItem, ItemLevel
+from apps.duckies.models import InventoryItem, EquippedItem, ItemLevel, Ducky
 from apps.duckies.services import consume_item, equip_item
-from apps.duckies.avatar import avatar_for_user
+from apps.duckies.avatar import avatar_dto
 from apps.integrations.xp_destination import capture_xp_destination
 from apps.portal.onboarding import player_ready
 from .models import (
@@ -148,12 +149,29 @@ def join(user, pin):
     return p
 
 
+@transaction.atomic
+def leave(user, pin):
+    room = locked(pin)
+    require(room.state == "LOBBY", "LOBBY_CLOSED")
+    require(room.authority == authority(), "AUTHORITY_CHANGED")
+    player = member(room, user)
+    player.delete()
+    room.revision += 1
+    room.save(update_fields=["revision"])
+
+
 def equipment(user):
-    return list(
+    return list(equipped_stock(user))
+
+
+def equipped_stock(user):
+    return {(code, level): count for code, level, count in (
         EquippedItem.objects.filter(
-            ducky__user=user, inventory_item__item__code__in=RULES
-        ).values_list("inventory_item__item__code", "inventory_item__item_level__level")
-    )
+            ducky__user=user, inventory_item__ducky__user=user,
+            inventory_item__quantity__gt=0, inventory_item__item__code__in=RULES
+        ).values_list("inventory_item__item__code", "inventory_item__item_level__level",
+                      "inventory_item__quantity")
+    )}
 
 
 def initialize_round(s, now):
@@ -173,7 +191,7 @@ def initialize_round(s, now):
 
 
 def elapsed(s, now):
-    return max(0.0, (now - s.started).total_seconds() * 1000)
+    return max(0.0, round((now - s.started).total_seconds() * 1000, 3))
 
 
 def remaining(s, rs, now):
@@ -182,7 +200,7 @@ def remaining(s, rs, now):
     anchor = rs["anchor"]
     effects = rs["effects"]
     clock = [
-        (effects[k]["until"], effects[k]["value"])
+        (round(effects[k]["until"], 3), effects[k]["value"])
         for k in ("shop_overclock", "shop_slow_time")
         if k in effects
     ]
@@ -196,7 +214,7 @@ def remaining(s, rs, now):
             if a < t:
                 rate *= v
         cost += (b - a) * max(0.5, min(1.6, rate))
-    return max(0.0, rs["budget"] - cost) if elapsed(s, now) < 60000 else 0.0
+    return max(0.0, round(rs["budget"] - cost, 6)) if elapsed(s, now) < 60000 else 0.0
 
 
 def finish(s, now, cancel=False):
@@ -206,11 +224,14 @@ def finish(s, now, cancel=False):
 
 
 def tick_locked(s, now):
+    require(s.authority == authority(), "AUTHORITY_CHANGED")
     old = s.state
     if s.state in ("LOBBY", "CLOSED") and now - s.touched >= timedelta(minutes=15):
         finish(s, now, True)
     elif s.state == "OPEN":
         players = list(s.participants.all())
+        require(players and s.started and 0 <= s.round_index < len(s.questions), "INVALID_ROUND")
+        require(all(p.active and type(p.round_state.get("answered")) is bool for p in players), "INVALID_PLAYER_STATE")
         if all(
             p.round_state["answered"] or remaining(s, p.round_state, now) <= 0
             for p in players
@@ -256,6 +277,7 @@ def host_command(user, pin, action, revision):
             p.binding_hash = check_player(p.user)
             p.destination = capture_xp_destination(p.user)
             require(p.destination, "NO_XP_DESTINATION")
+            Ducky.objects.select_for_update().get(user=p.user)
             p.equipment = equipment(p.user)
             p.save(update_fields=["destination", "equipment", "binding_hash"])
         initialize_round(s, timezone.now())
@@ -278,16 +300,27 @@ def host_command(user, pin, action, revision):
 
 @transaction.atomic
 def answer(user, pin, round_id, option):
-    s = locked(pin)
+    revision, _ = answer_locked(locked(pin), user, round_id, option)
+    return revision
+
+
+def answer_locked(s, user, round_id, option):
+    """Caller owns the room lock in an atomic transaction. Return revision and public change."""
+    revision = s.revision
     require(s.authority == authority(), "AUTHORITY_CHANGED")
     p = member(s, user)
     idx = next((i for i, q in enumerate(s.questions) if q["id"] == round_id), None)
     require(idx is not None, "ROUND_INVALID")
-    old = R.objects.filter(participant=p, round_index=idx).first()
-    if old:
-        require(old.option == option, "ANSWER_CONFLICT")
-        return
-    require(s.state == "OPEN" and idx == s.round_index, "ROUND_INVALID")
+    current_round = s.state == "OPEN" and idx == s.round_index
+    # The answer row and answered flag are written in the same transaction.
+    # An unanswered current round needs no replay lookup. The unique response
+    # constraint is still the final guard against inconsistent stored data.
+    if not current_round or p.round_state.get("answered") is not False:
+        old = R.objects.filter(participant=p, round_index=idx).first()
+        if old:
+            require(old.option == option, "ANSWER_CONFLICT")
+            return s.revision, False
+    require(current_round, "ROUND_INVALID")
     now = timezone.now()
     rs = p.round_state
     budget = remaining(s, rs, now)
@@ -312,7 +345,14 @@ def answer(user, pin, round_id, option):
         points=points,
         answered=now,
     )
-    tick_locked(s, now)
+    # Before 30s / 1.6 even the fastest legal clock cannot have expired.
+    # This avoids decoding every private JSON state on every early answer.
+    if elapsed(s, now) < 18750 and s.participants.filter(
+        active=True, round_state__answered=False
+    ).exists():
+        return s.revision, False
+    revision_after = tick_locked(s, now).revision
+    return revision_after, revision_after != revision
 
 
 @transaction.atomic
@@ -328,7 +368,7 @@ def activate(user, pin, round_id, code, level, target, key):
     old = A.objects.filter(actor=p, key=key).first()
     if old:
         require(old.fingerprint == fp, "KEY_CONFLICT")
-        return old.result
+        return {k: old.result[k] for k in ("accepted", "blocked")}
     require(
         s.state == "OPEN" and s.questions[s.round_index]["id"] == round_id,
         "ROUND_INVALID",
@@ -366,7 +406,7 @@ def activate(user, pin, round_id, code, level, target, key):
     effects = rs["effects"]
     t = elapsed(s, now)
     value = s.manifest["items"][code][level - 1]
-    require(code not in effects or effects[code]["until"] <= t, "EFFECT_ACTIVE")
+    require(code not in effects or round(effects[code]["until"], 3) <= t, "EFFECT_ACTIVE")
     shield = effects.get("shop_firewall_shield")
     blocked = (
         code in ("shop_smoke_screen", "shop_option_inflator")
@@ -397,10 +437,10 @@ def activate(user, pin, round_id, code, level, target, key):
     elif code in ("shop_overclock", "shop_slow_time"):
         rs["budget"] = remaining(s, rs, now)
         rs["anchor"] = t
-        effects[code] = {"until": t + 5000, "value": value}
+        effects[code] = {"until": round(t + 5000, 3), "value": value}
     else:
         effects[code] = {
-            "until": t + value * 1000 if code == "shop_smoke_screen" else 60000,
+            "until": round(t + value * 1000, 3) if code == "shop_smoke_screen" else 60000,
             "value": value,
         }
     variant = ItemLevel.objects.select_related("item").get(item__code=code, level=level)
@@ -416,7 +456,9 @@ def activate(user, pin, round_id, code, level, target, key):
     other.save(update_fields=["round_state"])
     result = {"accepted": True, "blocked": bool(blocked)}
     A.objects.create(
-        actor=p, round_index=s.round_index, key=key, fingerprint=fp, result=result
+        actor=p, round_index=s.round_index, key=key, fingerprint=fp,
+        result={**result, "code": code, "level": level, "target": other.pk,
+                "at_ms": t, "until_ms": None if blocked else effects[code]["until"]},
     )
     return result
 
@@ -424,8 +466,19 @@ def activate(user, pin, round_id, code, level, target, key):
 @transaction.atomic
 def state(user, pin):
     s = locked(pin)
+    # Authorize before retrieving the roster. Keep the room lock so all
+    # participant and question data belong to the same committed round.
     p = P.objects.filter(session=s, user=user).first()
     require(p or s.host_id == user.pk, "NOT_MEMBER")
+    players = list(s.participants.select_related("user").order_by(
+        *(["joined", "pk"] if s.state == "OPEN"
+          else ["-score", "-correct", "joined", "pk"])
+    ))
+    duckies = {
+        d.user_id: d for d in Ducky.objects.filter(
+            user_id__in=[x.user_id for x in players]
+        ).select_related("user", "selected_outfit")
+    }
     data = dict(
         pin=s.pin,
         state=s.state,
@@ -438,20 +491,15 @@ def state(user, pin):
             dict(
                 id=x.pk,
                 name=x.user.get_username(),
-                avatar=avatar_for_user(x.user),
+                avatar=avatar_dto(duckies.get(x.user_id)),
                 score=x.score if s.state != "OPEN" else None,
             )
-            for x in s.participants.select_related("user").order_by(
-                *(
-                    ["joined", "pk"]
-                    if s.state == "OPEN"
-                    else ["-score", "-correct", "joined", "pk"]
-                )
-            )
+            for x in players
         ],
     )
     data.update(
         technology=s.manifest["technology"],
+        rules=s.manifest["items"],
         difficulty=s.manifest["difficulty"],
         reviewed=s.manifest["reviewed"],
     )
@@ -487,27 +535,48 @@ def state(user, pin):
     if s.state in ("OPEN", "CLOSED", "FINISHED"):
         q = s.questions[s.round_index]
         data.update(round_id=q["id"], statement=q["statement"], code=q["code"])
+        if p:
+            # Only the two parties see an activation. Legacy rows lack target/code.
+            events = A.objects.filter(
+                actor__session=s, round_index=s.round_index
+            ).filter(Q(actor=p) | Q(result__target=p.pk)).order_by("pk")
+            rows = list(events.values_list("actor_id", "result"))
+            data["tactics"] = [dict(result, actor=actor) for actor, result in rows
+                               if "code" in result and result.get("target")]
         if p and s.state == "OPEN":
             rs = p.round_state
             smoke = rs["effects"].get("shop_smoke_screen", {})
+            current = equipped_stock(user)
             now = timezone.now()
             live = {
-                k: v for k, v in rs["effects"].items() if v["until"] > elapsed(s, now)
+                k: v for k, v in rs["effects"].items() if round(v["until"], 3) > elapsed(s, now)
             }
+            data["charges"] = [current.get(tuple(pair), 0) for pair in p.equipment]
+            data["elapsed_ms"] = elapsed(s, now)
+            data["live"] = live
+            data["server_now"] = now.isoformat()
+            data["available"] = [
+                [code, level] for code, level in p.equipment
+                if (code, level) in current and (
+                    code != "shop_option_inflator" or len(q["extra"]) >= RULES[code][level - 1]
+                ) and (code != "shop_noise_filter" or len(rs["visible"]) > 2)
+            ]
             data["effects"] = list(live)
-            data["activated"] = A.objects.filter(
-                actor=p, round_index=s.round_index
-            ).exists()
+            data["activated"] = any(actor == p.pk for actor, _ in rows)
             data.update(
-                remaining_ms=int(remaining(s, rs, timezone.now())),
+                remaining_ms=int(remaining(s, rs, now)),
                 answered=rs["answered"],
-                smoke=smoke.get("until", 0) > elapsed(s, timezone.now()),
+                smoke=round(smoke.get("until", 0), 3) > elapsed(s, now),
                 options=[
                     next(o for o in q["options"] + q["extra"] if o["id"] == oid)
                     for oid in rs["visible"]
                 ],
             )
         if s.state in ("CLOSED", "FINISHED"):
+            if p:
+                data["my_answer"] = p.responses.filter(round_index=s.round_index).values(
+                    "correct", "points"
+                ).first()
             data["explanation"] = q["explanation"]
             data["correct_text"] = next(
                 o["text"] for o in q["options"] if o["id"] == q["correct"]
@@ -529,7 +598,13 @@ def settle(participant_id):
     from apps.ecomotor.reward_service import process_reward
     from apps.ecomotor.reward_types import RewardIdentity, ValidatedRewardFact
 
-    rows = list(p.responses.filter(correct=True))
+    rows = list(p.responses.filter(correct=True).order_by("round_index"))
+    require(len(rows) == p.correct and all(
+        0 <= row.round_index < len(s.questions)
+        and row.option == s.questions[row.round_index]["correct"]
+        for row in rows
+    ), "INVALID_REWARD_FACTS")
+    require(not rows or p.destination, "NO_XP_DESTINATION")
     for row in rows:
         fact = ValidatedRewardFact(
             RewardIdentity("QUIZ", f"p8:answer:{row.pk}", str(p.user_id)),

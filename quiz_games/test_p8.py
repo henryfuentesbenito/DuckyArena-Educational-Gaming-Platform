@@ -381,6 +381,7 @@ class ArenaTests(TestCase):
             dispatch(self.host, d, "local"), dispatch(self.host, d, "local")
         )
 
+    @override_settings(P8_CANDIDATES=False)
     def test_candidates(self):
         ArenaQuestionBank.objects.all().delete()
         with self.settings(P8_CANDIDATES=True):
@@ -430,6 +431,22 @@ class ArenaTests(TestCase):
                     self.assertEqual(
                         rs["effects"][code]["value"], e.RULES[code][level - 1]
                     )
+                    if code == "shop_option_inflator":
+                        self.assertEqual(len(rs["visible"]), 4 + (1, 2, 4)[level-1])
+                    if code == "shop_noise_filter":
+                        self.assertEqual(len(rs["visible"]), (3, 2, 2)[level-1])
+                    if code == "shop_smoke_screen":
+                        from unittest.mock import patch
+                        end = s.started + timedelta(milliseconds=rs["effects"][code]["until"])
+                        self.assertAlmostEqual((end-s.started).total_seconds(), (5, 7, 10)[level-1], delta=2)
+                        for offset, visible in ((-1, True), (0, False)):
+                            with patch.object(timezone, "now", return_value=end+timedelta(milliseconds=offset)):
+                                self.assertEqual(e.state(self.b, s.pin)["smoke"], visible)
+                    if code in ("shop_slow_time", "shop_overclock"):
+                        rate = {"shop_slow_time": (.8, .6, .5), "shop_overclock": (1.2, 1.4, 1.6)}[code][level-1]
+                        self.assertAlmostEqual(rs["effects"][code]["until"]-rs["anchor"], 5000)
+                        after = s.started + timedelta(milliseconds=rs["anchor"]+6000)
+                        self.assertAlmostEqual(e.remaining(s, rs, after), rs["budget"]-rate*5000-1000, places=4)
                     self.assertIn(s.questions[0]["correct"], rs["visible"])
                     self.assertGreaterEqual(len(rs["visible"]), 2)
                     self.assertEqual(
@@ -515,7 +532,9 @@ class ArenaIntegration(TransactionTestCase):
         from config.asgi import application
 
         self.client.force_login(self.a)
-        s = self.room()
+        s = self.room(start=False)
+        e.join(self.b, s.pin)
+        s = e.host_command(self.host, s.pin, "start", 0)
 
         async def run():
             route = f"/ws/quiz/p8/{s.pin}/"
@@ -547,6 +566,11 @@ class ArenaIntegration(TransactionTestCase):
                 )
             )
             self.assertEqual((await ws.receive_json_from())["type"], "ack")
+            snapshot = await ws.receive_json_from()
+            self.assertEqual(snapshot["type"], "state_snapshot")
+            self.assertEqual(snapshot["data"]["state"], "OPEN")
+            self.assertTrue(snapshot["data"]["answered"])
+            self.assertNotIn("correct_text", snapshot["data"])
             await ws.disconnect()
 
         async_to_sync(run)()

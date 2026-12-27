@@ -190,7 +190,7 @@ P7_ESCAPE_APPROVALS = json.loads(os.getenv("P7_ESCAPE_APPROVALS", "{}"))
 # P8 is a candidate laboratory mode, not a production cutover.
 P8_ENABLED = os.getenv('P8_ENABLED') == '1'
 if P8_ENABLED and os.environ.get('DJANGO_SETTINGS_MODULE') not in (
-    'config.settings_p8_lab', 'config.settings_p7_lab'
+    'config.settings_p8_lab', 'config.settings_p8_distributed', 'config.settings_p7_lab'
 ):
     from django.core.exceptions import ImproperlyConfigured
     raise ImproperlyConfigured('Use P8 only with a dedicated laboratory configuration')
