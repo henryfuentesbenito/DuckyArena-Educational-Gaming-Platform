@@ -1,5 +1,8 @@
 import json
 from django.conf import settings
+from django.templatetags.static import static
+from apps.duckies.item_visuals import image_for_item, outfit_visual_key
+from apps.duckies.models import Ducky, Item
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ObjectDoesNotExist
 from django.http import Http404, JsonResponse
@@ -24,6 +27,13 @@ def enabled():
 @never_cache
 def home(request):
     enabled()
+    # Same outfit variant as Inventory. Resolve once per page, outside the room lock.
+    visual = outfit_visual_key(Ducky.objects.filter(user=request.user).first())
+    art = {
+        item.code: static(path)
+        for item in Item.objects.filter(code__in=e.RULES)
+        if (path := image_for_item(item, visual))
+    }
     banks = ArenaQuestionBank.objects.all()
     if not getattr(settings, "P8_CANDIDATES", False):
         banks = banks.exclude(reviewed_by="")
@@ -32,6 +42,7 @@ def home(request):
         "quiz_games/p8.html",
         dict(
             section="arena",
+            p8_art=art,
             section_title="QuizArenas",
             sections=SECTIONS,
             profile=UserProfileEcomotor.objects.filter(user=request.user).first(),

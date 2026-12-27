@@ -94,7 +94,6 @@
       if (d.action === "activate") {
         choice = null;
         stamp = "";
-        sound(data.blocked ? 190 : 720);
       }
     } catch (err) {
       $("notice").textContent = err.message;
@@ -120,33 +119,23 @@
     if (diff) opt.textContent = tech + " · " + levels[diff];
   }
   for (const b of document.querySelectorAll("#qa [data-pin]")) {
-    b.textContent = b.textContent.replace(/LOBBY|OPEN|CLOSED|FINISHED|CANCELLED/g, (x) => labels[x]);
+    b.textContent = b.textContent.replace(
+      /LOBBY|OPEN|CLOSED|FINISHED|CANCELLED/g,
+      (x) => labels[x],
+    );
   }
   let choice = null,
-    syncAt = 0,
-    audio,
-    enabled = false;
-  function sound(hz) {
-    if (!audio || !enabled) return;
-    const osc = audio.createOscillator(),
-      gain = audio.createGain(),
-      now = audio.currentTime;
-    osc.frequency.value = hz;
-    gain.gain.value = 0.055;
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-    osc.connect(gain).connect(audio.destination);
-    osc.start();
-    osc.stop(now + 0.23);
+    syncAt = 0;
+  // An unavailable optional presentation bundle must not break answering.
+  const arena = window.P8Arena || { motion: () => false, present() {}, seconds() {} };
+  if (!window.P8Arena) document.querySelector("#qa .preferences").hidden = true;
+  const scenes = { medieval: "edad_media", data_ia: "datos_IA", ciber: "ciberseguridad" };
+  const variants = JSON.parse($("artP8").textContent);
+  function itemIcon(parent, code) {
+    const frame = node(parent, "span", "", "medal " + art[code]);
+    icon(frame, variants[code] || $("qa").dataset.art + art[code] + ".png");
+    parent.prepend(frame);
   }
-  $("audioP8").onclick = () => {
-    if (!window.AudioContext) return;
-    audio ??= new AudioContext();
-    audio.resume();
-    enabled = !enabled;
-    $("audioP8").setAttribute("aria-pressed", String(enabled));
-    $("audioP8").textContent = enabled ? "Sonido activo" : "Sonido apagado";
-    sound(600);
-  };
   function node(parent, tag, text = "", cls = "") {
     const n = document.createElement(tag);
     n.textContent = text;
@@ -165,18 +154,18 @@
     const v = current.rules[c][l - 1];
     return {
       shop_smoke_screen: "Oculta las opciones durante " + v + " s",
-      shop_option_inflator: "Añade " + v + " opciones falsas",
+      shop_option_inflator: "Añade " + v + (v === 1 ? " opción falsa" : " opciones falsas"),
       shop_overclock: "Reloj rival ×" + v + " durante 5 s",
       shop_slow_time: "Tu reloj ×" + v + " durante 5 s",
       shop_firewall_shield: "Bloquea un humo o inflador hasta N" + v,
-      shop_noise_filter: "Elimina hasta " + v + " opciones falsas",
+      shop_noise_filter: "Elimina hasta " + v + (v === 1 ? " opción falsa" : " opciones falsas"),
     }[c];
   }
   function gear(parent, c, l, count, fn, reason) {
     const b = button(parent, "", fn);
     b.disabled = !!reason;
     b.className = "power " + (attack.has(c) ? "strike" : "guard");
-    icon(b, $("qa").dataset.art + art[c] + ".png");
+    itemIcon(b, c);
     const text = node(b, "span");
     node(text, "small", (attack.has(c) ? "ATAQUE" : "DEFENSA") + " · ×" + count);
     node(text, "strong", items[c] + " N" + l);
@@ -204,7 +193,7 @@
         );
         if (!equipped) node(b.lastChild, "b", "Equipar");
       }
-      const link = node(panel, "a", "Ir a la tienda ↗");
+      const link = node(panel, "a", "Abrir tienda");
       link.href = "/shop/";
       link.target = "_blank";
       link.rel = "noopener";
@@ -280,11 +269,16 @@
       );
       b.id = "confirmP8";
     }
-    button(box, "Cancelar", () => {
+    const cancel = button(box, "Cancelar", () => {
       choice = null;
       tactics(current);
       panel.querySelector("button:enabled")?.focus();
-    }).className = "quiet";
+    });
+    cancel.className = "quiet";
+    cancel.dataset.key = "cancelPick";
+    box.onkeydown = (e) => {
+      if (e.key === "Escape") cancel.click();
+    };
   }
   // Integrate each interval separately when simultaneous modifiers expire.
   function projected(s, dt) {
@@ -319,6 +313,7 @@
             : ms <= 5000
               ? "urgent"
               : "normal";
+    arena.seconds(ms);
     $("play").dataset.mode = mode;
     $("bar").style.transform = "scaleX(" + ms / 30000 + ")";
     $("clock").textContent = (ms / 1000).toFixed(1) + " s";
@@ -362,24 +357,26 @@
     }
     stamp = next;
     const focus = document.activeElement,
+      actionFocus = $("actions").contains(focus),
       focusId = focus?.id;
     const focusKey = focus?.dataset?.key;
     const open = s.state === "OPEN",
       final = s.state === "FINISHED",
       lobby = s.state === "LOBBY";
+    $("room").dataset.phase = s.state;
     if (transition) {
       $("rounds").replaceChildren();
       if (!lobby && s.state !== "CANCELLED") {
         for (let i = 1; i <= s.total; i++)
           node($("rounds"), "i", "", i < s.round || final ? "done" : i === s.round ? "now" : "");
       }
-      if (prior && prior.round !== s.round) $("play").scrollIntoView({ block: "nearest" });
+
       choice = null;
       $("notice").textContent = "";
       $("play")
         .getAnimations()
         .forEach((a) => a.cancel());
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      if (prior && arena.motion())
         $("play").animate(
           [
             { transform: "translateY(7px)", opacity: 0.75 },
@@ -387,12 +384,25 @@
           ],
           { duration: 240 },
         );
-      sound(s.state === "FINISHED" ? 880 : 510);
+    }
+    if (transition) {
+      $("invite").replaceChildren();
+      if (lobby) {
+        node($("invite"), "small", "PIN DE ACCESO");
+        node($("invite"), "strong", pin);
+        const copy = button($("invite"), "Copiar PIN", async () => {
+          try {
+            await navigator.clipboard.writeText(s.pin);
+            copy.textContent = "PIN copiado";
+          } catch {
+            copy.textContent = "PIN · " + s.pin;
+          }
+        });
+        copy.className = "quiet";
+      }
     }
     $("meta").textContent =
-      "PIN " +
-      pin +
-      "  /  " +
+      (lobby ? s.total + " preguntas · " : "PIN " + pin + "  /  ") +
       s.technology +
       " · " +
       levels[s.difficulty] +
@@ -402,8 +412,7 @@
       : final
         ? "Podio final"
         : labels[s.state] + " · " + s.round + " / " + s.total;
-    $("statement").textContent =
-      s.statement || (lobby ? "Comparte el PIN " + pin + " para invitar a tu grupo." : "");
+    $("statement").textContent = s.statement || "";
     $("code").textContent = s.code || "";
     $("play").dataset.mode = "normal";
     $("clock").textContent = "";
@@ -411,10 +420,10 @@
     for (const id of [
       "actions",
       "options",
-      "players",
+
       "effects",
       "logP8",
-      "podium",
+      "statsP8",
       "feedback",
       "settlement",
     ])
@@ -433,30 +442,87 @@
       button($("actions"), "Cancelar partida", () => {
         if (confirm("¿Cancelar sin premios ni devolución de consumos?")) cmd("cancel");
       }).className = "quiet";
-    $("ranking").textContent = final ? "Clasificación" : "Participantes · " + s.players.length;
-    s.players.forEach((p, i) => {
-      const li = node($("players"), "li", "", s.member === p.id ? "me" : "");
-      if (!open && !lobby) node(li, "b", "#" + (i + 1));
-      const av = node(li, "div");
-      icon(av, p.avatar?.image_url);
-      node(li, "span", p.name + (s.member === p.id ? " (tú)" : ""));
-      if (p.score !== null && !lobby) node(li, "strong", p.score + " pts");
-      if (final && i < 3) {
-        const step = node($("podium"), "div", "", "place" + i);
-        if (!i) node(step, "span", "♛", "topCrown");
-        icon(step, p.avatar?.image_url);
-        node(step, "strong", p.name);
-        node(step, "b", i + 1 + "º · " + p.score + " pts");
-      }
-    });
-    if (s.hits !== undefined) {
-      node(
-        $("settlement"),
-        "strong",
-        s.hits + " / " + s.total + " aciertos · " + s.xp + " XP · " + s.dc + " DC",
-      );
-      node($("settlement"), "span", " Recompensa · " + labels[s.settlement]);
+    $("ranking").textContent = final
+      ? "Clasificación"
+      : lobby
+        ? "En la arena · " + s.players.length + " / 30"
+        : "Participantes · " + s.players.length;
+    const lineup = $("players");
+    const podium = $("podium");
+    if (transition) podium.replaceChildren();
+    if (
+      transition ||
+      prior.member !== s.member ||
+      JSON.stringify(s.players) !== JSON.stringify(prior.players)
+    ) {
+      const scroll = transition ? 0 : lineup.scrollTop;
+      lineup.replaceChildren();
+      if (lobby && !s.players.length)
+        node(lineup, "li", "Comparte el PIN para reunir al grupo.", "emptyCrew");
+      s.players.forEach((p, i) => {
+        const li = node(lineup, "li", "", s.member === p.id ? "me" : "");
+        li.dataset.player = p.id;
+        if (!open && !lobby) node(li, "b", "#" + (i + 1));
+        const av = node(li, "div", "", "portrait");
+        if (lobby) {
+          const key = p.avatar?.outfit_code?.replace(/^outfit_/, "") || "prehistoria";
+          if (
+            /^(prehistoria|grecia|roma|medieval|renacimiento|revolucion_industrial|siglo_xx|ciber|data_ia|sistemas|developer|gamer)$/.test(
+              key,
+            )
+          )
+            li.style.setProperty(
+              "--scene",
+              'url("' + $("qa").dataset.scenes + (scenes[key] || key) + '.webp")',
+            );
+        }
+        icon(av, p.avatar?.image_url);
+        const identity = node(li, "div", "", "identity");
+        node(identity, "span", p.name + (s.member === p.id ? " (tú)" : ""));
+        const c = p.card || {};
+        if (lobby && c.host) node(li, "b", "Anfitrión", "captain");
+        if (c.level)
+          node(identity, "div", "Nv. " + c.level + (c.era ? " · " + c.era : ""), "level");
+        if (lobby) node(identity, "div", c.branch || "Sin especialización", "branch");
+        if (p.score !== null && !lobby) node(li, "strong", p.score + " pts");
+        if (final && transition && i < 3) {
+          const step = node(podium, "div", "", "place" + i);
+          if (!i && p.score > 0) node(step, "span", "♛", "topCrown");
+          icon(step, p.avatar?.image_url);
+          node(step, "strong", p.name);
+          node(step, "b", i + 1 + "º · " + p.score + " pts");
+        }
+      });
+      lineup.scrollTop = scroll;
     }
+    if (s.hits !== undefined) {
+      const paid = s.settlement === "APPLIED";
+      const strip = $("settlement");
+      strip.dataset.paid = String(paid);
+      node(strip, "strong", s.hits + " / " + s.total + " aciertos");
+      if (paid) {
+        node(strip, "b", "+" + s.xp + " XP", "xp");
+        node(strip, "b", "+" + s.dc + " DC", "dc");
+      }
+      node(strip, "span", "Recompensa · " + (labels[s.settlement] || s.settlement));
+      const st = s.stats;
+      if (st) {
+        const list = $("statsP8");
+        for (const [label, value] of [
+          ["Precisión", st.answered ? Math.round((100 * s.hits) / st.answered) + " %" : "—"],
+          ["Sin responder", s.total - st.answered],
+          ["Mejor racha", st.best_streak],
+          ["Objetos usados", st.used],
+          ["Ataques recibidos", st.received],
+          ["Bloqueos", st.blocked],
+        ]) {
+          const slot = node(list, "div");
+          node(slot, "strong", value);
+          node(slot, "span", label);
+        }
+      }
+    }
+    $("feedback").dataset.result = s.my_answer ? (s.my_answer.correct ? "right" : "wrong") : "";
     if (s.correct_text) {
       if (s.member)
         node(
@@ -484,7 +550,7 @@
           art[k],
         );
         chip.dataset.code = k;
-        icon(chip, $("qa").dataset.art + art[k] + ".png");
+        itemIcon(chip, k);
         if (timed) node(chip, "b");
       }
       s.options.forEach((o, i) => {
@@ -510,22 +576,23 @@
         msg + (e.blocked ? " · Bloqueado por el escudo" : " · Aplicado"),
         e.blocked ? "parry" : "hit",
       );
-      icon(line, $("qa").dataset.art + art[e.blocked ? "shop_firewall_shield" : e.code] + ".png");
+      itemIcon(line, e.blocked ? "shop_firewall_shield" : e.code);
     }
-    if (final && transition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      for (let i = 0; i < 32; i++) {
-        const spark = node($("podium"), "i", "", "spark");
-        spark.style.left = ((i * 37) % 100) + "%";
-        spark.style.animationDelay = (i % 8) * 0.08 + "s";
-        spark.onanimationend = () => spark.remove();
-      }
-    }
-    if (!transition && s.tactics?.length > prior?.tactics?.length) sound(340);
+    if (transition) $("room").classList.toggle("entrance", !!prior && final && arena.motion());
+    arena.present(s, prior, transition, art);
     tactics(s);
     clock();
+    if (transition && prior && (open || final)) {
+      $("play").scrollIntoView({ block: "start" });
+      $("heading").focus({ preventScroll: true });
+    }
     if (!transition && focusKey)
       Array.from($("qa").querySelectorAll("[data-key]"))
         .find((b) => b.dataset.key === focusKey)
+        ?.focus({ preventScroll: true });
+    if (!transition && actionFocus)
+      Array.from($("actions").children)
+        .find((b) => b.textContent === focus.textContent)
         ?.focus({ preventScroll: true });
     if (!transition && ["pick", "confirmP8"].includes(focusId))
       $(focusId)?.focus({ preventScroll: true });
@@ -613,7 +680,9 @@
   };
   $("join").onclick = () => run({ action: "join", pin: $("pin").value });
   $("resume").onclick = () => openRoom($("pin").value);
-  document.querySelectorAll("[data-pin]").forEach((b) => (b.onclick = () => openRoom(b.dataset.pin)));
+  document
+    .querySelectorAll("[data-pin]")
+    .forEach((b) => (b.onclick = () => openRoom(b.dataset.pin)));
   setInterval(() => {
     if (
       !terminal(current) &&

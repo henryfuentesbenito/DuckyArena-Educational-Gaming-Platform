@@ -10,6 +10,7 @@ from django.utils import timezone
 from apps.duckies.models import InventoryItem, EquippedItem, ItemLevel, Ducky
 from apps.duckies.services import consume_item, equip_item
 from apps.duckies.avatar import avatar_dto
+from apps.ecomotor.official_catalog import CATALOG
 from apps.integrations.xp_destination import capture_xp_destination
 from apps.portal.onboarding import player_ready
 from .models import (
@@ -463,6 +464,41 @@ def activate(user, pin, round_id, code, level, target, key):
     return result
 
 
+_STAGES = {row["code"]: row["name"] for row in CATALOG["stages"]}
+_BRANCHES = {row["code"]: row["name"] for row in CATALOG["specializations"]}
+
+
+def _card(player, host_id):
+    profile = getattr(player.user, "userprofileecomotor", None)
+    return {
+        "host": player.user_id == host_id,
+        "level": profile.current_level if profile else None,
+        "era": _STAGES.get(profile.current_stage_code) if profile else None,
+        "branch": _BRANCHES.get(profile.active_specialization_code) if profile else None,
+    }
+
+
+def _summary(s, p):
+    # Missing rounds break a streak. Only return the caller's aggregate totals.
+    answers = dict(p.responses.values_list("round_index", "correct"))
+    best = run = 0
+    for i in range(len(s.questions)):
+        run = run + 1 if answers.get(i) else 0
+        best = max(best, run)
+    used = received = blocked = 0
+    events = A.objects.filter(actor__session=s).filter(
+        Q(actor=p) | Q(result__target=p.pk)
+    ).values_list("actor_id", "result")
+    for actor, result in events:
+        if actor == p.pk:
+            used += 1
+        elif result.get("target") == p.pk:
+            received += 1
+            blocked += int(bool(result.get("blocked")))
+    return dict(answered=len(answers), best_streak=best, used=used,
+                received=received, blocked=blocked)
+
+
 @transaction.atomic
 def state(user, pin):
     s = locked(pin)
@@ -470,7 +506,10 @@ def state(user, pin):
     # participant and question data belong to the same committed round.
     p = P.objects.filter(session=s, user=user).first()
     require(p or s.host_id == user.pk, "NOT_MEMBER")
-    players = list(s.participants.select_related("user").order_by(
+    players = list(s.participants.select_related("user__userprofileecomotor").defer(
+        "user__userprofileecomotor__historical_xp_total",
+        "user__userprofileecomotor__specialization_version",
+    ).order_by(
         *(["joined", "pk"] if s.state == "OPEN"
           else ["-score", "-correct", "joined", "pk"])
     ))
@@ -492,6 +531,7 @@ def state(user, pin):
                 id=x.pk,
                 name=x.user.get_username(),
                 avatar=avatar_dto(duckies.get(x.user_id)),
+                card=_card(x, s.host_id),
                 score=x.score if s.state != "OPEN" else None,
             )
             for x in players
@@ -509,7 +549,7 @@ def state(user, pin):
                 stock(user).values("pk", "item__code", "item_level__level", "quantity")
             )
         if s.state == "FINISHED":
-            data.update(hits=p.correct, xp=p.correct * 5, dc=p.correct)
+            data.update(hits=p.correct, xp=p.correct * 5, dc=p.correct, stats=_summary(s, p))
         status = p.settlement
         if status == "QUEUED":
             from apps.ecomotor.models import RewardEvent

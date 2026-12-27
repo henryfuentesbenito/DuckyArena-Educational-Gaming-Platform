@@ -42,9 +42,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-production.txt -r requirements-p8-test.txt
+      - run: node --check quiz_games/static/quiz_games/p8/game.js
+      - run: node --test quiz_games/test_p8_v24.cjs
       - run: python manage.py check
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py migrate --noinput
-      - run: python manage.py test quiz_games.test_p8_v2 quiz_games.test_p8 quiz_games.test_p8_distributed quiz_games.test_p8_v21 quiz_games.test_p8_v22 quiz_games.test_p8_v23 -v 2 --noinput
+      - run: python manage.py test quiz_games.test_p8_v2 quiz_games.test_p8 quiz_games.test_p8_distributed quiz_games.test_p8_v21 quiz_games.test_p8_v22 quiz_games.test_p8_v23 quiz_games.test_p8_v24 -v 2 --noinput
       - if: github.event_name == 'workflow_dispatch'
         run: python manage.py test quiz_games.p8_load -v 1 --noinput

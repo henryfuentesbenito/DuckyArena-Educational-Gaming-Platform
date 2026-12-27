@@ -1,10 +1,15 @@
 {% extends "team5_ui/base.html" %}
 {% load static %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'quiz_games/p8/game.css' %}">
-<section id="qa" data-command="{% url 'quiz_games:p8_command' %}" data-home="{% url 'quiz_games:p8_home' %}" data-art="{% static 'team5_ui/img/items/' %}">
+<link rel="stylesheet" href="{% static 'quiz_games/p8/game.css' %}?v=24">
+{{ p8_art|json_script:"artP8" }}
+<section id="qa" data-scenes="{% static 'team5_ui/img/ducky_backgrounds/' %}" data-audio="{% static 'quiz_games/p8/audio/' %}" data-command="{% url 'quiz_games:p8_command' %}" data-home="{% url 'quiz_games:p8_home' %}" data-art="{% static 'team5_ui/img/items/' %}">
 <div class="line"><strong id="network" role="status">QuizArenas · Hasta 30 jugadores</strong>
-<button id="audioP8" class="quiet" aria-pressed="false">Sonido apagado</button></div>
+<div class="preferences">
+<button id="audioP8" type="button" class="quiet" aria-pressed="false">Sonido apagado</button>
+<input id="volumeP8" aria-label="Volumen de efectos" type="range" min="0" max="100" value="55">
+<button id="motionP8" type="button" class="quiet" aria-pressed="false">Reducir movimiento</button>
+</div></div>
 {% csrf_token %}
 <p role="alert" id="notice"></p>
 <div id="setup">
@@ -31,11 +36,13 @@
 <div id="room" hidden>
 <div class="board">
 <article id="play">
-<div class="line"><div><small id="meta"></small><h2 id="heading"></h2></div><div id="clock" role="timer"></div></div>
+<div class="line"><div><small id="meta"></small><h2 id="heading" tabindex="-1"></h2></div><div id="clock" role="timer"></div></div>
 <div class="track"><div id="bar"></div></div>
 <div id="rounds" aria-hidden="true"></div>
+<div id="invite"></div>
 <div id="podium"></div>
 <div id="settlement" role="status"></div>
+<div id="statsP8"></div>
 <h3 id="statement"></h3><pre id="code"></pre>
 <div id="effects"></div>
 <div id="options" class="tiles"></div>
@@ -44,10 +51,12 @@
 <div id="tactical"></div>
 <div id="actions"></div>
 </article>
-<article><small>QUIZARENAS</small><h2 id="ranking">Participantes</h2><ol id="players"></ol></article>
+<article id="crew"><small>QUIZARENAS</small><h2 id="ranking">Participantes</h2><ol id="players" tabindex="0" aria-labelledby="ranking"></ol></article>
 </div>
 <a href="{% url 'quiz_games:p8_home' %}">Salas e historial</a> · <a href="{% url 'team5_ui:arena' %}">Volver a Arena</a> · Salir de la pantalla no pausa la partida.
 </div>
 </section>
-<script src="{% static 'quiz_games/p8/game.js' %}"></script>
+<div id="fxP8" aria-hidden="true"></div>
+<script src="{% static 'quiz_games/p8/arena.js' %}?v=24"></script>
+<script src="{% static 'quiz_games/p8/game.js' %}?v=24"></script>
 {% endblock %}
