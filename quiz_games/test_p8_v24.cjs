@@ -74,7 +74,9 @@ test("muted by default, bundled assets exist, system preference wins", () => {
   assert.equal(arena.motion(), false);
   assert.equal(el("motionP8").disabled, true);
   enable();
-  assert.equal(new Set(assets).size, 8);
+  assert.equal(new Set(assets).size, 12);
+  for (const clip of ["open", "right", "wrong", "applause"])
+    assert.ok(assets.includes(clip + ".mp3"));
   for (const name of assets) assert.ok(fs.statSync(path.join(dir, "audio", name)).size > 500);
 });
 
@@ -127,6 +129,8 @@ test("reward cue only on confirmed settlement and never on history load", () => 
   };
   const paid = { ...pending, settlement: "APPLIED" };
   arena.present(paid, null, true, {});
+  arena.present(pending, { state: "OPEN" }, true, {});
+  played.length = 0;
   arena.present(pending, pending, false, {});
   assert.equal(played.length, 0);
   arena.present(paid, pending, false, {});
@@ -135,4 +139,45 @@ test("reward cue only on confirmed settlement and never on history load", () => 
     played.filter((v) => v === 1080),
     [1080],
   );
+});
+
+test("silent history even if the worker completes settlement after opening", () => {
+  const { arena, played, enable } = harness();
+  enable();
+  const first = {
+    state: "FINISHED",
+    players: [{ id: 2, score: 200 }],
+    member: 2,
+    hits: 1,
+    settlement: "PENDING",
+  };
+  arena.present(first, null, true, {});
+  arena.present({ ...first, settlement: "APPLIED" }, first, false, {});
+  assert.deepEqual(played, []);
+});
+
+test("victory follows server rank, excludes zero scores and is not replayed", () => {
+  for (const [member, score, win] of [
+    [1, 500, true],
+    [2, 500, false],
+    [1, 0, false],
+    [undefined, 500, true],
+  ]) {
+    const { arena, played, enable } = harness();
+    enable();
+    const end = {
+      state: "FINISHED",
+      players: [
+        { id: 1, score },
+        { id: 2, score },
+      ],
+      member,
+    };
+    arena.present(end, { state: "OPEN" }, true, {});
+    assert.equal(played.includes(410), win);
+    assert.equal(played.includes(640), !win);
+    played.length = 0;
+    arena.present(end, end, false, {});
+    assert.deepEqual(played, []);
+  }
 });

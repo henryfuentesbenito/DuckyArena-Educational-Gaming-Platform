@@ -88,3 +88,32 @@ class Presentation(TestCase):
         self.assertContains(r, 'id="volumeP8"')
         self.assertContains(r, 'id="motionP8"')
         self.assertContains(r, "quiz_games/p8/arena.js")
+
+    @override_settings(P8_CANDIDATES=False)
+    def test_setup_only_lists_available_banks_and_keeps_pin_entry(self):
+        from .models import ArenaQuestionBank
+
+        self.client.force_login(self.a)
+        url = "/arena/quiz/games/p8/"
+        page = self.client.get(url)
+        self.assertContains(page, 'data-tech="python" data-level="easy"', count=1)
+        self.assertContains(page, 'id="quantity" value="5" min="5" max="30"')
+        ArenaQuestionBank.objects.update(reviewed_by="")
+        page = self.client.get(url)
+        self.assertNotContains(page, "data-tech=")
+        self.assertContains(page, 'id="pin" inputmode="numeric"')
+        self.assertContains(page, 'id="resume"')
+
+    def test_history_masks_open_scores_and_uses_string_pins(self):
+        s = self.room()
+        e.S.objects.filter(pk=s.pk).update(pin="001245")
+        e.P.objects.filter(session=s, user=self.a).update(score=8765)
+        self.client.force_login(self.a)
+        url = "/arena/quiz/games/p8/"
+        page = self.client.get(url)
+        self.assertContains(page, 'data-pin="001245" data-state="OPEN"')
+        self.assertNotContains(page, "8765 pts")
+        e.S.objects.filter(pk=s.pk).update(state="FINISHED")
+        page = self.client.get(url)
+        self.assertContains(page, 'data-pin="001245" data-state="FINISHED"')
+        self.assertContains(page, "8765 pts")

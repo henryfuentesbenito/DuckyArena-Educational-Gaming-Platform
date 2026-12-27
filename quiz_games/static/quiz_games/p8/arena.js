@@ -66,6 +66,10 @@ window.P8Arena = (() => {
           "overclock",
           "coins",
           "victory",
+          "open",
+          "right",
+          "wrong",
+          "applause",
         ]) {
           fetch(root.dataset.audio + name + ".mp3")
             .then((r) => r.arrayBuffer())
@@ -90,6 +94,18 @@ window.P8Arena = (() => {
     src.stop(when + seconds);
   }
   // Short UI cues shaped at the audio clock, independent of network timing.
+  // Mix simultaneous results below the feedback cue at the end of a round.
+  const mix = {
+    clock: 0.47,
+    shield: 0.91,
+    smoke: 0.65,
+    open: 0.59,
+    right: 0.72,
+    wrong: 0.86,
+    applause: 0.52,
+    victory: 0.64,
+    coins: 0.8,
+  };
   function cue(key, delay = 0) {
     if (!enabled || document.hidden || !master || ctx.state !== "running") return;
     const t = ctx.currentTime + delay;
@@ -98,9 +114,10 @@ window.P8Arena = (() => {
       const src = ctx.createBufferSource(),
         gain = ctx.createGain();
       src.buffer = sample;
-      gain.gain.value = 0.78;
+      gain.gain.value = mix[key] ?? 0.78;
       start(src, gain, t, sample.duration);
     }
+    if (key === "applause") return;
     const tones = {
       join: [460, 690, 0.16],
       open: [230, 820, 0.34],
@@ -276,7 +293,10 @@ window.P8Arena = (() => {
     if (n > 0 && n <= 5 && n < lastSecond) cue(n === 1 ? "urgent" : "tick");
     lastSecond = Math.min(lastSecond ?? n, n);
   }
+  // Opening a finished room (including a pending settlement) is a silent replay.
+  let history = false;
   function present(s, prior, transition, art) {
+    if (!prior || transition) history = !prior && s.state === "FINISHED";
     if (transition) {
       stop();
       lastSecond = undefined;
@@ -295,7 +315,7 @@ window.P8Arena = (() => {
     const final = s.state === "FINISHED";
     if (transition && (s.state === "CLOSED" || final) && s.member)
       cue(s.my_answer?.correct ? "right" : "wrong");
-    if (motion() && transition && s.my_answer) {
+    if (motion() && transition && !final && s.my_answer) {
       $("feedback")
         .querySelector("strong")
         ?.animate?.(
@@ -309,19 +329,26 @@ window.P8Arena = (() => {
     if (final && transition) {
       const winner = s.players[0];
       cue(winner?.score > 0 && (winner.id === s.member || !s.member) ? "victory" : "finish", 0.32);
+      if (winner?.score > 0 && (winner.id === s.member || !s.member)) cue("applause", 0.7);
       if (motion() && winner?.score > 0) {
         for (let i = 0; i < 32; i++) {
           const spark = document.createElement("i");
           spark.className = "spark";
           spark.style.left = ((i * 37) % 100) + "%";
-          spark.style.animationDelay = (i % 8) * 0.08 + "s";
+          spark.style.animationDelay = 0.45 + (i % 8) * 0.075 + "s";
           spark.onanimationend = spark.onanimationcancel = () => spark.remove();
           $("podium").append(spark);
         }
       }
     }
-    if (final && s.settlement === "APPLIED" && prior.settlement !== "APPLIED" && s.hits > 0) {
-      cue("coins", 0.1);
+    if (
+      final &&
+      !history &&
+      s.settlement === "APPLIED" &&
+      prior.settlement !== "APPLIED" &&
+      s.hits > 0
+    ) {
+      cue("coins", transition ? 1.05 : 0.1);
       if (motion()) {
         for (const [i, badge] of [...$("settlement").querySelectorAll("b")].entries()) {
           badge.animate?.(

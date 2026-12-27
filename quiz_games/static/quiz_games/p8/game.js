@@ -114,16 +114,195 @@
   };
   const attack = new Set(["shop_smoke_screen", "shop_option_inflator", "shop_overclock"]);
   const levels = { easy: "Fácil", medium: "Media", hard: "Difícil" };
-  for (const opt of $("category").options) {
-    const [tech, diff] = opt.value.split(":");
-    if (diff) opt.textContent = tech + " · " + levels[diff];
+  // Only combinations included by Django can be selected. An empty catalogue
+  // disables hosting without preventing access to existing games.
+  const technologies = {
+    python: ["Python", "Py"],
+    javascript: ["JavaScript", "JS"],
+    git: ["Git", "git"],
+    "html-css": ["HTML/CSS", "</>"],
+    docker: ["Docker", "D"],
+    sql: ["SQL", "DB"],
+  };
+  function radio(group, name, value, title, mark, selected) {
+    const label = node(group, "label");
+    const control = node(label, "input");
+    control.type = "radio";
+    control.name = name;
+    control.value = value;
+    control.checked = selected;
+    const caption = node(label, "span", title);
+    const badge = node(caption, "i", mark);
+    badge.setAttribute("aria-hidden", "true");
+    caption.prepend(badge);
+    return control;
   }
-  for (const b of document.querySelectorAll("#qa [data-pin]")) {
-    b.textContent = b.textContent.replace(
-      /LOBBY|OPEN|CLOSED|FINISHED|CANCELLED/g,
-      (x) => labels[x],
-    );
+  function setup() {
+    const form = $("hostP8"),
+      catalog = new Map();
+    for (const bank of $("catalogP8").children) {
+      const { tech, level } = bank.dataset;
+      if (!tech || !Object.hasOwn(levels, level)) continue;
+      if (!catalog.has(tech)) catalog.set(tech, new Set());
+      catalog.get(tech).add(level);
+    }
+    const empty = !catalog.size;
+    $("settingsP8").hidden = empty;
+    $("noBanks").hidden = !empty;
+    $("create").disabled = empty;
+    const setLevels = () => {
+      const group = $("levelsP8");
+      const allowed = catalog.get(form.elements.technology.value);
+      const old = form.elements.difficulty?.value;
+      group.replaceChildren();
+      for (const [level, title] of Object.entries(levels)) {
+        if (allowed.has(level))
+          radio(
+            group,
+            "difficulty",
+            level,
+            title,
+            "",
+            allowed.has(old) ? old === level : !group.children.length,
+          );
+      }
+    };
+    for (const tech of catalog.keys()) {
+      const [title, mark] = Object.hasOwn(technologies, tech) ? technologies[tech] : [tech, ">"];
+      const control = radio(
+        $("techP8"),
+        "technology",
+        tech,
+        title,
+        mark,
+        !$("techP8").children.length,
+      );
+      control.onchange = setLevels;
+    }
+    if (!empty) setLevels();
+    const count = $("quantity");
+    const selectCount = () => {
+      for (const b of $("presets").children)
+        b.setAttribute("aria-pressed", String(count.valueAsNumber === Number(b.textContent)));
+    };
+    count.oninput = selectCount;
+    for (const b of $("presets").children)
+      b.onclick = () => {
+        count.value = b.textContent;
+        selectCount();
+      };
+    selectCount();
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      if (empty) return;
+      const { technology, difficulty } = form.elements;
+      run({
+        action: "create",
+        technology: technology.value,
+        difficulty: difficulty.value,
+        quantity: count.valueAsNumber,
+      });
+    };
+    const field = $("pin");
+    $("enterP8").onsubmit = (event) => {
+      event.preventDefault();
+      run({ action: "join", pin: field.value });
+    };
+    $("resume").onclick = () => {
+      if (field.reportValidity()) openRoom(field.value);
+    };
+    field.onpaste = (event) => {
+      const value = event.clipboardData?.getData("text").replace(/[\s-]/g, "");
+      if (/^[0-9]{6}$/.test(value)) {
+        event.preventDefault();
+        field.value = value;
+      }
+    };
+    // Hosted and joined rooms may refer to the same PIN.
+    const seen = new Set(),
+      list = $("matchesP8");
+    const past = [];
+    for (const b of list.querySelectorAll("[data-pin]")) {
+      const { pin, state } = b.dataset;
+      if (seen.has(pin)) {
+        b.remove();
+        continue;
+      }
+      seen.add(pin);
+      const tech = b.firstElementChild;
+      tech.textContent = technologies[tech.textContent]?.[0] || tech.textContent;
+      const ended = state === "CANCELLED" || state === "FINISHED";
+      if (ended) past.push(b);
+      else b.classList.add("ongoing");
+      b.prepend(node(b, "span", labels[state] || state, "matchState"));
+      b.onclick = () => openRoom(pin);
+    }
+    list.append(...past);
   }
+
+  function showPodium(s) {
+    const podium = $("podium");
+    const winner = s.players[0]?.score > 0;
+    podium.classList.toggle("unranked", !winner);
+    for (const [index, p] of s.players.slice(0, 3).entries()) {
+      const step = node(podium, "div", "", "place" + index);
+      const image = node(step, "div", "", "finalist");
+      icon(image, p.avatar?.image_url);
+      if (!index && winner) {
+        const crown = node(image, "span", "♛", "topCrown");
+        crown.setAttribute("aria-hidden", "true");
+      }
+      const tier = node(step, "div", "", "plinth");
+      node(tier, "b", index + 1 + "º");
+      const name = node(tier, "strong", p.name);
+      name.title = p.name;
+      node(tier, "span", p.score + " pts");
+    }
+  }
+  function showResults(s) {
+    if (s.hits === undefined) return;
+    const strip = $("settlement");
+    const me = s.players.findIndex((p) => p.id === s.member);
+    const summary = node(strip, "div", "", "personal");
+    node(summary, "small", "Tu resultado");
+    if (me >= 0)
+      node(
+        summary,
+        "strong",
+        me + 1 + "º de " + s.players.length + " · " + s.players[me].score + " pts",
+      );
+    node(summary, "span", s.hits + " / " + s.total + " aciertos");
+    const paid = s.settlement === "APPLIED";
+    const rewards = node(strip, "div", "", "prizes");
+    node(rewards, "span", paid ? "Recompensa acreditada" : labels[s.settlement] || s.settlement);
+    if (paid) {
+      node(rewards, "b", "+" + s.xp + " XP", "xp");
+      node(rewards, "b", "+" + s.dc + " DC", "dc");
+    }
+    const st = s.stats;
+    if (!st) return;
+    const list = $("statsP8");
+    for (const [label, value] of [
+      ["Precisión", st.answered ? Math.round((100 * s.hits) / st.answered) + " %" : "—"],
+      ["Mejor racha", st.best_streak],
+      ["Sin responder", s.total - st.answered],
+      ["Objetos usados", st.used],
+      ["Ataques recibidos", st.received],
+      ["Bloqueos", st.blocked],
+    ]) {
+      const slot = node(list, "div");
+      node(slot, "strong", value);
+      node(slot, "span", label);
+    }
+  }
+  function review(open) {
+    $("roundP8").hidden = !open;
+    $("reviewP8").setAttribute("aria-expanded", String(open));
+    $("reviewP8").textContent = open
+      ? "Ocultar última pregunta"
+      : $("reviewP8").dataset.label || "Ver última pregunta";
+  }
+  $("reviewP8").onclick = () => review($("roundP8").hidden);
   let choice = null,
     syncAt = 0;
   // An unavailable optional presentation bundle must not break answering.
@@ -366,9 +545,9 @@
     $("room").dataset.phase = s.state;
     if (transition) {
       $("rounds").replaceChildren();
-      if (!lobby && s.state !== "CANCELLED") {
+      if (!lobby && !final && s.state !== "CANCELLED") {
         for (let i = 1; i <= s.total; i++)
-          node($("rounds"), "i", "", i < s.round || final ? "done" : i === s.round ? "now" : "");
+          node($("rounds"), "i", "", i < s.round ? "done" : i === s.round ? "now" : "");
       }
 
       choice = null;
@@ -410,8 +589,14 @@
     $("heading").textContent = lobby
       ? "Sala de espera"
       : final
-        ? "Podio final"
+        ? !s.players[0]?.score
+          ? "Partida sin puntos"
+          : s.member === s.players[0].id
+            ? "¡Victoria!"
+            : "Podio final"
         : labels[s.state] + " · " + s.round + " / " + s.total;
+    if (final && s.players[0]?.score > 0 && s.players[0].score === s.players[1]?.score)
+      $("meta").textContent += " · Desempate por aciertos y orden de entrada";
     $("statement").textContent = s.statement || "";
     $("code").textContent = s.code || "";
     $("play").dataset.mode = "normal";
@@ -420,7 +605,6 @@
     for (const id of [
       "actions",
       "options",
-
       "effects",
       "logP8",
       "statsP8",
@@ -449,7 +633,23 @@
         : "Participantes · " + s.players.length;
     const lineup = $("players");
     const podium = $("podium");
-    if (transition) podium.replaceChildren();
+    if (transition) {
+      podium.replaceChildren();
+      $("recapP8").hidden = !final;
+      delete $("reviewP8").dataset.label;
+      if (final) {
+        showPodium(s);
+        if (s.member) {
+          const outcome = s.my_answer?.correct
+            ? "Acierto"
+            : s.my_answer
+              ? "Error"
+              : "Sin respuesta";
+          $("reviewP8").dataset.label = "Última pregunta · " + outcome + " ▾";
+        }
+      }
+      review(!final);
+    }
     if (
       transition ||
       prior.member !== s.member ||
@@ -485,43 +685,10 @@
           node(identity, "div", "Nv. " + c.level + (c.era ? " · " + c.era : ""), "level");
         if (lobby) node(identity, "div", c.branch || "Sin especialización", "branch");
         if (p.score !== null && !lobby) node(li, "strong", p.score + " pts");
-        if (final && transition && i < 3) {
-          const step = node(podium, "div", "", "place" + i);
-          if (!i && p.score > 0) node(step, "span", "♛", "topCrown");
-          icon(step, p.avatar?.image_url);
-          node(step, "strong", p.name);
-          node(step, "b", i + 1 + "º · " + p.score + " pts");
-        }
       });
       lineup.scrollTop = scroll;
     }
-    if (s.hits !== undefined) {
-      const paid = s.settlement === "APPLIED";
-      const strip = $("settlement");
-      strip.dataset.paid = String(paid);
-      node(strip, "strong", s.hits + " / " + s.total + " aciertos");
-      if (paid) {
-        node(strip, "b", "+" + s.xp + " XP", "xp");
-        node(strip, "b", "+" + s.dc + " DC", "dc");
-      }
-      node(strip, "span", "Recompensa · " + (labels[s.settlement] || s.settlement));
-      const st = s.stats;
-      if (st) {
-        const list = $("statsP8");
-        for (const [label, value] of [
-          ["Precisión", st.answered ? Math.round((100 * s.hits) / st.answered) + " %" : "—"],
-          ["Sin responder", s.total - st.answered],
-          ["Mejor racha", st.best_streak],
-          ["Objetos usados", st.used],
-          ["Ataques recibidos", st.received],
-          ["Bloqueos", st.blocked],
-        ]) {
-          const slot = node(list, "div");
-          node(slot, "strong", value);
-          node(slot, "span", label);
-        }
-      }
-    }
+    if (final) showResults(s);
     $("feedback").dataset.result = s.my_answer ? (s.my_answer.correct ? "right" : "wrong") : "";
     if (s.correct_text) {
       if (s.member)
@@ -582,7 +749,7 @@
     arena.present(s, prior, transition, art);
     tactics(s);
     clock();
-    if (transition && prior && (open || final)) {
+    if (transition && (!prior || open || final)) {
       $("play").scrollIntoView({ block: "start" });
       $("heading").focus({ preventScroll: true });
     }
@@ -674,15 +841,7 @@
       if (id === serial) reading = false;
     }
   }
-  $("create").onclick = () => {
-    const [technology, difficulty] = $("category").value.split(":");
-    run({ action: "create", technology, difficulty, quantity: Number($("quantity").value) });
-  };
-  $("join").onclick = () => run({ action: "join", pin: $("pin").value });
-  $("resume").onclick = () => openRoom($("pin").value);
-  document
-    .querySelectorAll("[data-pin]")
-    .forEach((b) => (b.onclick = () => openRoom(b.dataset.pin)));
+  setup();
   setInterval(() => {
     if (
       !terminal(current) &&
